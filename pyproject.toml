@@ -13,8 +13,8 @@ dependencies = [
     "pyyaml>=6.0.2",
     "pytz",
     "h5py>=3.10",
-    # Pinned to the numpy 2 comment-parsing fix (BCM-Neurosurgery/Python-Utilities-videosync#1).
-    "brpylib @ git+ssh://git@github.com/BCM-Neurosurgery/Python-Utilities-videosync.git@ed5c937bd477288b6e1d3eedd445cc6fa041cb8f",
+    # BCM's maintained brpylib fork, pinned to its numpy 2 fix (BCM-Neurosurgery/Blackrock-Python-Utilities#6).
+    "brpylib @ git+ssh://git@github.com/BCM-Neurosurgery/Blackrock-Python-Utilities.git@e5b7b0e740cc244b221f6ba9ed2877237e6dc046",
 ]
 
 [project.optional-dependencies]

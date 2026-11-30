@@ -16,4 +16,4 @@ dependencies:
   - pyinstaller=6.10.0
   - pip
   - pip:
-      - git+ssh://git@github.com/BCM-Neurosurgery/Python-Utilities-videosync.git
+      - git+ssh://git@github.com/BCM-Neurosurgery/Blackrock-Python-Utilities.git
