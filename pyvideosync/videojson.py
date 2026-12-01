@@ -5,6 +5,22 @@ from datetime import datetime
 from pyvideosync.fixanomaly import restore_truncated_serials
 from typing import List
 
+from pyvideosync.arrays import as_int64
+
+# Observed-frame column -> recorder JSON field.
+OBSERVED_FRAME_FIELDS = {"frame_id": "frame_id", "camera_ns": "timestamps", "serial": "chunk_serial_data"}
+
+
+def load_videojson(json_path) -> "Videojson":
+    """Read a recorder JSON; raise ValueError if it is empty or not valid JSON.
+
+    Videojson itself only prints a warning in that case.
+    """
+    videojson = Videojson(json_path)
+    if not videojson.is_valid():
+        raise ValueError(f"Recorder JSON is empty or invalid: {json_path}")
+    return videojson
+
 
 class Videojson:
     """
@@ -202,6 +218,35 @@ class Videojson:
             raise ValueError(f"Camera serial {cam_serial} not found in JSON")
         cam_idx = serials.index(str(cam_serial))
         return [frame_values[cam_idx] for frame_values in self.dic[field]]
+
+    def get_observed_frames(self, cam_serial) -> pd.DataFrame:
+        """Return one row per usable frame of one camera, using only recorded values.
+
+        Unlike get_camera_df, nothing is repaired or filled in, so the rows can
+        be matched to NEV serials for clock fitting. Columns: frame_index
+        (position in the JSON arrays and the MP4), frame_id (the camera's own
+        counter), camera_ns (hardware timestamp), serial (sync serial) and
+        host_time (recorder host clock, UTC). Frames with a zero hardware
+        timestamp are empty rows and are dropped. Frames that share a hardware
+        timestamp cannot be told apart and are dropped. A hardware timestamp
+        that goes backwards raises ValueError.
+        """
+        if [str(serial) for serial in self.get_camera_serials()].count(str(cam_serial)) > 1:
+            raise ValueError(f"Camera {cam_serial} is listed twice in the JSON")
+        columns = {name: as_int64(self.get_camera_column(field, cam_serial), field)
+                   for name, field in OBSERVED_FRAME_FIELDS.items()}
+        frames = pd.DataFrame({
+            "frame_index": np.arange(len(columns["camera_ns"]), dtype="int64"),
+            **columns,
+            "host_time": pd.to_datetime(self.dic["real_times"], utc=True, format="mixed"),
+        })
+        frames = frames.loc[frames.camera_ns > 0]
+        if np.any(np.diff(frames.camera_ns.to_numpy()) < 0):
+            raise ValueError(f"Camera {cam_serial} hardware timestamps go backwards")
+        frames = frames.loc[~frames.camera_ns.duplicated(keep=False)]
+        if frames.empty or frames.host_time.isna().any():
+            raise ValueError(f"Camera {cam_serial} has no usable frames")
+        return frames
 
     def get_chunk_serial_list(self, cam_serial):
         """Return the list of chunk serial"""

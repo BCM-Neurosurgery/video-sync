@@ -1,4 +1,4 @@
-"""Integer array checks shared by the camera clock modules."""
+"""Integer array checks shared by videojson and camera_clock."""
 
 import numpy as np
 
