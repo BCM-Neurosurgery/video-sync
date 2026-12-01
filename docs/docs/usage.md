@@ -1,13 +1,13 @@
 # 🚀 Usage Guide
 
 ## Running `video-sync`
-Make sure the conda environment `videosync` is activated and run
+From the `video-sync` checkout, run
 ```sh
-stitch-videos --config path/to/config.yaml
+uv run stitch-videos --config path/to/config.yaml
 ```
 
 Example Command
 
 ```sh
-stitch-videos --config /home/auto/CODE/utils/video-sync/Testing/YFITesting/config.yaml
+uv run stitch-videos --config /home/auto/CODE/utils/video-sync/Testing/YFITesting/config.yaml
 ```

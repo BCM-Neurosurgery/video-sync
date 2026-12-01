@@ -11,7 +11,7 @@ For detailed documentation, please go to https://bcm-neurosurgery.github.io/vide
 ## 🛠️ Prerequisites  
 Ensure you have the following installed before proceeding:  
 
-- **Conda** (for environment management)  
+- **[uv](https://docs.astral.sh/uv/getting-started/installation/)** (for Python and dependency management)  
 - **FFmpeg** (for video and audio processing)
 
 ### Installing FFmpeg on Linux  
@@ -35,12 +35,12 @@ git clone git@github.com:BCM-Neurosurgery/video-sync.git
 cd video-sync
 ```
 
-Create and activate the Conda environment, then install dependencies:
+Install the environment with uv:
 ```sh
-conda env create -f environment.yml
-conda activate videosync
-pip install .
+uv sync --locked
 ```
+
+`uv sync --locked` creates `.venv/` in the checkout, downloads a matching Python (3.12 or newer) if needed, and installs the exact versions in `uv.lock`. brpylib is installed from GitHub over SSH, so you need a GitHub SSH key set up.
 
 ## ⚙️ Configuration
 Use one of the three canonical examples in [`configs/`](configs/):
@@ -61,12 +61,13 @@ Update the paths before running. See the [configuration guide](configs/README.md
 for job batching, directory discovery, and compatibility notes.
 
 ## 🚀 Usage
-Activate conda environment and run `stitch-videos` with the path to configuration in terminal:
+Run `stitch-videos` through uv with the path to the configuration:
 
 ```sh
-conda activate videosync
-stitch-videos --config path/to/config.yaml
+uv run stitch-videos --config path/to/config.yaml
 ```
+
+To run many configurations on Wrangell with Slurm, see [`scripts/sync.sbatch`](scripts/sync.sbatch).
 
 ## 📷 EMU Camera Serials
 

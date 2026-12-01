@@ -3,12 +3,22 @@
 ## Prerequisites
 Before installing `video-sync`, ensure you have the following dependencies:
 
-- **Conda** (for environment management)
+- **uv** (for Python and dependency management)
 - **FFmpeg** (for video and audio processing)
 
-### Installing Miniconda
+### Installing uv
 
-Miniconda is the light-weight version of Conda, it's recommended for all OS. Visit the [official Miniconda download page](https://www.anaconda.com/docs/getting-started/miniconda/main) to download the installer for your OS.
+On **Linux** and **MacOS**:
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+On **Windows**:
+```sh
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+See the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) for other options.
 
 ### Installing FFmpeg
 For **Ubuntu/Debian**:
@@ -59,10 +69,10 @@ For TRD tasks, checkout branch `trd`
 git checkout trd
 ```
 
-Create and activate the Conda environment, then install dependencies:
+Install the environment with uv:
 
 ```sh
-conda env create -f environment.yml
-conda activate videosync
-pip install .
+uv sync --locked
 ```
+
+`uv sync --locked` creates `.venv/` in the checkout, downloads a matching Python (3.12 or newer) if needed, and installs the exact versions in `uv.lock`. brpylib is installed from GitHub over SSH, so you need a GitHub SSH key set up.
