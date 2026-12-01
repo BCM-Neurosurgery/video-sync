@@ -34,6 +34,7 @@ def iter_nev_packets(nev_path, header: NevHeader, fields: dict):
 
     Each block is a structured array with "tick", "packet_id" and the extra
     fields, given as {name: (numpy format, byte offset in the packet)}.
+    A file with a header but no packets yields nothing.
     """
     packet_dtype = np.dtype({
         "names": ["tick", "packet_id", *fields],
@@ -42,8 +43,8 @@ def iter_nev_packets(nev_path, header: NevHeader, fields: dict):
         "itemsize": header.packet_bytes,
     })
     payload_bytes = Path(nev_path).stat().st_size - header.header_bytes
-    if payload_bytes <= 0 or payload_bytes % header.packet_bytes:
-        raise ValueError(f"empty or truncated NEV packet data: {nev_path}")
+    if payload_bytes < 0 or payload_bytes % header.packet_bytes:
+        raise ValueError(f"truncated NEV packet data: {nev_path}")
     previous_tick = None
     with Path(nev_path).open("rb") as stream:
         stream.seek(header.header_bytes)
