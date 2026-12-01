@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from pyvideosync.camera_clock._arrays import as_int64
+from pyvideosync.arrays import as_int64
 
 
 @dataclass(frozen=True)

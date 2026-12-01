@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from pyvideosync.camera_clock._arrays import INT64_MAX
+from pyvideosync.arrays import INT64_MAX
 
 
 SERIAL_BYTE_REASON = 129   # digital-event insertion reason of one serial byte
