@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from pyvideosync.clock_fit.models import SERIAL_EVENT_COLUMNS
 from pyvideosync.utils import (
     INT64_MAX,
     fill_missing_serials_with_gap,
@@ -112,7 +113,7 @@ def decode_serial(byte_values) -> int:
 
 
 def read_observed_serial_events(nev_path, expected_tick_hz) -> pd.DataFrame:
-    """Return one row per complete sync serial: its value and the tick of its first byte.
+    """Return one row per complete sync serial (SERIAL_EVENT_COLUMNS): its value and the tick of its first byte.
 
     A complete serial is exactly five serial bytes between other digital
     events. Incomplete or overlong runs are skipped; nothing is filled in
@@ -144,7 +145,7 @@ def read_observed_serial_events(nev_path, expected_tick_hz) -> pd.DataFrame:
             run_ticks.append(tick)
             run_values.append(value)
     close_run()
-    return pd.DataFrame(events, columns=["serial", "br_tick"])
+    return pd.DataFrame(events, columns=list(SERIAL_EVENT_COLUMNS))
 
 
 class Nev:

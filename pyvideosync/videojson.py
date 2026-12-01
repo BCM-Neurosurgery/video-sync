@@ -9,6 +9,7 @@ from pyvideosync.fixanomaly import (
 )
 from typing import List
 
+from pyvideosync.clock_fit.models import FRAME_COLUMNS
 from pyvideosync.utils import as_int64
 
 # Observed-frame column -> recorder JSON field.
@@ -224,7 +225,7 @@ class Videojson:
         return [frame_values[cam_idx] for frame_values in self.dic[field]]
 
     def get_observed_frames(self, cam_serial) -> pd.DataFrame:
-        """Return one row per usable frame of one camera, using only recorded values.
+        """Return one row per usable frame of one camera (FRAME_COLUMNS), using only recorded values.
 
         Unlike get_camera_df, nothing is repaired or filled in, so the rows can
         be matched to NEV serials for clock fitting. Columns: frame_index
@@ -250,7 +251,7 @@ class Videojson:
         frames = frames.loc[~frames.camera_ns.duplicated(keep=False)]
         if frames.empty or frames.host_time.isna().any():
             raise ValueError(f"Camera {cam_serial} has no usable frames")
-        return frames
+        return frames.loc[:, list(FRAME_COLUMNS)]
 
     def get_chunk_serial_list(self, cam_serial):
         """Return the list of chunk serial"""
