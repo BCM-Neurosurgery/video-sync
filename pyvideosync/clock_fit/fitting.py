@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from pyvideosync.arrays import as_int64
-from pyvideosync.camera_clock.conversion import CameraClockFit, CameraClockMapping, NspClockAnchor
+from pyvideosync.clock_fit.conversion import CameraClockFit, CameraClockMapping, NspClockAnchor
 
 
 @dataclass(frozen=True)
