@@ -13,8 +13,8 @@ dependencies = [
     "pyyaml>=6.0.2",
     "pytz",
     "h5py>=3.10",
-    # BCM's maintained brpylib fork, pinned to its numpy 2 fix (BCM-Neurosurgery/Blackrock-Python-Utilities#6).
-    "brpylib @ git+ssh://git@github.com/BCM-Neurosurgery/Blackrock-Python-Utilities.git@e5b7b0e740cc244b221f6ba9ed2877237e6dc046",
+    # BCM's maintained brpylib fork; main after its numpy 2 fix (BCM-Neurosurgery/Blackrock-Python-Utilities#6).
+    "brpylib @ git+ssh://git@github.com/BCM-Neurosurgery/Blackrock-Python-Utilities.git@36e77686e720bd5c3fbdcacfc5820f9b489b9da8",
 ]
 
 [project.optional-dependencies]
