@@ -46,7 +46,7 @@ class FitSettings:
 
     min_matches: int = 10  # fewest matches a fit may use
     max_error_ticks: float = (
-        1.0  # largest allowed distance of any match from the fitted line
+        2.0  # largest allowed distance of any match from the fitted line
     )
     max_gap_seconds: float = 60.0  # start a separate fit after a gap longer than this
     host_time_margin_seconds: float = (
