@@ -12,10 +12,8 @@ pyvideosync.nev (read_observed_serial_events).
 Modules:
     models      data classes and table columns
     fitting     match frames to serials and fit camera time to NSP time
-    conversion  convert NSP ticks to NSx sample indices
 """
 
-from pyvideosync.clock_fit.conversion import ticks_to_nsx_sample_indices
 from pyvideosync.clock_fit.fitting import (
     fit_camera_to_nsp,
     fit_line,
@@ -50,5 +48,4 @@ __all__ = [
     "match_frames_to_serial_events",
     "require_columns",
     "split_at_clock_gaps",
-    "ticks_to_nsx_sample_indices",
 ]
