@@ -915,7 +915,7 @@ requires-dist = [
     { name = "brpylib", git = "ssh://git@github.com/BCM-Neurosurgery/Blackrock-Python-Utilities.git?rev=36e77686e720bd5c3fbdcacfc5820f9b489b9da8" },
     { name = "h5py", specifier = ">=3.10" },
     { name = "matplotlib", specifier = ">=3.8.4" },
-    { name = "moviepy", specifier = ">=2.0" },
+    { name = "moviepy", specifier = "==2.2.1" },
     { name = "numpy", specifier = ">=1.26.4" },
     { name = "opencv-python", specifier = ">=4.9.0" },
     { name = "pandas", specifier = ">=2.2.2" },
