@@ -51,8 +51,8 @@ class Videojson:
         )
 
     def calculate_duration(self, real_times) -> str:
-        start_time = datetime.strptime(real_times[0], "%Y-%m-%d %H:%M:%S.%f")
-        end_time = datetime.strptime(real_times[-1], "%Y-%m-%d %H:%M:%S.%f")
+        start_time = datetime.fromisoformat(real_times[0])
+        end_time = datetime.fromisoformat(real_times[-1])
         return str(end_time - start_time)
 
     def get_duration_readable(self):
@@ -196,36 +196,26 @@ class Videojson:
             }
         )
 
+    def get_camera_column(self, field: str, cam_serial) -> list:
+        """Return one camera's values of a per-frame field (e.g. "timestamps"), one per frame.
+
+        The camera serial may be given as an int or a str.
+        """
+        serials = [str(serial) for serial in self.get_camera_serials()]
+        if str(cam_serial) not in serials:
+            raise ValueError(f"Camera serial {cam_serial} not found in JSON")
+        cam_idx = serials.index(str(cam_serial))
+        return [frame_values[cam_idx] for frame_values in self.dic[field]]
+
     def get_chunk_serial_list(self, cam_serial):
         """Return the list of chunk serial"""
-        assert (
-            cam_serial in self.get_camera_serials()
-        ), "Camera serial not found in JSON"
-        cam_idx = self.get_camera_serials().index(cam_serial)
-        res = []
-        for chunk_serial in self.dic["chunk_serial_data"]:
-            res.append(chunk_serial[cam_idx])
-        return res
+        return self.get_camera_column("chunk_serial_data", cam_serial)
 
     def get_timestamps_list(self, cam_serial):
-        assert (
-            cam_serial in self.get_camera_serials()
-        ), "Camera serial not found in JSON"
-        cam_idx = self.get_camera_serials().index(cam_serial)
-        res = []
-        for timestampsblock in self.dic["timestamps"]:
-            res.append(timestampsblock[cam_idx])
-        return res
+        return self.get_camera_column("timestamps", cam_serial)
 
     def get_frame_ids_list(self, cam_serial):
-        assert (
-            cam_serial in self.get_camera_serials()
-        ), "Camera serial not found in JSON"
-        cam_idx = self.get_camera_serials().index(cam_serial)
-        res = []
-        for frame_ids in self.dic["frame_id"]:
-            res.append(frame_ids[cam_idx])
-        return res
+        return self.get_camera_column("frame_id", cam_serial)
 
     def fix_frame_id_overflow(self, frame_ids: List[int]) -> np.ndarray:
         """

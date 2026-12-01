@@ -22,13 +22,13 @@ from pyvideosync.camera_clock.fitting import (
     ClockFitSettings, NspRecording, RecordingFit, fit_camera_clock, fit_camera_to_recordings,
     match_frames_to_serial_events, split_at_clock_gaps,
 )
-from pyvideosync.camera_clock.frames import load_recorder_metadata, select_camera_frames
+from pyvideosync.camera_clock.frames import load_recorder_json, select_camera_frames
 from pyvideosync.camera_clock.nev_serials import NevHeader, read_nev_header, read_nev_serial_events
 
 __all__ = [
     'CameraClockFit', 'CameraClockMapping', 'ClockFitSettings', 'NevHeader', 'NspClockAnchor',
     'NspRecording', 'RecordingFit', 'as_int64', 'fit_camera_clock', 'fit_camera_to_recordings',
-    'load_recorder_metadata', 'match_frames_to_serial_events', 'read_nev_header',
+    'load_recorder_json', 'match_frames_to_serial_events', 'read_nev_header',
     'read_nev_serial_events', 'select_camera_frames', 'split_at_clock_gaps',
     'ticks_to_nsx_sample_indices',
 ]
