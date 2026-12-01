@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from pyvideosync.arrays import as_int64
+from pyvideosync.utils import as_int64
 from pyvideosync.clock_fit.conversion import CameraClockFit, CameraClockMapping, NspClockAnchor
 
 

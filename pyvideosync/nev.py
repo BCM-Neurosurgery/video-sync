@@ -13,8 +13,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from pyvideosync.arrays import INT64_MAX
 from pyvideosync.utils import (
+    INT64_MAX,
     fill_missing_serials_with_gap,
     ts2min,
     ts2unix,
