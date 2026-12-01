@@ -8,7 +8,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from pyvideosync.nev import iter_nev_packets, read_nev_header
+from pyvideosync.nev import iter_nev_packets
+from pyvideosync.nev_header import read_nev_header
 from pyvideosync.utils import ts2unix
 
 
