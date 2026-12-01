@@ -8,6 +8,23 @@ import numpy as np
 import re
 
 
+INT64_MAX = np.iinfo(np.int64).max
+
+
+def as_int64(values, name) -> np.ndarray:
+    """Return integer values as an int64 array; reject floats and values beyond int64.
+
+    Camera and NEV counters exceed 2**53, where float64 can no longer hold every
+    integer, so they must stay integers until a fitted offset is applied.
+    """
+    array = np.asarray(values)
+    if array.dtype.kind not in "iu":
+        raise ValueError(f"{name} must be integers")
+    if array.size and array.max() > INT64_MAX:
+        raise ValueError(f"{name} exceeds the int64 range")
+    return array.astype("int64")
+
+
 def ts2unix(time_origin, resolution, ts) -> datetime:
     """
     Convert a timestamp into a Unix timestamp

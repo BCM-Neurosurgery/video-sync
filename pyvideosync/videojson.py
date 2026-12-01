@@ -5,7 +5,7 @@ from datetime import datetime
 from pyvideosync.fixanomaly import restore_truncated_serials
 from typing import List
 
-from pyvideosync.arrays import as_int64
+from pyvideosync.utils import as_int64
 
 # Observed-frame column -> recorder JSON field.
 OBSERVED_FRAME_FIELDS = {"frame_id": "frame_id", "camera_ns": "timestamps", "serial": "chunk_serial_data"}
