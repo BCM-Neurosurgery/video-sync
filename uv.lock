@@ -58,7 +58,7 @@ wheels = [
 [[package]]
 name = "brpylib"
 version = "2.0.4"
-source = { git = "ssh://git@github.com/BCM-Neurosurgery/Blackrock-Python-Utilities.git?rev=36e77686e720bd5c3fbdcacfc5820f9b489b9da8#36e77686e720bd5c3fbdcacfc5820f9b489b9da8" }
+source = { git = "ssh://git@github.com/BCM-Neurosurgery/Blackrock-Python-Utilities.git?rev=main#36e77686e720bd5c3fbdcacfc5820f9b489b9da8" }
 dependencies = [
     { name = "numpy" },
 ]
@@ -912,7 +912,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "black", marker = "extra == 'dev'", specifier = ">=24.4.0" },
-    { name = "brpylib", git = "ssh://git@github.com/BCM-Neurosurgery/Blackrock-Python-Utilities.git?rev=36e77686e720bd5c3fbdcacfc5820f9b489b9da8" },
+    { name = "brpylib", git = "ssh://git@github.com/BCM-Neurosurgery/Blackrock-Python-Utilities.git?rev=main" },
     { name = "h5py", specifier = ">=3.10" },
     { name = "matplotlib", specifier = ">=3.8.4" },
     { name = "moviepy", specifier = "==2.2.1" },
