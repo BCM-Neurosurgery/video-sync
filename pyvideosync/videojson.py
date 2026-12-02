@@ -103,7 +103,7 @@ class Videojson:
 
         Examples:
             >>> videojson.get_camera_df(123456)
-            # Returns DataFrame with chunk_serial_data and frame_id columns for camera 123456
+            # Returns DataFrame with chunk_serial_data and mp4_frame_idx columns for camera 123456
 
         """
         if cam_serial not in self.get_camera_serials():
@@ -262,7 +262,10 @@ class Videojson:
 
         Important:
             when we get the min and max, we can't use functions to interporlate data,
-            which can potentially lead to matching with wrong jsons
+            which can potentially lead to matching with wrong jsons. Truncated serials
+            are restored first (`restore_truncated_serials`): that only rebuilds the
+            bytes the recorder cut off and never adds serials, and without it a stretch
+            where the third serial byte is 0 would report a far too low minimum.
 
         Returns:
             tuple: (min_serial, max_serial), or (None, None) if no valid data is found.
@@ -277,7 +280,11 @@ class Videojson:
             chunk_serial = self.get_chunk_serial_list(camera_serial)
             if not chunk_serial:
                 continue
-            chunk_serial_filtered = [i for i in chunk_serial if i >= 128]
+            chunk_serial_filtered = [
+                i for i in restore_truncated_serials(chunk_serial) if i >= 128
+            ]
+            if not chunk_serial_filtered:
+                continue
             min_chunk_serial = min(chunk_serial_filtered)
             max_chunk_serial = max(chunk_serial_filtered)
             if min_chunk_serial != 0 and max_chunk_serial != 0:
