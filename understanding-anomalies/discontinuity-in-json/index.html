@@ -2224,7 +2224,7 @@
 <td><a href="#5-wrong-hardware-timestamp">Wrong hardware timestamp</a></td>
 <td>0.000015% (about 130 frames set to 0, about 50 shifted runs)</td>
 <td>yes</td>
-<td><strong>Not yet</strong>: the timestamp can be interpolated from neighbouring frames; serial sync does not use it</td>
+<td><strong>No fix needed</strong>: video-sync does not read the hardware timestamps. The camera clock fit in PR #16 will: it drops zero timestamps, but a shifted run stops the fit for that camera ("hardware timestamps go backwards")</td>
 </tr>
 <tr>
 <td>6</td>
@@ -2256,8 +2256,6 @@
 </tr>
 </tbody>
 </table>
-<p>Percentages are counts divided by the 1.18 billion frames surveyed (see <a href="#how-the-survey-was-done">How the Survey Was Done</a>).</p>
-<p>The recorder computer time (<code>real_times</code>) has its own limits, described <a href="#recorder-computer-time-real_times">at the end</a>, along with <a href="#file-level-observations">file-level observations</a>.</p>
 <hr />
 <h2 id="1-serial-truncated-at-its-first-zero-byte">1. Serial truncated at its first zero byte<a class="headerlink" href="#1-serial-truncated-at-its-first-zero-byte" title="Permanent link">&para;</a></h2>
 <h3 id="what-it-looks-like">What it looks like<a class="headerlink" href="#what-it-looks-like" title="Permanent link">&para;</a></h3>
