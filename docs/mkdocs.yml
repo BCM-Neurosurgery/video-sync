@@ -30,7 +30,7 @@ nav:
       - Program Flow: developer-guide/program-flow.md
       - Contributing: developer-guide/contributing.md
   - Understanding Anomalies:
-      - Discontinuity in JSON: understanding-anomalies/discontinuity-in-json.md
+      - Anomalies in Camera JSON: understanding-anomalies/discontinuity-in-json.md
       - Discontinuity in Nev: understanding-anomalies/discontinuity-in-nev.md
       - JSON Timestamp Anomalies: understanding-anomalies/json-diff-timestamp.md
   - Understanding Data:

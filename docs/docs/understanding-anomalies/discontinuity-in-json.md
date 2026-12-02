@@ -1,19 +1,42 @@
-## **Discontinuity of Serial**
+# Anomalies in Camera JSON Files
 
-### **The Problem**
+Each recorder segment (about 10 minutes) has one JSON file. For every frame and every camera it stores:
 
-`chunk_serial_data` in the JSON should go up by one for every serial the sync box sends. In practice four patterns break this:
+| Field | What it is | Healthy step between two frames |
+| --- | --- | --- |
+| `chunk_serial_data` | The sync serial the sync box sent with the frame; the same serial is recorded in the NEV | +1 |
+| `frame_id` | The camera's own frame counter | +1 |
+| `frame_id_abs` | The same counter without wrapping | +1 |
+| `timestamps` | The camera's hardware clock, in nanoseconds | one frame period, about 33.37 ms |
+| `real_times` | The recorder computer's clock when it handled the frame | about 33 ms, with jitter |
 
-- **Type I**: a single serial is 0, between two normal serials.
-- **Type II**: the serial drops to 0, counts 1, 2, ... 127, 0, then returns to the normal stream.
-- **Type III**: consecutive serials differ by more than 1 (skipped values).
-- **Type IV**: the serial is `-1` (not read).
+This page lists every way these fields break, what causes it, and what can be done about it. It is based on a survey of 30 patients: 2,998 segments, 393 million pairs of consecutive frames. In 99.985% of frame pairs, after undoing the truncation described in category 1, the serial, `frame_id` and hardware timestamp all advance by exactly one frame.
 
-Type I and Type II have one cause, explained below, which also produces a third, longer pattern that was not described before. Type III and Type IV are different and are covered at the end.
+## Summary
+
+| # | Category | How common | Is the frame in the MP4? | Can it be fixed? | video-sync |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [Serial truncated at its first zero byte](#1-serial-truncated-at-its-first-zero-byte) | 2.2% of frames, every patient | yes | yes | restored by `restore_truncated_serials` |
+| 2 | [Serial not read (-1)](#2-serial-not-read-1) | 261 frames, mostly the first frames of a segment | yes | yes, from the neighbouring serials | frame left out |
+| 3 | [Dropped frames](#3-dropped-frames) | about 50,000 gaps, 99% in two patients | no | nothing to fix | serials without a frame get `mp4_frame_idx = -1` |
+| 4 | [`frame_id` wraps at 65,535](#4-frame_id-wraps-at-65535) | every 65,535 frames, every patient | yes | use `frame_id_abs` | `frame_id` not used for sync |
+| 5 | [Wrong hardware timestamp](#5-wrong-hardware-timestamp) | about 50 frames set to 0, about 10 shifted stretches | yes | yes, by interpolation | not used by serial sync |
+| 6 | [Frame written out of order](#6-frame-written-out-of-order) | 1 case | yes | not needed for serial sync | each frame keeps its own serial |
+| 7 | [Corrupted frame metadata](#7-corrupted-frame-metadata) | 1 case | yes | not needed for serial sync | serial is intact |
+
+Formerly used names: Type I and Type II are category 1, Type III is category 3, Type IV is category 2, and the frame ID overflow is category 4.
+
+The recorder computer time (`real_times`) has its own limits, described [at the end](#recorder-computer-time-real_times), along with [file-level observations](#file-level-observations).
 
 ---
 
-### **Cause: serials cut at their first zero byte**
+## 1. Serial truncated at its first zero byte
+
+### What it looks like
+
+The serial suddenly becomes a small number for one frame or for a run of frames, while `frame_id` and the hardware timestamp continue normally.
+
+### Cause
 
 The sync box sends each serial as 5 bytes of 7 bits, least significant byte first. The recorder reads them like this:
 
@@ -34,7 +57,7 @@ if self.gpio_settings['line3'] == 'SerialOn':
 frame_metadata["chunk_serial_data"].append(frame_count)
 ```
 
-`c.ChunkSerialData` comes back as a string. A C string ends at its first byte that is 0, so the bytes from the lowest zero byte upward are lost, and `frame_count` is built only from the bytes below it.
+`c.ChunkSerialData` comes back as a string. A C string ends at its first byte that is 0, so the bytes from the lowest zero byte upward are lost and `frame_count` is built only from the bytes below it.
 
 The same rule in decimal digits, reading from the right and stopping at the first 0:
 
@@ -45,23 +68,19 @@ The same rule in decimal digits, reading from the right and stopping at the firs
 | 3,005 | 5, then 0: stop | 5 |
 | 3,050 | 0: stop at once | 0 |
 
-With 7-bit bytes, each "digit" runs from 0 to 127. Where the lowest zero byte is decides what the JSON shows:
+With 7-bit bytes each "digit" runs from 0 to 127. Which byte is the lowest zero decides what the JSON shows:
 
-| Lowest zero byte | Stored value | How often | Lasts | Known as |
-| --- | --- | --- | --- | --- |
-| byte 1 (lowest) | 0 | every 128 serials | 1 serial | Type I |
-| byte 2 | 1 ... 127 | every 16,384 serials | 128 serials | Type II |
-| byte 3 | 0 ... 16,383 | every 2,097,152 serials (about 19.4 h at 30 Hz) | 16,384 serials (about 9 min at 30 Hz) | not described before |
+| Lowest zero byte | Stored value | How often | Lasts | Share of frames |
+| --- | --- | --- | --- | ---: |
+| byte 1 (lowest) | 0 | every 128 serials | 1 frame | 0.78% |
+| byte 2 | 1 ... 127 | every 16,384 serials | 128 frames | 0.77% |
+| byte 3 | 0 ... 16,383 | every 2,097,152 serials (about 19.4 h) | 16,384 frames (about 9 min) | 0.67% |
 
-The frames themselves are fine; only their serial was stored wrongly.
+### Examples
 
----
+Bytes are written from the highest to the lowest, `[byte 4, byte 3, byte 2, byte 1]`. Each table shows consecutive frames of one camera.
 
-### **Examples**
-
-Bytes are written from the highest to the lowest, `[byte 4, byte 3, byte 2, byte 1]`. The examples below are consecutive frames of one camera recorded at 30 Hz.
-
-#### **Lowest byte is 0 (Type I)**
+**Lowest byte is 0** (formerly Type I):
 
 | Frame | True serial | Bytes | Stored |
 | ---: | ---: | --- | ---: |
@@ -69,35 +88,7 @@ Bytes are written from the highest to the lowest, `[byte 4, byte 3, byte 2, byte
 | 80 | 19,398,016 | [9, 31, 123, **0**] | **0** |
 | 81 | 19,398,017 | [9, 31, 123, 1] | 19,398,017 |
 
-The same pattern in an example file, where 20,323,584 = [9, 88, 58, **0**] was stored as 0:
-
-[YFC_20240719_091054.json](discontinuity-in-json/YFC_20240719_091054.json)
-
-```json
-"chunk_serial_data": [
-        20323583,
-        20323583,
-        20323583,
-        20323583,
-        20323583
-    ], 
-    [
-        0,
-        0,
-        0,
-        0,
-        0
-    ],
-    [
-        20323585,
-        20323585,
-        20323585,
-        20323585,
-        20323585
-    ],
-```
-
-#### **Second byte is 0 (Type II)**
+**Second byte is 0** (formerly Type II):
 
 | Frame | True serial | Bytes | Stored |
 | ---: | ---: | --- | ---: |
@@ -109,210 +100,9 @@ The same pattern in an example file, where 20,323,584 = [9, 88, 58, **0**] was s
 | 848 | 19,398,784 | [9, 32, 1, **0**] | **0** |
 | 849 | 19,398,785 | [9, 32, 1, 1] | 19,398,785 |
 
-While the second byte is 0, only the lowest byte survives, so 128 frames read 0, 1, ... 127. In the example files below, 20,332,544 = [9, 89, 0, 0] starts the same run. In the slower camera of the last two files the serial advances about 5 per frame, so the run reads 1, 6, 11, ...: 5,537,792 = [2, 82, 0, 0] starts it.
+A camera running slower than the sync box shows the same run with gaps, for example 1, 6, 11, 16, ... after 5,537,792 = [2, 82, 0, 0].
 
-[YFC_20240719_091054.json](discontinuity-in-json/YFC_20240719_091054.json)
-
-```json
-"chunk_serial_data": [
-        20332543,
-        20332543,
-        20332543,
-        20332543,
-        20332543
-    ],
-    [
-        0,
-        0,
-        0,
-        0,
-        0
-    ],
-    [
-        1,
-        1,
-        1,
-        1,
-        1
-    ],
-    ...
-    [
-        127,
-        127,
-        127,
-        127,
-        127
-    ],
-    [
-        0,
-        0,
-        0,
-        0,
-        0
-    ],
-    [
-        20332673,
-        20332673,
-        20332673,
-        20332673,
-        20332673
-    ],
-```
-
-[utsw_TRD011_day_3_20240718_095846.json](discontinuity-in-json/utsw_TRD011_day_3_20240718_095846.json)
-
-```json
-"chunk_serial_data": 
-        [
-            5537789
-        ],
-        [
-            1
-        ],
-        [
-            6
-        ],
-        [
-            11
-        ],
-        [
-            16
-        ],
-        [
-            21
-        ],
-        [
-            25
-        ],
-        [
-            33
-        ],
-        [
-            38
-        ],
-        [
-            42
-        ],
-        [
-            47
-        ],
-        [
-            51
-        ],
-        [
-            59
-        ],
-        [
-            63
-        ],
-        [
-            67
-        ],
-        [
-            72
-        ],
-        [
-            76
-        ],
-        [
-            81
-        ],
-        [
-            86
-        ],
-        [
-            93
-        ],
-        [
-            98
-        ],
-        [
-            103
-        ],
-        [
-            108
-        ],
-        [
-            113
-        ],
-        [
-            118
-        ],
-        [
-            122
-        ],
-        [
-            127
-        ],
-        [
-            5537923
-        ],
-```
-
-[utsw_TRD011_day_3_20240718_180417.json](discontinuity-in-json/utsw_TRD011_day_3_20240718_180417.json)
-
-```json
-"chunk_serial_data": 
-        [
-            6422523
-        ],
-        [
-            1
-        ],
-        [
-            10
-        ],
-        [
-            18
-        ],
-        [
-            26
-        ],
-        [
-            32
-        ],
-        [
-            43
-        ],
-        [
-            50
-        ],
-        [
-            54
-        ],
-        [
-            63
-        ],
-        [
-            70
-        ],
-        [
-            79
-        ],
-        [
-            86
-        ],
-        [
-            94
-        ],
-        [
-            101
-        ],
-        [
-            109
-        ],
-        [
-            120
-        ],
-        [
-            125
-        ],
-        [
-            6422659
-        ],
-```
-
-#### **Third byte is 0 (new)**
+**Third byte is 0** (not described before):
 
 | Frame | True serial | Bytes | Stored |
 | ---: | ---: | --- | ---: |
@@ -327,183 +117,174 @@ While the second byte is 0, only the lowest byte survives, so 128 frames read 0,
 | | 20,987,903 | [10, **0**, 127, 127] | **16,383** |
 | | 20,987,904 | [10, 1, **0**, **0**] | **0** |
 
-While the third byte is 0, only the two lowest bytes survive, for 16,384 serials. The stored values (128 to 16,383 apart from the Type I and Type II patterns inside) look like ordinary serials, so the old handling kept them, and none of these frames matched the NEV. A 10-minute segment that falls in this stretch loses up to 9 minutes of sync.
+Values from 128 to 16,383 look like ordinary serials, so before the fix they were matched against the NEV, found nothing, and a segment in this stretch lost up to 9 minutes of sync.
 
----
+### Fix
 
-### **Other Discontinuities**
+`Videojson.get_camera_df()` calls `pyvideosync.fixanomaly.restore_truncated_serials()`:
 
-These are not caused by truncation and are handled separately.
+1. A serial is complete when it has as many 7-bit bytes as the longest serial in the segment; a shorter one was cut.
+2. Each cut value is replaced by the serial that lies between its neighbouring serials and, cut at its first zero byte (`truncate_at_first_zero_byte()`), gives exactly the stored value. When several fit, the one closest to a straight line between the neighbours is used. No frame rate is assumed.
+3. A value this cannot explain is treated like `-1`. In the survey, every short value was explained.
 
-#### **Type III Discontinuity**  
-[YFB_20240504_052717.json](discontinuity-in-json/YFB_20240504_052717.json)
-
-```json
-"chunk_serial_data": [
-        30133802,
-        30133802,
-        30133803,
-        30133803,
-        30133803
-    ],
-    [
-        30133804,
-        30133804,
-        30133804,
-        30133804,
-        30133804
-    ],
-```
-
-#### **Type IV Discontinuity**  
-[YFC_20240719_091054.json](discontinuity-in-json/YFC_20240719_091054.json)
-
-```json
-"chunk_serial_data": [
-        20323571,
-        20323571,
-        -1,
-        -1,
-        -1
-    ],
-    [
-        20323572,
-        20323572,
-        20323572,
-        20323572,
-        20323572
-    ],
-```
-
-> When `chunk_serial_data == -1`, it was set by the recorder because `ChunkSerialDataLength` was not 5 (see the code above).
-
-The number of entries in `chunk_serial_data` still matches the length of the recording, so none of these patterns means a frame is missing from the video:
-
-```python
->>> with open(json_path, "r") as f:
->>>     json_dic = json.load(f)
->>> len(json_dic["chunk_serial_data"])
-36000
-```
-
----
-
-### **How video-sync Handles It**
-
-`Videojson.get_camera_df()` calls `pyvideosync.fixanomaly.restore_truncated_serials()` on each camera's serials:
-
-1. A serial is complete when it has as many 7-bit bytes as the longest serial in the segment. A shorter one was cut.
-2. Each cut value is replaced by the serial that lies between its neighbouring serials and, cut at its first zero byte, gives exactly the stored value (`truncate_at_first_zero_byte()`). When several fit, the one closest to a straight line between the neighbours is used. No frame rate is assumed.
-3. Values that this cannot explain are treated like `-1`.
-
-What remains are real skips (Type III) and unread serials (Type IV). `interpolate_stream()` lists every serial from the first to the last one and gives those without a frame `mp4_frame_idx = -1`.
-
-On one patient's 392 synced segments (3,136 camera recordings, 56.4 million frames), this raised the frames matched to the NEV from 98.0% to 99.5%. Rows without a video frame fell from 1,348,522 to 47, and no frame that was already matched changed its NEV timestamp.
+On one patient's 392 synced segments this raised the frames matched to the NEV from 98.0% to 99.5%, and no frame that was already matched changed its NEV timestamp.
 
 A fix at the source would be to read the 5 serial bytes as raw bytes instead of as a string in the recorder.
 
 ---
 
-### **Download Example Data**
+## 2. Serial not read (-1)
 
-- [2024-07-19_09:10:54_chunk_discontinuities.json](discontinuity-in-json/2024-07-19_09:10:54_chunk_discontinuities.json)
-- [YFC_20240719_091054.json](discontinuity-in-json/YFC_20240719_091054.json)
-- [Jupyter Notebook to Reproduce Results](notebooks/json_discontinuities.ipynb)
+### What it looks like
 
-## **Discontinuity of Frame ID**
+The serial is `-1`. `frame_id` and the hardware timestamp continue normally.
 
-### **The Problem**
+| Frame | `chunk_serial_data` | `frame_id` | `timestamps` (ns) |
+| ---: | ---: | ---: | ---: |
+| 0 | **-1** | 1 | 950,696,078,449,232 |
+| 1 | 28,482,773 | 2 | 950,696,111,823,680 |
+| 2 | **-1** | 3 | 950,696,145,198,216 |
+| 3 | 28,482,775 | 4 | 950,696,178,590,664 |
+| 4 | 28,482,776 | 5 | 950,696,211,956,080 |
 
-In some cases, the JSON metadata file shows frame counters that jump unexpectedly. However, the **total frame count** remains consistent across multiple verification methods, suggesting that frames are **not actually lost**, but rather the frame ID counter has anomalies.
+### Cause
 
----
+The recorder writes `-1` when `ChunkSerialDataLength` is not 5 (see the code in category 1). 261 frames in the survey, in 28 of 30 patients; 234 of them (90%) are in the first three frames of a segment, the rest scattered.
 
-### **Examples**
+### Fix
 
-#### **Type III Discontinuity**  
-[`YFB_20240504_052717.json`](discontinuity-in-json/YFB_20240504_052717.json)
-
-```json
-{
-  "frames": [
-    [19393, 19393, 19392, 19393, 19392],
-    [19400, 19400, 19399, 19400, 19399]
-  ]
-}
-```
-
-In this case, the frame IDs jump from `19392 → 19399`, indicating a possible counter skip.
-
-#### **Special Discontinuity (Overflow)**  
-[`YFB_20240504_052717.json`](discontinuity-in-json/YFB_20240504_052717.json)
-
-```json
-[
-    65534, 65534, 65535, 65535, 65535
-],
-[
-    65535, 65535, 1, 1, 1
-],
-[
-    1, 1, 2, 2, 2
-],
-[
-    2, 2, 3, 3, 3
-]
-```
-
-This suggests a **16-bit counter overflow** where the frame ID resets after reaching `65535`.
+The frame is fine and its neighbours are complete, so its serial is the neighbouring serial ±1 (28,482,772 and 28,482,774 above). video-sync does not do this yet; the frame is left out of the sync.
 
 ---
 
-### **Observations**
+## 3. Dropped frames
 
-Even when frame IDs show discontinuities:
+### What it looks like
 
-```python
->>> len(yfb_json["frame_id"])
-18000
-```
+The serial, `frame_id` and hardware timestamp all jump by the same number of frames:
 
-The count still returns `18000` frames, indicating **no data loss**.
+| Missing frames | `chunk_serial_data` | `frame_id` | Timestamp step |
+| ---: | --- | --- | ---: |
+| 1 | 30,133,802 → 30,133,804 | 12,656 → 12,658 | 66.77 ms (2 frames) |
+| 6 | 33,879,636 → 33,879,643 | 45,325 → 45,332 | 233.66 ms (7 frames) |
+| 49 | 25,915,209 → 25,915,259 | 20,666 → 20,716 | 1,668.83 ms (50 frames) |
 
-Verifying the video file with `ffmpeg` confirms the full frame count:
+### Cause
 
-```python
-import subprocess
+The camera did not deliver these frames. Because its own frame counter and clock skip together with the serial, this is not a serial error: the frames do not exist in the JSON or in the MP4.
 
-def count_frames_ffmpeg(video_path: str) -> int:
-    cmd = [
-        "ffprobe", "-v", "error", "-select_streams", "v:0",
-        "-count_packets", "-show_entries", "stream=nb_read_packets",
-        "-of", "csv=p=0", video_path
-    ]
-    result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    return int(result.stdout.strip())
-```
+About 50,000 such gaps were found, mostly of one frame. Two patients account for 99% of them (86% and 13%); ten others have between 1 and 212.
 
-Alternatively, with OpenCV:
+### Fix
 
-```python
-self.frame_count = int(self.capture.get(cv2.CAP_PROP_FRAME_COUNT))
-```
-
-Both methods confirm the actual number of frames rendered in the MP4 file matches expectations.
+Nothing to restore. `interpolate_stream()` lists the skipped serials with `mp4_frame_idx = -1`, so a NEV serial without a video frame is visible as such.
 
 ---
 
-### **Conclusion**
+## 4. `frame_id` wraps at 65,535
 
-The irregularities in `frame_id` (such as jumps or resets) are best understood as **counter inconsistencies**, not actual frame drops.
+### What it looks like
 
-- **Total frame count is preserved** in both metadata and video.
-- **Frame ID jumps** (e.g., `19392 → 19399`) or overflows (e.g., `65535 → 1`) are internal to the acquisition system or serialization process.
-- This issue is a **metadata anomaly**, not a data loss or sync error.
+| `frame_id` | 65,534 | 65,535 | **1** | 2 | 3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `frame_id_abs` | 13,837,244 | 13,837,245 | 13,837,246 | 13,837,247 | 13,837,248 |
 
-These anomalies **do not affect** the video content and can be corrected or ignored during post-processing.
+The serial and hardware timestamp continue normally.
+
+### Cause
+
+`frame_id` is a 16-bit counter; after 65,535 it starts again at 1 (0 is skipped). This happens every 65,535 frames, about every 36 minutes, in every patient.
+
+### Fix
+
+Use `frame_id_abs`, which does not wrap. Sync does not use `frame_id`.
 
 ---
 
-### **Download Reference JSON File**
+## 5. Wrong hardware timestamp
 
-- [`YFB_20240505_133351.json`](discontinuity-in-json/YFB_20240505_133351.json)
+### What it looks like
+
+Either a single frame's timestamp is 0:
+
+| Frame | `chunk_serial_data` | `frame_id` | `timestamps` (ns) |
+| ---: | ---: | ---: | ---: |
+| 9,704 | 20,704,147 | 35,564 | 691,057,895,369,208 |
+| 9,705 | 20,704,148 | 35,565 | 691,057,928,752,688 |
+| 9,706 | 20,704,149 | 35,566 | **0** |
+| 9,707 | 20,704,150 | 35,567 | 691,057,995,519,480 |
+
+or a run of frames is shifted by several seconds. In one case the timestamp steps forward by 8,044.69 ms instead of 33.37 ms and, 60 frames later, back by 7,977.91 ms, while the serial and `frame_id` advance by 1 throughout.
+
+### Cause
+
+An error in the camera's timestamp. About 50 zero timestamps and about 10 shifted runs were found, in fewer than 10 patients.
+
+### Fix
+
+The serial and `frame_id` are correct, so the timestamp can be interpolated from the neighbouring frames. Serial-based sync does not use the hardware timestamp; anything that does (for example fitting the camera clock to the NSP clock) has to skip or repair these frames.
+
+---
+
+## 6. Frame written out of order
+
+### What it looks like
+
+| Row | `chunk_serial_data` | `frame_id` | `timestamps` (ns) |
+| ---: | ---: | ---: | ---: |
+| 1 | 305,297,982 | 37,203 | 5,878,609,141,611,272 |
+| 2 | 305,297,984 | 37,205 | 5,878,609,208,369,344 |
+| 3 | 305,297,985 | 37,206 | 5,878,609,241,752,720 |
+| 4 | **305,297,983** | **37,204** | **0** |
+| 5 | 305,297,986 | 37,207 | 5,878,609,275,127,240 |
+
+### Cause
+
+The recorder wrote one frame two places late, with a zero timestamp. One case in the survey.
+
+### Fix
+
+Serial-based sync matches each row by its own serial, so the late frame still gets the right NEV time. The frame probably also sits two places late in the MP4.
+
+---
+
+## 7. Corrupted frame metadata
+
+### What it looks like
+
+| Row | `chunk_serial_data` | `frame_id` | `timestamps` (ns) |
+| ---: | ---: | ---: | ---: |
+| 1 | 602,287,836 | 52,489 | 15,791,706,954,097,936 |
+| 2 | 602,287,837 | 52,490 | **0** |
+| 3 | 602,287,838 | 52,491 | 15,791,707,020,856,136 |
+| 4 | 602,287,839 | **52,482** | **15,791,706,720,466,880** |
+| 5 | 602,287,840 | 52,493 | 15,791,707,087,596,376 |
+
+Row 2 has a zero timestamp; row 4 has a `frame_id` 10 too low and a timestamp about 300 ms early. The serials are intact.
+
+### Cause
+
+Unknown. One case in the survey.
+
+### Fix
+
+Serial-based sync is not affected. The hardware timestamps of rows 2 and 4 can be interpolated as in category 5.
+
+---
+
+## Recorder Computer Time (`real_times`)
+
+`real_times` is when the recorder computer handled the frame, not when the camera exposed it. Consecutive steps vary, for example 24, 20, 15 and 25 ms where the frame period is 33.37 ms. In about 0.1% of frame pairs the step is about 0 or two or more frame periods. It never went backwards in the survey. Use it for coarse alignment only, not for per-frame timing.
+
+## File-Level Observations
+
+- The number of rows in a JSON matches the number of frames in its MP4. Category 3 frames are missing from both.
+- 3 of the 2,998 sampled JSONs had no frames at all.
+- The number of cameras is 4 to 8 depending on the patient, and a camera can be missing from part of a stay.
+- Newer recorder versions add `git_commit`, `git_describe` and `software_version` to the JSON.
+- The frame period is between 33.374 and 33.384 ms in every patient.
+- A JSON can carry a slightly different time in its name than its MP4s, or be missing: see [JSON Timestamp Anomalies](json-diff-timestamp.md).
+
+## How the Survey Was Done
+
+For 100 segments per patient, spread over the stay, and every camera in them, each pair of consecutive frames was described by how much each field changed: the serial (after `restore_truncated_serials`), `frame_id`, and the hardware timestamp in frame periods. Every combination other than "+1, +1, +1 frame" was counted and examples were kept, which separated the categories above. In particular, a serial jump with `frame_id` and timestamp jumping the same amount is a dropped frame (category 3), whereas a serial change with `frame_id` and timestamp advancing by one is a serial problem (categories 1 and 2).
