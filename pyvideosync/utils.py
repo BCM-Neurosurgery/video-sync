@@ -14,12 +14,12 @@ def ts2unix(time_origin, resolution, ts) -> datetime:
     based on the origin time and resolution.
 
     Args:
-        time_origin: e.g. datetime.datetime(2024, 4, 16, 22, 7, 32, 403000)
+        time_origin: e.g. datetime.datetime(2023, 5, 2, 22, 7, 32, 403000)
         resolution: e.g. 30000
         ts: e.g. 37347215
 
     Returns:
-        e.g. 2024-04-16 22:28:17.310167
+        e.g. 2023-05-02 22:28:17.310167
     """
     base_time = datetime(
         time_origin.year,
@@ -443,10 +443,10 @@ def extract_basename(input_path: str) -> str:
     """Extract name from input path
 
     Args:
-        input_path (str): e.g. "/video/video_sync_test_0530_20240530_115639.23512906.mp4"
+        input_path (str): e.g. "/video/video_sync_test_0418_20230418_115639.23512906.mp4"
 
     Returns:
-        str: e.g. video_sync_test_0530_20240530_115639_23512906
+        str: e.g. video_sync_test_0418_20230418_115639_23512906
     """
     basename = os.path.basename(input_path)
     splitted = os.path.splitext(basename)[0]
@@ -470,17 +470,17 @@ def fill_missing_serials_with_gap(data):
 
     Example:
     --------
-    >>> data = [(5412181557, 21428921, datetime(2024, 7, 26, 20, 30, 25, 509900)),
-                (5412182558, 21428922, datetime(2024, 7, 26, 20, 30, 25, 543267)),
-                (5412184559, 21428925, datetime(2024, 7, 26, 20, 30, 25, 609967))]
+    >>> data = [(5412181557, 21428921, datetime(2023, 6, 13, 20, 30, 25, 509900)),
+                (5412182558, 21428922, datetime(2023, 6, 13, 20, 30, 25, 543267)),
+                (5412184559, 21428925, datetime(2023, 6, 13, 20, 30, 25, 609967))]
     >>> result = fill_missing_serials_with_gap(data)
     >>> for row in result:
     >>>     print(row)
-    (5412181557, 21428921, datetime.datetime(2024, 7, 26, 20, 30, 25, 509900))
-    (5412182558, 21428922, datetime.datetime(2024, 7, 26, 20, 30, 25, 543267))
-    (5412183225, 21428923, datetime.datetime(2024, 7, 26, 20, 30, 25, 565500))
-    (5412183891, 21428924, datetime.datetime(2024, 7, 26, 20, 30, 25, 587733))
-    (5412184559, 21428925, datetime.datetime(2024, 7, 26, 20, 30, 25, 609967))
+    (5412181557, 21428921, datetime.datetime(2023, 6, 13, 20, 30, 25, 509900))
+    (5412182558, 21428922, datetime.datetime(2023, 6, 13, 20, 30, 25, 543267))
+    (5412183225, 21428923, datetime.datetime(2023, 6, 13, 20, 30, 25, 565500))
+    (5412183891, 21428924, datetime.datetime(2023, 6, 13, 20, 30, 25, 587733))
+    (5412184559, 21428925, datetime.datetime(2023, 6, 13, 20, 30, 25, 609967))
     """
     if not data:
         return []
@@ -581,7 +581,7 @@ def fill_missing_serials_df(df, timestamp_col, serial_col, utc_timestamp_col):
 def extract_timestamp(filename):
     """
     Extracts the timestamp from a file path. The filename must follow the format:
-    'YFIDatafile_YYYYMMDD_HHMMSS.ext' where '.ext' can be '.mp4' or '.json',
+    'ZZEDatafile_YYYYMMDD_HHMMSS.ext' where '.ext' can be '.mp4' or '.json',
     and returns a datetime object.
 
     Parameters:
@@ -594,11 +594,11 @@ def extract_timestamp(filename):
     ValueError: If the filename does not match the expected pattern.
 
     Example:
-    >>> extract_timestamp('/mnt/datalake/data/emu/YFCDatafile/VIDEO/20240719/YFIDatafile_20241015_094946.23512906.mp4')
-    datetime.datetime(2024, 10, 15, 9, 49, 46)
+    >>> extract_timestamp('/mnt/datalake/data/emu/ZZDDatafile/VIDEO/20230606/ZZEDatafile_20230912_094946.23512906.mp4')
+    datetime.datetime(2023, 9, 12, 9, 49, 46)
 
-    >>> extract_timestamp('/home/user/YFIDatafile_20241015_094946.json')
-    datetime.datetime(2024, 10, 15, 9, 49, 46)
+    >>> extract_timestamp('/home/user/ZZEDatafile_20230912_094946.json')
+    datetime.datetime(2023, 9, 12, 9, 49, 46)
     """
     filename = os.path.basename(filename)
     match = re.search(r"_(\d{8})_(\d{6})(?:\.\d+)?\.(mp4|json)$", filename)
@@ -612,7 +612,7 @@ def extract_timestamp(filename):
 def extract_cam_serial(filename):
     """
     Extracts the camera serial number from a filename of the format:
-    'YFIDatafile_YYYYMMDD_HHMMSS.serial.ext' where '.ext' can be '.mp4' or '.json',
+    'ZZEDatafile_YYYYMMDD_HHMMSS.serial.ext' where '.ext' can be '.mp4' or '.json',
     and returns it as a string.
 
     Parameters:
@@ -625,10 +625,10 @@ def extract_cam_serial(filename):
     ValueError: If the filename does not match the expected pattern.
 
     Example:
-    >>> extract_cam_serial('/mnt/datalake/data/emu/YFCDatafile/VIDEO/20240719/YFIDatafile_20241015_094946.23512906.mp4')
+    >>> extract_cam_serial('/mnt/datalake/data/emu/ZZDDatafile/VIDEO/20230606/ZZEDatafile_20230912_094946.23512906.mp4')
     '23512906'
 
-    >>> extract_cam_serial('/mnt/datalake/data/emu/YFCDatafile/VIDEO/20240719/YFIDatafile_20241015_094946.23512906.mp4')
+    >>> extract_cam_serial('/mnt/datalake/data/emu/ZZDDatafile/VIDEO/20230606/ZZEDatafile_20230912_094946.23512906.mp4')
     None
     """
     filename = os.path.basename(filename)

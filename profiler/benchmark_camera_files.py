@@ -47,15 +47,15 @@ def get_sorted_json_files(directory):
 
     Example:
         If the directory contains files named:
-            - '20240906_long_weekend_test_20240906_153615.json'
-            - '20240906_long_weekend_test_20240906_154616.json'
-            - '20240906_long_weekend_test_20240906_155617.json'
+            - '20230801_long_weekend_test_20230801_153615.json'
+            - '20230801_long_weekend_test_20230801_154616.json'
+            - '20230801_long_weekend_test_20230801_155617.json'
 
         The function will return:
             [
-                '20240906_long_weekend_test_20240906_153615.json',
-                '20240906_long_weekend_test_20240906_154616.json',
-                '20240906_long_weekend_test_20240906_155617.json'
+                '20230801_long_weekend_test_20230801_153615.json',
+                '20230801_long_weekend_test_20230801_154616.json',
+                '20230801_long_weekend_test_20230801_155617.json'
             ]
     """
     # Regex to match the timestamp at the end of the JSON file names
@@ -98,14 +98,14 @@ def find_corresponding_mp4(directory, json_filename, cam_serial):
 
     Example:
         If the directory contains the files:
-            - '20240906_long_weekend_test_20240906_154616.json'
-            - '20240906_long_weekend_test_20240906_154616.23512908.mp4'
+            - '20230801_long_weekend_test_20230801_154616.json'
+            - '20230801_long_weekend_test_20230801_154616.23512908.mp4'
 
         Calling the function with:
-            find_corresponding_mp4('/path/to/dir', '20240906_long_weekend_test_20240906_154616.json', '23512908')
+            find_corresponding_mp4('/path/to/dir', '20230801_long_weekend_test_20230801_154616.json', '23512908')
 
         Will return:
-            '/path/to/dir/20240906_long_weekend_test_20240906_154616.23512908.mp4'
+            '/path/to/dir/20230801_long_weekend_test_20230801_154616.23512908.mp4'
     """
     # Extract the timestamp from the JSON filename
     timestamp_pattern = r"\d{8}_\d{6}"
@@ -116,7 +116,7 @@ def find_corresponding_mp4(directory, json_filename, cam_serial):
             "The provided JSON filename does not contain a valid timestamp."
         )
 
-    # Get the timestamp part from the JSON file (e.g., '20240906_154616')
+    # Get the timestamp part from the JSON file (e.g., '20230801_154616')
     timestamp_str = match.group(0)
 
     # Construct the expected mp4 filename pattern with the cam_serial number

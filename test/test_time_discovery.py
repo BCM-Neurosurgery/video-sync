@@ -64,7 +64,7 @@ def test_flat_raw_utc_uses_paired_ns5_anchor():
     nev.get_chunk_serial_df.return_value = expected
     ns5 = Mock()
     ns5.path = "/data/NSP1-session-001.ns5"
-    ns5.get_timeOrigin.return_value = datetime(2026, 2, 17, 15, 19, 6, 735000)
+    ns5.get_timeOrigin.return_value = datetime(2025, 1, 14, 15, 19, 6, 735000)
     ns5.get_start_timestamp.return_value = 1319438729
 
     result, utc_calibrated = _get_nev_chunk_serial_df(
@@ -74,7 +74,7 @@ def test_flat_raw_utc_uses_paired_ns5_anchor():
     assert result is expected
     assert utc_calibrated is True
     nev.get_chunk_serial_df.assert_called_once_with(
-        reference_time_origin=datetime(2026, 2, 17, 15, 19, 6, 735000),
+        reference_time_origin=datetime(2025, 1, 14, 15, 19, 6, 735000),
         reference_start_timestamp=1319438729,
     )
 
@@ -110,20 +110,20 @@ def test_embedded_anchor_uses_nev_header_for_utc_discovery():
 def test_time_discovery_prefers_realtime_over_repeated_serials():
     with tempfile.TemporaryDirectory() as tmp_dir:
         tmp_path = Path(tmp_dir)
-        old_json = tmp_path / "YFZDatafile_20260727_120000.json"
-        match_json = tmp_path / "YFZDatafile_20260801_124632.json"
+        old_json = tmp_path / "ZZBDatafile_20250605_120000.json"
+        match_json = tmp_path / "ZZBDatafile_20250610_124632.json"
         _write_camera_json(
             old_json,
             [100, 101],
-            ["2026-07-27 17:00:00.000", "2026-07-27 17:00:00.033"],
+            ["2025-06-05 17:00:00.000", "2025-06-05 17:00:00.033"],
         )
         _write_camera_json(
             match_json,
             [100, 101],
-            ["2026-08-01 17:46:32.835", "2026-08-01 17:56:33.654"],
+            ["2025-06-10 17:46:32.835", "2025-06-10 17:56:33.654"],
         )
-        old_timestamp = datetime(2026, 7, 27, 12, 0, 0)
-        match_timestamp = datetime(2026, 8, 1, 12, 46, 32)
+        old_timestamp = datetime(2025, 6, 5, 12, 0, 0)
+        match_timestamp = datetime(2025, 6, 10, 12, 46, 32)
 
         result = _find_overlapping_camera_timestamps(
             {
@@ -134,8 +134,8 @@ def test_time_discovery_prefers_realtime_over_repeated_serials():
             100,
             101,
             LOGGER,
-            nev_start_utc=datetime(2026, 8, 1, 17, 50, 51),
-            nev_end_utc=datetime(2026, 8, 1, 17, 55, 4),
+            nev_start_utc=datetime(2025, 6, 10, 17, 50, 51),
+            nev_end_utc=datetime(2025, 6, 10, 17, 55, 4),
         )
 
         assert result == [match_timestamp]
@@ -144,20 +144,20 @@ def test_time_discovery_prefers_realtime_over_repeated_serials():
 def test_serial_fallback_scans_past_nonmonotonic_range():
     with tempfile.TemporaryDirectory() as tmp_dir:
         tmp_path = Path(tmp_dir)
-        high_json = tmp_path / "YFZDatafile_20260727_120000.json"
-        match_json = tmp_path / "YFZDatafile_20260801_124632.json"
+        high_json = tmp_path / "ZZBDatafile_20250605_120000.json"
+        match_json = tmp_path / "ZZBDatafile_20250610_124632.json"
         _write_camera_json(
             high_json,
             [500, 501],
-            ["2026-07-27 17:00:00.000", "2026-07-27 17:00:00.033"],
+            ["2025-06-05 17:00:00.000", "2025-06-05 17:00:00.033"],
         )
         _write_camera_json(
             match_json,
             [150, 210],
-            ["2026-08-01 17:46:32.835", "2026-08-01 17:56:33.654"],
+            ["2025-06-10 17:46:32.835", "2025-06-10 17:56:33.654"],
         )
-        high_timestamp = datetime(2026, 7, 27, 12, 0, 0)
-        match_timestamp = datetime(2026, 8, 1, 12, 46, 32)
+        high_timestamp = datetime(2025, 6, 5, 12, 0, 0)
+        match_timestamp = datetime(2025, 6, 10, 12, 46, 32)
 
         result = _find_overlapping_camera_timestamps(
             {
@@ -174,7 +174,7 @@ def test_serial_fallback_scans_past_nonmonotonic_range():
 
 
 def test_time_discovery_binary_searches_camera_groups():
-    base_time = datetime(2026, 8, 1)
+    base_time = datetime(2025, 6, 10)
     camera_files = {
         base_time + timedelta(minutes=index): [f"camera_{index}.json"]
         for index in range(1024)
@@ -215,10 +215,10 @@ def test_time_discovery_binary_searches_camera_groups():
 def test_video_file_pool_indexes_root_and_date_subdirectories_once():
     with tempfile.TemporaryDirectory() as tmp_dir:
         camera_dir = Path(tmp_dir)
-        date_dir = camera_dir / "20260217"
+        date_dir = camera_dir / "20250114"
         date_dir.mkdir()
-        root_json = camera_dir / "YFVDatafile_20260217_091000.json"
-        nested_video = date_dir / "YFVDatafile_20260217_091000.18486638.mp4"
+        root_json = camera_dir / "ZZADatafile_20250114_091000.json"
+        nested_video = date_dir / "ZZADatafile_20250114_091000.18486638.mp4"
         ignored_file = date_dir / "notes.txt"
         root_json.touch()
         nested_video.touch()

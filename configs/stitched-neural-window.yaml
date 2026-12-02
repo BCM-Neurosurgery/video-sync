@@ -4,12 +4,12 @@ channel_name: "RoomMic2"
 keep_intermediates: false
 
 jobs:
-  - name: "EMU-0159_convo"
+  - name: "EMU-9001_convo"
     window: neural
     neural:
       kind: pair
-      nev_path: "/path/to/EMU-0159_convo-NSP-1.nev"
-      ns5_path: "/path/to/EMU-0159_convo-NSP-1.ns5"
+      nev_path: "/path/to/EMU-9001_convo-NSP-1.nev"
+      ns5_path: "/path/to/EMU-9001_convo-NSP-1.ns5"
       time_anchor:
         # Use the original recording's first NEV 3.0 containing the start event.
         # This requires the stitched files to preserve the original ticks.

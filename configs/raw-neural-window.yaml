@@ -4,16 +4,16 @@ channel_name: "RoomMic2"
 keep_intermediates: false
 
 jobs:
-  - name: "NSP1-20260217-091906-001"
+  - name: "NSP1-20250114-091906-001"
     window: neural
     neural:
       kind: pair
-      nev_path: "/path/to/NSP1-20260217-091906-001.nev"
-      ns5_path: "/path/to/NSP1-20260217-091906-001.ns5"
+      nev_path: "/path/to/NSP1-20250114-091906-001.nev"
+      ns5_path: "/path/to/NSP1-20250114-091906-001.ns5"
       time_anchor:
         # NEV 3.0: use the original recording start, including for later splits.
         kind: first_raw_nev
-        reference_path: "/path/to/NSP1-20260217-091906-001.nev"
+        reference_path: "/path/to/NSP1-20250114-091906-001.nev"
     video:
       kind: directory
       directory: "/path/to/VIDEO"

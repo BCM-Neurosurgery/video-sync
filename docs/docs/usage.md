@@ -9,5 +9,5 @@ uv run stitch-videos --config path/to/config.yaml
 Example Command
 
 ```sh
-uv run stitch-videos --config /home/auto/CODE/utils/video-sync/Testing/YFITesting/config.yaml
+uv run stitch-videos --config /home/auto/CODE/utils/video-sync/Testing/ZZETesting/config.yaml
 ```

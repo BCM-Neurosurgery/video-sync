@@ -191,8 +191,8 @@ class Nev:
         Example:
             >>> nev.get_chunk_serial_df(timestamp_byte='last')
                     TimeStamps  chunk_serial              UTCTimeStamp
-            0         1345819       583208  2024-04-16 21:48:17.195433
-            1         1346821       583209  2024-04-16 21:48:17.228833
+            0         1345819       583208  2023-05-02 21:48:17.195433
+            1         1346821       583209  2023-05-02 21:48:17.228833
         """
         assert self.has_unparsed_data(), "No unparsed data available."
         assert timestamp_byte in [

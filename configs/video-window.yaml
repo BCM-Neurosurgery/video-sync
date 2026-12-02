@@ -4,14 +4,14 @@ channel_name: "RoomMic2"
 keep_intermediates: false
 
 jobs:
-  - name: "YFVDatafile_20260217_091320"
+  - name: "ZZADatafile_20250114_091320"
     window: video
     video:
       kind: file
-      mp4_path: "/path/to/YFVDatafile_20260217_091320.18486638.mp4"
+      mp4_path: "/path/to/ZZADatafile_20250114_091320.18486638.mp4"
       # The sibling JSON is inferred from the MP4 name. Set json_path only if
       # the JSON file lives elsewhere.
-      # json_path: "/path/to/YFVDatafile_20260217_091320.json"
+      # json_path: "/path/to/ZZADatafile_20250114_091320.json"
     neural:
       kind: directory
       directory: "/path/to/DATA/one-recording"
@@ -20,6 +20,6 @@ jobs:
       time_anchor:
         kind: first_raw_nev
         # Every selected split must share this recording and NSP clock.
-        reference_path: "/path/to/DATA/one-recording/NSP1-20260217-091906-001.nev"
+        reference_path: "/path/to/DATA/one-recording/NSP1-20250114-091906-001.nev"
     # Fail rather than silently shorten the requested video window.
     coverage: require_full
