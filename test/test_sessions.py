@@ -32,8 +32,8 @@ def _touch(path: Path) -> Path:
 def test_explicit_session_selects_one_mp4_and_json(tmp_path):
     nev_path = _touch(tmp_path / "data" / "NSP1-session-001.nev")
     ns5_path = _touch(tmp_path / "data" / "NSP1-session-001.ns5")
-    json_path = _touch(tmp_path / "video" / "YFVDatafile_20260217_091320.json")
-    mp4_path = _touch(tmp_path / "video" / "YFVDatafile_20260217_091320.18486638.mp4")
+    json_path = _touch(tmp_path / "video" / "ZZADatafile_20250114_091320.json")
+    mp4_path = _touch(tmp_path / "video" / "ZZADatafile_20250114_091320.18486638.mp4")
     config_path = _write_config(
         tmp_path,
         {
@@ -99,11 +99,11 @@ def test_legacy_flat_directory_resolves_all_raw_pairs(tmp_path):
 
 
 def test_legacy_single_stitched_directory_resolves_first_raw_nev(tmp_path):
-    stitched_dir = tmp_path / "stitched" / "EMU-0159_convo"
+    stitched_dir = tmp_path / "stitched" / "EMU-9001_convo"
     video_dir = tmp_path / "video"
     video_dir.mkdir()
-    _touch(stitched_dir / "EMU-0159_convo-NSP-1.nev")
-    _touch(stitched_dir / "EMU-0159_convo-NSP-1.ns5")
+    _touch(stitched_dir / "EMU-9001_convo-NSP-1.nev")
+    _touch(stitched_dir / "EMU-9001_convo-NSP-1.ns5")
     first_nev_path = _touch(tmp_path / "raw" / "NSP1-raw-001.nev")
     config_path = _write_config(
         tmp_path,
@@ -119,7 +119,7 @@ def test_legacy_single_stitched_directory_resolves_first_raw_nev(tmp_path):
     run_spec = resolve_run_spec(PathUtils(str(config_path), timestamp=None))
 
     assert len(run_spec.sessions) == 1
-    assert run_spec.sessions[0].name == "EMU-0159_convo"
+    assert run_spec.sessions[0].name == "EMU-9001_convo"
     assert run_spec.sessions[0].time_anchor == TimeAnchor(
         kind="first_raw_nev", reference_path=first_nev_path
     )
@@ -199,9 +199,9 @@ def test_explicit_session_rejects_missing_video_file(tmp_path):
                     "time_anchor": "paired_ns5",
                     "video": {
                         "kind": "explicit",
-                        "json_path": str(tmp_path / "YFVDatafile_20260217_091320.json"),
+                        "json_path": str(tmp_path / "ZZADatafile_20250114_091320.json"),
                         "mp4_paths": [
-                            str(tmp_path / "YFVDatafile_20260217_091320.18486638.mp4")
+                            str(tmp_path / "ZZADatafile_20250114_091320.18486638.mp4")
                         ],
                     },
                 }
@@ -266,13 +266,13 @@ def test_explicit_mp4_list_infers_selected_camera_serials(tmp_path):
                     "video": {
                         "kind": "explicit",
                         "json_path": str(
-                            _touch(tmp_path / "YFVDatafile_20260217_091320.json")
+                            _touch(tmp_path / "ZZADatafile_20250114_091320.json")
                         ),
                         "mp4_paths": [
                             str(
                                 _touch(
                                     tmp_path
-                                    / "YFVDatafile_20260217_091320.18486638.mp4"
+                                    / "ZZADatafile_20250114_091320.18486638.mp4"
                                 )
                             )
                         ],
@@ -302,13 +302,13 @@ def test_explicit_mp4_mapping_rejects_mismatched_camera_key(tmp_path):
                     "video": {
                         "kind": "explicit",
                         "json_path": str(
-                            _touch(tmp_path / "YFVDatafile_20260217_091320.json")
+                            _touch(tmp_path / "ZZADatafile_20250114_091320.json")
                         ),
                         "mp4_paths": {
                             "23512014": str(
                                 _touch(
                                     tmp_path
-                                    / "YFVDatafile_20260217_091320.18486638.mp4"
+                                    / "ZZADatafile_20250114_091320.18486638.mp4"
                                 )
                             )
                         },
@@ -341,8 +341,8 @@ def test_video_selection_rejects_duplicate_camera_serials(tmp_path):
 
 
 def test_explicit_video_selection_builds_and_reuses_one_index(tmp_path):
-    json_path = _touch(tmp_path / "YFVDatafile_20260217_091320.json")
-    mp4_path = _touch(tmp_path / "YFVDatafile_20260217_091320.18486638.mp4")
+    json_path = _touch(tmp_path / "ZZADatafile_20250114_091320.json")
+    mp4_path = _touch(tmp_path / "ZZADatafile_20250114_091320.18486638.mp4")
     selection = VideoSelection(
         kind="explicit",
         json_paths=(json_path,),
@@ -363,8 +363,8 @@ def test_video_window_job_discovers_all_candidate_neural_pairs(tmp_path):
     for stem in ["NSP1-session-001", "NSP1-session-002"]:
         _touch(neural_root / "recording" / f"{stem}.nev")
         _touch(neural_root / "recording" / f"{stem}.ns5")
-    mp4_path = _touch(tmp_path / "video" / "YFVDatafile_20260217_091320.18486638.mp4")
-    json_path = _touch(tmp_path / "video" / "YFVDatafile_20260217_091320.json")
+    mp4_path = _touch(tmp_path / "video" / "ZZADatafile_20250114_091320.18486638.mp4")
+    json_path = _touch(tmp_path / "video" / "ZZADatafile_20250114_091320.json")
     config_path = _write_config(
         tmp_path,
         {
@@ -405,8 +405,8 @@ def test_video_window_job_discovers_all_candidate_neural_pairs(tmp_path):
 
 def test_video_window_rejects_mismatched_mp4_and_json_groups(tmp_path):
     neural_path = tmp_path / "NSP1-session-001"
-    mp4_path = _touch(tmp_path / "YFVDatafile_20260217_091320.18486638.mp4")
-    json_path = _touch(tmp_path / "YFVDatafile_20260217_091321.json")
+    mp4_path = _touch(tmp_path / "ZZADatafile_20250114_091320.18486638.mp4")
+    json_path = _touch(tmp_path / "ZZADatafile_20250114_091321.json")
     config_path = _write_config(
         tmp_path,
         {

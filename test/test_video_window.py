@@ -42,7 +42,7 @@ def _context(tmp_path, name, serials, timestamps):
         ns5_path=tmp_path / f"{name}.ns5",
         time_anchor=TimeAnchor(kind="paired_ns5"),
     )
-    utc_start = datetime(2026, 2, 17, 9, 13, 20)
+    utc_start = datetime(2025, 1, 14, 9, 13, 20)
     frame_times = [
         utc_start + timedelta(seconds=index / 30) for index in range(len(serials))
     ]
@@ -66,18 +66,18 @@ def _context(tmp_path, name, serials, timestamps):
 
 
 def _video_job(tmp_path, contexts):
-    json_path = tmp_path / "YFVDatafile_20260217_091320.json"
-    mp4_path = tmp_path / "YFVDatafile_20260217_091320.18486638.mp4"
+    json_path = tmp_path / "ZZADatafile_20250114_091320.json"
+    mp4_path = tmp_path / "ZZADatafile_20250114_091320.18486638.mp4"
     json_path.write_text(
         json.dumps(
             {
                 "serials": ["18486638"],
                 "timestamps": [[0], [1], [2], [3]],
                 "real_times": [
-                    "2026-02-17 09:13:20.000000",
-                    "2026-02-17 09:13:20.033333",
-                    "2026-02-17 09:13:20.066667",
-                    "2026-02-17 09:13:20.100000",
+                    "2025-01-14 09:13:20.000000",
+                    "2025-01-14 09:13:20.033333",
+                    "2025-01-14 09:13:20.066667",
+                    "2025-01-14 09:13:20.100000",
                 ],
                 "chunk_serial_data": [[500], [501], [502], [503]],
                 "frame_id": [[0], [1], [2], [3]],
@@ -98,7 +98,7 @@ def _video_job(tmp_path, contexts):
         ),
         coverage="require_full",
     )
-    return job, {datetime(2026, 2, 17, 9, 13, 20): [str(json_path), str(mp4_path)]}
+    return job, {datetime(2025, 1, 14, 9, 13, 20): [str(json_path), str(mp4_path)]}
 
 
 def test_video_window_combines_frame_mappings_from_multiple_ns5_files(tmp_path):
@@ -152,7 +152,7 @@ def test_video_window_selects_adjacent_ns5_segments_for_full_coverage(tmp_path):
         _context(tmp_path, "NSP1-002", [502, 503], [200, 201]),
     ]
     job, _ = _video_job(tmp_path, contexts)
-    start = datetime(2026, 2, 17, 9, 13, 20)
+    start = datetime(2025, 1, 14, 9, 13, 20)
     sample = timedelta(seconds=1 / 30000)
 
     with patch(
@@ -173,7 +173,7 @@ def test_video_window_rejects_a_gap_between_ns5_segments(tmp_path):
         _context(tmp_path, "NSP1-002", [502, 503], [200, 201]),
     ]
     job, _ = _video_job(tmp_path, contexts)
-    start = datetime(2026, 2, 17, 9, 13, 20)
+    start = datetime(2025, 1, 14, 9, 13, 20)
     sample = timedelta(seconds=1 / 30000)
 
     with (

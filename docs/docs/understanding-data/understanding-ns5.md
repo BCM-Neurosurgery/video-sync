@@ -43,7 +43,7 @@ Below is an example output of the parsed NS5 basic header using the `get_basic_h
  'Comment': '',
  'Period': 1,
  'TimeStampResolution': 30000,
- 'TimeOrigin': datetime.datetime(2024, 7, 17, 13, 35, 39, 30000),
+ 'TimeOrigin': datetime.datetime(2023, 6, 4, 13, 35, 39, 30000),
  'ChannelCount': 6}
 ```
 

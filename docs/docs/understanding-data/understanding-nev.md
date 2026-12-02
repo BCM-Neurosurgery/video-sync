@@ -25,7 +25,7 @@ The basic header contains global metadata about the recording session, including
  'BytesInDataPackets': 108,
  'TimeStampResolution': 30000,
  'SampleTimeResolution': 30000,
- 'TimeOrigin': datetime.datetime(2024, 7, 17, 11, 55, 38, 670000),
+ 'TimeOrigin': datetime.datetime(2023, 6, 4, 11, 55, 38, 670000),
  'CreatingApplication': 'File Dialog v7.6.1',
  'Comment': '',
  'NumExtendedHeaders': 818}
@@ -339,8 +339,8 @@ def get_chunk_serial_df(self, timestamp_byte: str = "first"):
     Example:
         >>> nev.get_chunk_serial_df(timestamp_byte='last')
                 TimeStamps  chunk_serial              UTCTimeStamp
-        0         1345819       583208  2024-04-16 21:48:17.195433
-        1         1346821       583209  2024-04-16 21:48:17.228833
+        0         1345819       583208  2023-05-02 21:48:17.195433
+        1         1346821       583209  2023-05-02 21:48:17.228833
     """
     assert self.has_unparsed_data(), "No unparsed data available."
     assert timestamp_byte in [

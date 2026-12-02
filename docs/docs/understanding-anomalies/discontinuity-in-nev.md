@@ -81,4 +81,3 @@ Refer to the function `get_chunk_serial_df()` in `pyvideosync.nev` for the full 
 ### **Download**
 
 - [`digital_events_df.csv`](discontinuity-in-nev/digital_events_df.csv)
-- [`NSP1-20240416-164732-001.nev`](discontinuity-in-nev/NSP1-20240416-164732-001.nev)

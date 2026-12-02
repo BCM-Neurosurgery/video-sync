@@ -33,15 +33,15 @@ During recording, both video and JSON metadata files are saved in **segments** (
 For example, a 10-minute recording may result in multiple `.mp4` files per each camera and a corresponding `.json` metadata file:
 
 ```bash
--r--r-----+ 1 root datalake 441M Mar 18 11:30 YFMDatafile_20250318_110436.18486638.mp4
--r--r-----+ 1 root datalake 323M Mar 18 11:30 YFMDatafile_20250318_110436.18486644.mp4
--r--r-----+ 1 root datalake 216M Mar 18 11:30 YFMDatafile_20250318_110436.23505577.mp4
--r--r-----+ 1 root datalake 717M Mar 18 11:30 YFMDatafile_20250318_110436.23512012.mp4
--r--r-----+ 1 root datalake 233M Mar 18 11:30 YFMDatafile_20250318_110436.23512013.mp4
--r--r-----+ 1 root datalake 232M Mar 18 11:30 YFMDatafile_20250318_110436.23512014.mp4
--r--r-----+ 1 root datalake 362M Mar 18 11:30 YFMDatafile_20250318_110436.23512906.mp4
--r--r-----+ 1 root datalake 623M Mar 18 11:30 YFMDatafile_20250318_110436.23512908.mp4
--r--r-----+ 1 root datalake 9.4M Mar 18 11:30 YFMDatafile_20250318_110436.json
+-r--r-----+ 1 root datalake 441M May  7 11:30 ZZFDatafile_20240507_110436.18486638.mp4
+-r--r-----+ 1 root datalake 323M May  7 11:30 ZZFDatafile_20240507_110436.18486644.mp4
+-r--r-----+ 1 root datalake 216M May  7 11:30 ZZFDatafile_20240507_110436.23505577.mp4
+-r--r-----+ 1 root datalake 717M May  7 11:30 ZZFDatafile_20240507_110436.23512012.mp4
+-r--r-----+ 1 root datalake 233M May  7 11:30 ZZFDatafile_20240507_110436.23512013.mp4
+-r--r-----+ 1 root datalake 232M May  7 11:30 ZZFDatafile_20240507_110436.23512014.mp4
+-r--r-----+ 1 root datalake 362M May  7 11:30 ZZFDatafile_20240507_110436.23512906.mp4
+-r--r-----+ 1 root datalake 623M May  7 11:30 ZZFDatafile_20240507_110436.23512908.mp4
+-r--r-----+ 1 root datalake 9.4M May  7 11:30 ZZFDatafile_20240507_110436.json
 ```
 
 ### Filename Format

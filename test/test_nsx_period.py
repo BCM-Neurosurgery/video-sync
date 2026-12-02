@@ -202,7 +202,7 @@ def test_read_nsx_time_bounds_scans_headers_without_loading_samples():
     first_packet = b"\x01" + pack("<I", 900) + pack("<I", 3) + bytes(12)
     second_packet = b"\x01" + pack("<I", 910) + pack("<I", 2) + bytes(8)
     datafile = BytesIO(bytes(header_size) + first_packet + second_packet)
-    origin = datetime(2026, 2, 17, 9, 0, 0)
+    origin = datetime(2025, 1, 14, 9, 0, 0)
 
     class FakeNsxFile:
         def __init__(self, _):
