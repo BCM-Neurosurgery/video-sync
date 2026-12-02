@@ -1,7 +1,20 @@
-from brpylib import NevFile
+"""Read Blackrock NEV files.
+
+Module-level functions read the file directly, without brpylib: the data
+packets in bounded blocks and the sync serials (five 7-bit bytes sent as
+digital events). The basic header is read by pyvideosync.nev_header. The Nev
+class loads a whole file with brpylib.
+"""
+
+from pathlib import Path
+
+import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+
+from pyvideosync.clock_fit.models import SERIAL_EVENT_COLUMNS
+from pyvideosync.nev_header import NevHeader, read_nev_header
 from pyvideosync.utils import (
+    INT64_MAX,
     fill_missing_serials_with_gap,
     ts2min,
     ts2unix,
@@ -10,12 +23,96 @@ from pyvideosync.utils import (
 )
 
 
+PACKETS_PER_READ = 16384
+DIGITAL_PACKET_ID = 0
+SERIAL_BYTE_REASON = 129   # digital-event insertion reason of one serial byte
+SERIAL_BYTE_COUNT = 5      # a serial is five 7-bit bytes, least significant first
+
+
+def iter_nev_packets(nev_path, header: NevHeader, fields: dict):
+    """Yield the data packets in blocks, checking that ticks never go backwards.
+
+    Each block is a structured array with "tick", "packet_id" and the extra
+    fields, given as {name: (numpy format, byte offset in the packet)}.
+    A file with a header but no packets yields nothing.
+    """
+    packet_dtype = np.dtype({
+        "names": ["tick", "packet_id", *fields],
+        "formats": ["<u8", "<u2", *(fmt for fmt, _ in fields.values())],
+        "offsets": [0, 8, *(offset for _, offset in fields.values())],
+        "itemsize": header.packet_bytes,
+    })
+    payload_bytes = Path(nev_path).stat().st_size - header.header_bytes
+    if payload_bytes < 0 or payload_bytes % header.packet_bytes:
+        raise ValueError(f"truncated NEV packet data: {nev_path}")
+    previous_tick = None
+    with Path(nev_path).open("rb") as stream:
+        stream.seek(header.header_bytes)
+        while payload_bytes:
+            block_bytes = min(payload_bytes, header.packet_bytes * PACKETS_PER_READ)
+            block = stream.read(block_bytes)
+            if len(block) != block_bytes:
+                raise ValueError(f"truncated NEV packet data: {nev_path}")
+            packets = np.frombuffer(block, dtype=packet_dtype)
+            ticks = packets["tick"]
+            if ticks.max() > INT64_MAX:
+                raise ValueError(f"NEV timestamps exceed the int64 range: {nev_path}")
+            if (previous_tick is not None and int(ticks[0]) < previous_tick) or np.any(ticks[1:] < ticks[:-1]):
+                raise ValueError(f"NEV timestamp reset or out-of-order packets: {nev_path}")
+            previous_tick = int(ticks[-1])
+            yield packets
+            payload_bytes -= block_bytes
+
+
+def decode_serial(byte_values) -> int:
+    """Combine 7-bit serial bytes, least significant first, into one number."""
+    return sum(value << (7 * position) for position, value in enumerate(byte_values))
+
+
+def read_observed_serial_events(nev_path, expected_tick_hz) -> pd.DataFrame:
+    """Return one row per complete sync serial (SERIAL_EVENT_COLUMNS): its value and the tick of its first byte.
+
+    A complete serial is exactly five serial bytes between other digital
+    events. Incomplete or overlong runs are skipped; nothing is filled in
+    (unlike Nev.get_chunk_serial_df). Requires NEV FileSpec 3.0.
+    """
+    header = read_nev_header(nev_path)
+    header.require_file_spec_3("Sync serial decoding", nev_path)
+    if header.tick_hz != expected_tick_hz:
+        raise ValueError(f"NEV tick rate {header.tick_hz} Hz differs from the expected {expected_tick_hz} Hz")
+    if header.packet_bytes < 16:
+        raise ValueError(f"NEV packets are too small for digital events: {nev_path}")
+
+    events, run_ticks, run_values = [], [], []
+
+    def close_run():
+        if len(run_values) == SERIAL_BYTE_COUNT:
+            if any(not 0 <= value < 128 for value in run_values):
+                raise ValueError("NEV serial packet contains a non-7-bit value")
+            events.append((decode_serial(run_values), run_ticks[0]))
+        run_ticks.clear()
+        run_values.clear()
+
+    for packets in iter_nev_packets(nev_path, header, {"reason": ("u1", 10), "value": ("<u2", 12)}):
+        digital = packets[packets["packet_id"] == DIGITAL_PACKET_ID]
+        for tick, reason, value in zip(digital["tick"].tolist(), digital["reason"].tolist(), digital["value"].tolist()):
+            if reason != SERIAL_BYTE_REASON:
+                close_run()
+                continue
+            run_ticks.append(tick)
+            run_values.append(value)
+    close_run()
+    return pd.DataFrame(events, columns=list(SERIAL_EVENT_COLUMNS))
+
+
 class Nev:
     """
     Read NEV file into object
     """
 
     def __init__(self, path):
+        from brpylib import NevFile  # imported here so the functions above do not need brpylib
+
         self.path = path
         self.nevObj = NevFile(path)
         self.nevDict = vars(self.nevObj)
@@ -89,12 +186,7 @@ class Nev:
         Returns:
         619155
         """
-        # Convert each number to a 7-bit binary string with leading zeros
-        binary_strings = [format(num, "07b") for num in nums][::-1]
-        # Concatenate all binary strings into one long binary string
-        full_binary_string = "".join(binary_strings)
-        # Convert the concatenated binary string to a decimal number
-        return int(full_binary_string, 2)
+        return decode_serial(nums)
 
     def get_digital_events_df(self):
         """
@@ -263,6 +355,8 @@ class Nev:
             end (int): Ending index for slicing the data (optional, defaults to None).
             ax (matplotlib.axes.Axes): Existing matplotlib axis to draw on (optional).
         """
+        import matplotlib.pyplot as plt  # only needed for plotting
+
         # get digital events df
         digital_events_df = self.get_digital_events_df()
 
