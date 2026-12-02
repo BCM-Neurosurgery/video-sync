@@ -14,7 +14,7 @@ Each recorder segment (about 10 minutes) has one JSON file. For every frame and 
 
 | # | Category | How common | Is the frame in the MP4? | Fixed in video-sync? |
 | --- | --- | --- | --- | --- |
-| 1 | [Serial truncated at its first zero byte](#1-serial-truncated-at-its-first-zero-byte) | 2.3% (26.8 million frames), every patient | yes | **Fixed** for matching: `get_camera_df` restores each serial with `restore_truncated_serials`. The serial-range camera search (`get_min_max_chunk_serial`) still reads raw serials, which only widens that search |
+| 1 | [Serial truncated at its first zero byte](#1-serial-truncated-at-its-first-zero-byte) | 2.3% (26.8 million frames), every patient | yes | **Fixed**: `restore_truncated_serials` rebuilds the full serial, both for matching (`get_camera_df`) and for the serial-range camera search (`get_min_max_chunk_serial`) |
 | 2 | [Serial not read (-1)](#2-serial-not-read-1) | 0.00003% (335 frames), mostly the first frames of a segment | yes | **Not yet**: the serial can be filled in from its neighbours (±1); today the frame is left out |
 | 3 | [Dropped frames](#3-dropped-frames) | 0.006% (72,006 gaps), 14 patients | no | **Can't be fixed**: the frames were never recorded; their serials are listed with `mp4_frame_idx = -1` |
 | 4 | [`frame_id` wraps at 65,535](#4-frame_id-wraps-at-65535) | 0.0015% (17,809 wraps), every patient | yes | **No fix needed** for matching, which does not use `frame_id`. The `frame_id` column of the serial-sync CSV is the raw, wrapping value; `frame_id_abs` does not wrap |
@@ -129,7 +129,7 @@ Values from 128 to 16,383 look like ordinary serials, so before the fix they wer
 
 On one patient's 392 synced segments this raised the frames matched to the NEV from 98.0% to 99.5%, and no frame that was already matched changed its NEV timestamp.
 
-One place still reads the raw serials: `get_min_max_chunk_serial()`, which finds the recorder segments overlapping a NEV by serial range when a neural-window job has no UTC anchor. It drops values below 128 but keeps the two-byte values, so a segment in a third-byte stretch reports too low a first serial and is searched needlessly. Its restored serials then match nothing, so the output is not affected.
+`get_min_max_chunk_serial()`, which finds the recorder segments overlapping a NEV by serial range when a neural-window job has no UTC anchor, restores the serials the same way before taking their range.
 
 A fix at the source would be to read the 5 serial bytes as raw bytes instead of as a string in the recorder.
 
