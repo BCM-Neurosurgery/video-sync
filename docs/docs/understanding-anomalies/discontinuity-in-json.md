@@ -17,7 +17,7 @@ Each recorder segment (about 10 minutes) has one JSON file. For every frame and 
 | 1 | [Serial truncated at its first zero byte](#1-serial-truncated-at-its-first-zero-byte) | 2.3% (26.8 million frames), every patient | yes | **Fixed**: `restore_truncated_serials` rebuilds the full serial, both for matching (`get_camera_df`) and for the serial-range camera search (`get_min_max_chunk_serial`) |
 | 2 | [Serial not read (-1)](#2-serial-not-read-1) | 0.00003% (335 frames), mostly the first frames of a segment | yes | **Not yet**: the serial can be filled in from its neighbours (±1); today the frame is left out |
 | 3 | [Dropped frames](#3-dropped-frames) | 0.006% (72,006 gaps), 14 patients | no | **Can't be fixed**: the frames were never recorded; their serials are listed with `mp4_frame_idx = -1` |
-| 4 | [`frame_id` wraps at 65,535](#4-frame_id-wraps-at-65535) | 0.0015% (17,809 wraps), every patient | yes | **No fix needed** for matching, which does not use `frame_id`. The `frame_id` column of the serial-sync CSV is the raw, wrapping value; `frame_id_abs` does not wrap |
+| 4 | [`frame_id` wraps at 65,535](#4-frame_id-wraps-at-65535) | 0.0015% (17,809 wraps), every patient | yes | **No fix needed**: matching uses the serial, and restoring cut serials (category 1) undoes the wrap when it counts frames by `frame_id`. The `frame_id` column of the serial-sync CSV is the raw, wrapping value; `frame_id_abs` does not wrap |
 | 5 | [Wrong hardware timestamp](#5-wrong-hardware-timestamp) | 0.000015% (about 130 frames set to 0, about 50 shifted runs) | yes | **Not yet**: the timestamp can be interpolated from neighbouring frames; serial sync does not use it |
 | 6 | [Frame written out of order](#6-frame-written-out-of-order) | 0.0000002% (2 cases) | yes | **No fix needed**: each frame is matched by its own serial |
 | 7 | [Stale frame](#7-stale-frame) | 0.0000002% (2 cases) | yes, probably an old image | **Not yet**: the stale row can be dropped; today the old image gets the current frame's NEV time, and if it repeats a serial it replaces the real frame |
@@ -124,8 +124,10 @@ Values from 128 to 16,383 look like ordinary serials, so before the fix they wer
 `Videojson.get_camera_df()` calls `pyvideosync.fixanomaly.restore_truncated_serials()`:
 
 1. A serial is complete when it has as many 7-bit bytes as the longest serial in the segment; a shorter one was cut.
-2. Each cut value is replaced by the serial that lies between its neighbouring serials and, cut at its first zero byte (`truncate_at_first_zero_byte()`), gives exactly the stored value. When several fit, the one closest to a straight line between the neighbours is used. No frame rate is assumed.
-3. A value this cannot explain is treated like `-1`. In the survey, every short value was explained.
+2. Each cut value is replaced by the serial that lies between its neighbouring serials and, cut at its first zero byte (`truncate_at_first_zero_byte()`), gives exactly the stored value.
+3. To pick that serial, the number of frames between the cut value and a neighbour is read from `frame_id`, which counts every frame the camera takes, dropped ones included (category 4 explains its wrap). This makes the result exact even when the camera dropped frames next to the cut value: with `[19,398,015, 0, 19,398,529]` and 512 frames missing, the 0 is 19,398,016 if `frame_id` goes 1,000, 1,001, 1,514 and 19,398,528 if it goes 1,000, 1,513, 1,514. At every restored frame in the survey, the serial and `frame_id` advanced by the same amount.
+4. If the serial from `frame_id` does not fit between the neighbours, as in a stale or out-of-order row (categories 6 and 7), the fitting serial closest to a straight line between the neighbours is used.
+5. A value this cannot explain is treated like `-1`. In the survey, every short value was explained.
 
 On one patient's 392 synced segments this raised the frames matched to the NEV from 98.0% to 99.5%, and no frame that was already matched changed its NEV timestamp.
 
@@ -199,7 +201,7 @@ The serial and hardware timestamp continue normally.
 
 ### Fix
 
-Matching does not use `frame_id`. The `frame_id` column that the serial-sync CSV reports is the raw value and wraps; use `frame_id_abs` where a continuous counter is needed.
+Matching uses the serial. Restoring cut serials (category 1) counts frames by `frame_id` and undoes the wrap (`frame_id_step()`). The `frame_id` column that the serial-sync CSV reports is the raw value and wraps; use `frame_id_abs` where a continuous counter is needed.
 
 ---
 

@@ -82,7 +82,8 @@ class Videojson:
         The recorder stores each chunk serial cut at its lowest zero 7-bit byte (0 every
         128 frames, 1..127 for 128 frames every 16,384, and two bytes only for 16,384
         frames every 2,097,152). These values are restored with
-        `restore_truncated_serials`; values that cannot be restored, and serials that
+        `restore_truncated_serials`, which counts frames by `frame_id` to place each one
+        exactly; values that cannot be restored, and serials that
         were never read (-1), are left out. Missing serials between the first and last
         serial are then added with `mp4_frame_idx` -1 (see `interpolate_stream`).
 
@@ -120,7 +121,7 @@ class Videojson:
 
         # Undo the recorder's truncation of serials at their first zero byte. What is
         # left are frames the camera really dropped (jumps) and unread serials (-1).
-        chunk_serial_fixed = restore_truncated_serials(chunk_serial)
+        chunk_serial_fixed = restore_truncated_serials(chunk_serial, frame_ids)
 
         df = pd.DataFrame(
             {
@@ -280,8 +281,11 @@ class Videojson:
             chunk_serial = self.get_chunk_serial_list(camera_serial)
             if not chunk_serial:
                 continue
+            frame_ids = (
+                self.get_frame_ids_list(camera_serial) if "frame_id" in self.dic else None
+            )
             chunk_serial_filtered = [
-                i for i in restore_truncated_serials(chunk_serial) if i >= 128
+                i for i in restore_truncated_serials(chunk_serial, frame_ids) if i >= 128
             ]
             if not chunk_serial_filtered:
                 continue

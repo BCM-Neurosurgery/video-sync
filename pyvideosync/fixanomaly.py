@@ -41,13 +41,49 @@ def truncate_at_first_zero_byte(serial: int) -> int:
     return serial & ((1 << (SERIAL_BYTE_BITS * kept)) - 1)
 
 
-def _restore_one(recorded: int, before: Optional[int], after: Optional[int], expected: float) -> Optional[int]:
+# frame_id is the camera's own 16-bit frame counter. It counts every frame the camera takes,
+# including frames it then drops, and runs 1..65535 before starting again at 1 (0 is skipped).
+FRAME_ID_WRAP = 65535
+
+
+def frame_id_step(before: int, after: int) -> int:
+    """Frames the camera took from the frame with id `before` to the one with id `after`.
+
+    >>> frame_id_step(1000, 1003)
+    3
+    >>> frame_id_step(65534, 2)  # 65534, 65535, 1, 2
+    3
+    """
+    step = after - before
+    return step + FRAME_ID_WRAP if step < 0 else step
+
+
+def _restore_one(
+    recorded: int,
+    before: Optional[int],
+    after: Optional[int],
+    expected: float,
+    exact: Tuple[Optional[int], ...] = (),
+) -> Optional[int]:
     """The true serial stored as `recorded`, strictly between `before` and `after` (either may be None).
 
     The true serial is `high * step + recorded`, where `step` spans the kept bytes plus the zero
-    byte that ended the string, and `high` comes from a neighbour. Among the candidates that
-    truncate back to `recorded`, return the one closest to `expected`; None if there is none.
+    byte that ended the string. The values in `exact` (worked out from frame_id) are tried first,
+    in order, and the first one that truncates to `recorded` and lies between the neighbours is
+    returned. Otherwise `high` is taken next to a neighbour and, among the candidates that
+    truncate back to `recorded`, the one closest to `expected` is returned; None if there is none.
     """
+
+    def fits(candidate: int) -> bool:
+        return (
+            (before is None or candidate > before)
+            and (after is None or candidate < after)
+            and truncate_at_first_zero_byte(candidate) == recorded
+        )
+
+    for candidate in exact:
+        if candidate is not None and candidate >= 0 and fits(candidate):
+            return candidate
     step = 1 << (SERIAL_BYTE_BITS * (serial_byte_count(recorded) + 1))
     candidates = {
         high * step + recorded
@@ -56,27 +92,26 @@ def _restore_one(recorded: int, before: Optional[int], after: Optional[int], exp
         for high in (value // step - 1, value // step, value // step + 1)
         if high >= 0
     }
-    plausible = [
-        candidate
-        for candidate in candidates
-        if (before is None or candidate > before)
-        and (after is None or candidate < after)
-        and truncate_at_first_zero_byte(candidate) == recorded
-    ]
+    plausible = [candidate for candidate in candidates if fits(candidate)]
     return min(plausible, key=lambda candidate: abs(candidate - expected)) if plausible else None
 
 
-def restore_truncated_serials(serials: List[int]) -> List[int]:
+def restore_truncated_serials(serials: List[int], frame_ids: Optional[List[int]] = None) -> List[int]:
     """Undo the recorder's truncation of camera chunk serials.
 
     A serial is complete when it has as many 7-bit bytes as the longest serial in the list; a
-    shorter one was cut at a zero byte. Going through the list in order, each short value is
-    replaced by the serial that lies between the previous serial (complete or already restored)
-    and the next complete one and truncates back to the stored value. When several fit, the one
-    closest to a straight line between those two neighbours, by list position, is taken. Short
-    values before the first complete serial are restored backwards from it, each next to the
-    one restored just after it. No frame rate is assumed, so this also works when the serial
-    advances by more than 1 per frame. At least one complete serial is needed.
+    shorter one was cut at a zero byte. Each short value is replaced by the serial that lies
+    between its neighbours (the previous serial, complete or already restored, and the next
+    complete one) and truncates back to the stored value.
+
+    With `frame_ids` (the camera's frame counter, one per serial), the serial is worked out from
+    the neighbour and the number of frames between them, so it is exact even when the camera
+    dropped frames next to the short value. The serial and frame_id advance by the same amount
+    in the recorded data. If frame_id gives no serial that fits (for example a stale or
+    out-of-order row), or without `frame_ids`, the fitting serial closest to a straight line
+    between the two neighbours, by list position, is taken; that is a guess when frames were
+    dropped next to the short value. Short values before the first complete serial are
+    restored backwards from it. At least one complete serial is needed.
 
     Values of -1 (serial not read) are kept. Short values that cannot be explained are set to -1.
     If no serial reaches 128, the list is returned unchanged.
@@ -87,6 +122,13 @@ def restore_truncated_serials(serials: List[int]) -> List[int]:
     [19398655, 19398656, 19398657, 19398658, 19398785]
     >>> restore_truncated_serials([20971519, 0, 1, 127, 0, 129, 20988033])  # third byte 0
     [20971519, 20971520, 20971521, 20971647, 20971648, 20971649, 20988033]
+
+    The camera dropped 512 frames around the short value; frame_id shows on which side:
+
+    >>> restore_truncated_serials([19398015, 0, 19398529], frame_ids=[1000, 1001, 1514])
+    [19398015, 19398016, 19398529]
+    >>> restore_truncated_serials([19398015, 0, 19398529], frame_ids=[1000, 1513, 1514])
+    [19398015, 19398528, 19398529]
     """
     result = list(serials)
     present = [value for value in result if value >= 0]
@@ -96,16 +138,29 @@ def restore_truncated_serials(serials: List[int]) -> List[int]:
     complete = [i for i, value in enumerate(result) if value >= 0 and serial_byte_count(value) == full_length]
     if not complete:
         return result
+    use_frame_ids = frame_ids is not None and len(frame_ids) == len(serials)
+
+    def by_frame_id(i: int, j: int, serial_j: int) -> Optional[int]:
+        """The serial at row i, counting frames by frame_id from row j whose serial is serial_j."""
+        if not use_frame_ids:
+            return None
+        try:
+            if i > j:
+                return serial_j + frame_id_step(int(frame_ids[j]), int(frame_ids[i]))
+            return serial_j - frame_id_step(int(frame_ids[i]), int(frame_ids[j]))
+        except (TypeError, ValueError):
+            return None
 
     # Before the first complete serial: walk backwards, each value next to the one after it.
-    following = serials[complete[0]]
+    following = (complete[0], serials[complete[0]])  # (index, serial) of the next known serial
     for i in range(complete[0] - 1, -1, -1):
         if serials[i] < 0:
             continue
-        restored = _restore_one(serials[i], None, following, following)
+        exact = (by_frame_id(i, *following),)
+        restored = _restore_one(serials[i], None, following[1], following[1], exact)
         result[i] = restored if restored is not None else -1
         if restored is not None:
-            following = restored
+            following = (i, restored)
 
     # From the first complete serial on: walk forwards between the previous and the next complete one.
     previous = (complete[0], serials[complete[0]])  # (index, serial) of the last complete or restored serial
@@ -120,9 +175,11 @@ def restore_truncated_serials(serials: List[int]) -> List[int]:
         if position < len(complete):
             (i0, v0), (i1, v1) = previous, (complete[position], serials[complete[position]])
             after, expected = v1, v0 + (v1 - v0) * (i - i0) / (i1 - i0)
+            exact = (by_frame_id(i, i0, v0), by_frame_id(i, i1, v1))
         else:
             after, expected = None, previous[1]
-        restored = _restore_one(value, previous[1], after, expected)
+            exact = (by_frame_id(i, *previous),)
+        restored = _restore_one(value, previous[1], after, expected, exact)
         result[i] = restored if restored is not None else -1
         if restored is not None:
             previous = (i, restored)
