@@ -1276,21 +1276,21 @@
 <h3 id="examples"><strong>Examples</strong><a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
 <h4 id="example-1-json-timestamp-mismatch"><strong>Example 1: JSON Timestamp Mismatch</strong><a class="headerlink" href="#example-1-json-timestamp-mismatch" title="Permanent link">&para;</a></h4>
 <p>In this example, the JSON file has a different timestamp (163417), whereas all the MP4 files share another timestamp (163418). However, they should belong to the same recording session, as each recording spans 10 minutes.</p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>auto@elias<span class="w"> </span>video-sync<span class="o">]</span>$<span class="w"> </span>ls<span class="w"> </span>/mnt/datalake/data/emu/YFCDatafile/VIDEO/20240719/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>20240719_1634
-YFC_20240719_163417.json
-YFC_20240719_163418.18486634.mp4
-YFC_20240719_163418.18486638.mp4
-YFC_20240719_163418.23512014.mp4
-YFC_20240719_163418.23512906.mp4
+<div class="highlight"><pre><span></span><code><span class="o">[</span>auto@elias<span class="w"> </span>video-sync<span class="o">]</span>$<span class="w"> </span>ls<span class="w"> </span>/mnt/datalake/data/emu/ZZDDatafile/VIDEO/20230606/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>20230606_1634
+ZZD_20230606_163417.json
+ZZD_20230606_163418.18486634.mp4
+ZZD_20230606_163418.18486638.mp4
+ZZD_20230606_163418.23512014.mp4
+ZZD_20230606_163418.23512906.mp4
 </code></pre></div>
 <p>In this case, the JSON file appears to have been created slightly earlier than the MP4 files, likely due to the way timestamps are assigned during recording.</p>
 <h4 id="example-2-missing-json-file"><strong>Example 2: Missing JSON File</strong><a class="headerlink" href="#example-2-missing-json-file" title="Permanent link">&para;</a></h4>
 <p>In this case, there is no JSON file for the group of MP4 files recorded at 153936.</p>
-<div class="highlight"><pre><span></span><code><span class="o">[</span>auto@elias<span class="w"> </span>video-sync<span class="o">]</span>$<span class="w"> </span>ls<span class="w"> </span>/mnt/datalake/data/emu/YFCDatafile/VIDEO/20240719/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>20240726_1539
-YFC_20240726_153936.18486634.mp4
-YFC_20240726_153936.18486638.mp4
-YFC_20240726_153936.23512014.mp4
-YFC_20240726_153936.23512906.mp4
+<div class="highlight"><pre><span></span><code><span class="o">[</span>auto@elias<span class="w"> </span>video-sync<span class="o">]</span>$<span class="w"> </span>ls<span class="w"> </span>/mnt/datalake/data/emu/ZZDDatafile/VIDEO/20230606/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>20230613_1539
+ZZD_20230613_153936.18486634.mp4
+ZZD_20230613_153936.18486638.mp4
+ZZD_20230613_153936.23512014.mp4
+ZZD_20230613_153936.23512906.mp4
 </code></pre></div>
 <p>This suggests that the metadata file (JSON) was not generated, potentially due to an issue during recording or a forceful program exit.</p>
 <h3 id="observations-and-possible-causes"><strong>Observations and Possible Causes</strong><a class="headerlink" href="#observations-and-possible-causes" title="Permanent link">&para;</a></h3>
