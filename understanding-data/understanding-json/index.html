@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -25,7 +25,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.618322db.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -813,7 +813,7 @@
   <span class="md-ellipsis">
     
   
-    Discontinuity in JSON
+    Anomalies in Camera JSON
   
 
     
@@ -1250,17 +1250,17 @@
 <h2 id="how-json-is-saved">How JSON is Saved<a class="headerlink" href="#how-json-is-saved" title="Permanent link">&para;</a></h2>
 <p>The JSON metadata is assembled during each recording loop iteration and written asynchronously to disk via a dedicated thread. This ensures that JSON saving does not block the main acquisition loop.</p>
 <p>Relevant code:</p>
-<div class="highlight"><pre><span></span><code><span class="n">frame_metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;real_times&quot;</span><span class="p">:</span> <span class="n">real_time</span><span class="p">,</span> <span class="s2">&quot;local_times&quot;</span><span class="p">:</span> <span class="n">local_time</span><span class="p">,</span> <span class="s2">&quot;base_filename&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">video_base_file</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="n">frame_metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"real_times"</span><span class="p">:</span> <span class="n">real_time</span><span class="p">,</span> <span class="s2">"local_times"</span><span class="p">:</span> <span class="n">local_time</span><span class="p">,</span> <span class="s2">"base_filename"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">video_base_file</span><span class="p">}</span>
 
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;timestamps&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;frame_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;frame_id_abs&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;chunk_serial_data&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;serial_msg&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;camera_serials&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;exposure_times&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;frame_rates_requested&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;frame_rates_binning&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"timestamps"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"frame_id"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"frame_id_abs"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"chunk_serial_data"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"serial_msg"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"camera_serials"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"exposure_times"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"frame_rates_requested"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"frame_rates_binning"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
 </code></pre></div>
 <p>Each frame's metadata is appended to this dictionary. After all cameras are processed for a single frame, the following call queues the metadata to be written:</p>
 <div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">json_queue</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">frame_metadata</span><span class="p">)</span>
@@ -1292,7 +1292,7 @@
 <p>The JSON filename does <strong>not</strong> have a camera serial suffix because it aggregates metadata across all cameras.</p>
 <h3 id="chunking-mechanism">Chunking Mechanism<a class="headerlink" href="#chunking-mechanism" title="Permanent link">&para;</a></h3>
 <p>The system is configured to split files every <em>N</em> frames using the <code>video_segment_len</code> field from the camera config:</p>
-<div class="highlight"><pre><span></span><code><span class="n">video_segment_len</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera_config</span><span class="p">[</span><span class="s2">&quot;acquisition-settings&quot;</span><span class="p">][</span><span class="s2">&quot;video_segment_len&quot;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="n">video_segment_len</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">camera_config</span><span class="p">[</span><span class="s2">"acquisition-settings"</span><span class="p">][</span><span class="s2">"video_segment_len"</span><span class="p">]</span>
 </code></pre></div>
 <p>When this number of frames is reached:</p>
 <ul>
@@ -1307,10 +1307,10 @@
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">video_base_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="c1"># Create a new video_base_filename for the new video segment</span>
         <span class="n">now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
-        <span class="n">time_str</span> <span class="o">=</span> <span class="n">now</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y%m</span><span class="si">%d</span><span class="s2">_%H%M%S&quot;</span><span class="p">)</span>
+        <span class="n">time_str</span> <span class="o">=</span> <span class="n">now</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">_%H%M%S"</span><span class="p">)</span>
 
         <span class="c1"># Update base name and file path</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">video_base_name</span> <span class="o">=</span> <span class="s2">&quot;_&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">video_root</span><span class="p">,</span> <span class="n">time_str</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">video_base_name</span> <span class="o">=</span> <span class="s2">"_"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">video_root</span><span class="p">,</span> <span class="n">time_str</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">video_base_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">video_path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">video_base_name</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="how-json-is-structured">How JSON is Structured<a class="headerlink" href="#how-json-is-structured" title="Permanent link">&para;</a></h2>
@@ -1337,7 +1337,7 @@
     <span class="c1"># Serial decoding</span>
     <span class="n">serial_msg</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">frame_count</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gpio_settings</span><span class="p">[</span><span class="s1">&#39;line3&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;SerialOn&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gpio_settings</span><span class="p">[</span><span class="s1">'line3'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'SerialOn'</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">ChunkSerialDataLength</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
             <span class="n">chunk_serial_data</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">ChunkSerialData</span>
             <span class="n">serial_msg</span> <span class="o">=</span> <span class="n">chunk_serial_data</span>
@@ -1347,15 +1347,15 @@
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">split_chunk</span><span class="p">):</span>
                 <span class="n">frame_count</span> <span class="o">|=</span> <span class="p">(</span><span class="n">b</span> <span class="o">&amp;</span> <span class="mh">0x7F</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="mi">7</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span>
 
-    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;timestamps&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>
-    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;frame_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frame_id</span><span class="p">)</span>
-    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;frame_id_abs&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frame_id_abs</span><span class="p">)</span>
-    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;chunk_serial_data&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frame_count</span><span class="p">)</span>
-    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;serial_msg&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">serial_msg</span><span class="p">)</span>
-    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;camera_serials&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">DeviceSerialNumber</span><span class="p">)</span>
-    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;exposure_times&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">ExposureTime</span><span class="p">)</span>
-    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;frame_rates_binning&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">BinningHorizontal</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
-    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;frame_rates_requested&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">AcquisitionFrameRate</span><span class="p">)</span>
+    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"timestamps"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>
+    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"frame_id"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frame_id</span><span class="p">)</span>
+    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"frame_id_abs"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frame_id_abs</span><span class="p">)</span>
+    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"chunk_serial_data"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frame_count</span><span class="p">)</span>
+    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"serial_msg"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">serial_msg</span><span class="p">)</span>
+    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"camera_serials"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">DeviceSerialNumber</span><span class="p">)</span>
+    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"exposure_times"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">ExposureTime</span><span class="p">)</span>
+    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"frame_rates_binning"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">BinningHorizontal</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+    <span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"frame_rates_requested"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">AcquisitionFrameRate</span><span class="p">)</span>
 </code></pre></div>
 
 
@@ -1430,10 +1430,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

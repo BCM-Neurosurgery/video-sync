@@ -19,15 +19,15 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Discontinuity in JSON - Video Sync</title>
+        <title>Anomalies in Camera JSON - Video Sync</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.618322db.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -66,7 +66,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#discontinuity-of-serial" class="md-skip">
+        <a href="#anomalies-in-camera-json-files" class="md-skip">
           Skip to content
         </a>
       
@@ -100,7 +100,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Discontinuity in JSON
+              Anomalies in Camera JSON
             
           </span>
         </div>
@@ -819,6 +819,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -827,7 +829,7 @@
   <span class="md-ellipsis">
     
   
-    Discontinuity in JSON
+    Anomalies in Camera JSON
   
 
     
@@ -845,7 +847,7 @@
   <span class="md-ellipsis">
     
   
-    Discontinuity in JSON
+    Anomalies in Camera JSON
   
 
     
@@ -861,6 +863,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -869,22 +873,44 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#discontinuity-of-serial" class="md-nav__link">
+  <a href="#summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Discontinuity of Serial
+        Summary
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Discontinuity of Serial">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-serial-truncated-at-its-first-zero-byte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Serial truncated at its first zero byte
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Serial truncated at its first zero byte">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-problem" class="md-nav__link">
+  <a href="#what-it-looks-like" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Problem
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
       
     </span>
   </a>
@@ -900,85 +926,13 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#type-i-discontinuity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type I Discontinuity
-      
-    </span>
-  </a>
-  
 </li>
         
           <li class="md-nav__item">
-  <a href="#type-ii-discontinuity" class="md-nav__link">
+  <a href="#fix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Type II Discontinuity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#type-iii-discontinuity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type III Discontinuity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#type-iv-discontinuity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type IV Discontinuity
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#observation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Observation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#conclusion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Conclusion
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#download-example-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Download Example Data
+        Fix
       
     </span>
   </a>
@@ -991,22 +945,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#discontinuity-of-frame-id" class="md-nav__link">
+  <a href="#2-serial-not-read-1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Discontinuity of Frame ID
+        2. Serial not read (-1)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Discontinuity of Frame ID">
+    <nav class="md-nav" aria-label="2. Serial not read (-1)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-problem_1" class="md-nav__link">
+  <a href="#what-it-looks-like_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Problem
+        What it looks like
       
     </span>
   </a>
@@ -1014,22 +968,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#examples_1" class="md-nav__link">
+  <a href="#cause_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#type-iii-discontinuity_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type III Discontinuity
+        Cause
       
     </span>
   </a>
@@ -1037,10 +979,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#special-discontinuity-overflow" class="md-nav__link">
+  <a href="#fix_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Special Discontinuity (Overflow)
+        Fix
       
     </span>
   </a>
@@ -1051,12 +993,24 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#observations" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#3-dropped-frames" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Observations
+        3. Dropped frames
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Dropped frames">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
       
     </span>
   </a>
@@ -1064,10 +1018,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#conclusion_1" class="md-nav__link">
+  <a href="#cause_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Conclusion
+        Cause
       
     </span>
   </a>
@@ -1075,10 +1029,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#download-reference-json-file" class="md-nav__link">
+  <a href="#fix_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Download Reference JSON File
+        Fix
       
     </span>
   </a>
@@ -1087,6 +1041,339 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-frame_id-wraps-at-65535" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. frame_id wraps at 65,535
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. frame_id wraps at 65,535">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-wrong-hardware-timestamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Wrong hardware timestamp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Wrong hardware timestamp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-frame-written-out-of-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Frame written out of order
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Frame written out of order">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-stale-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Stale frame
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Stale frame">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-camera-stall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Camera stall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Camera stall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-rows-with-missing-camera-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Rows with missing camera entries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Rows with missing camera entries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recorder-computer-time-real_times" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recorder Computer Time (real_times)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-level-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File-Level Observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-survey-was-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the Survey Was Done
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1320,6 +1607,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1328,22 +1617,44 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#discontinuity-of-serial" class="md-nav__link">
+  <a href="#summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Discontinuity of Serial
+        Summary
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Discontinuity of Serial">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-serial-truncated-at-its-first-zero-byte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Serial truncated at its first zero byte
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Serial truncated at its first zero byte">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-problem" class="md-nav__link">
+  <a href="#what-it-looks-like" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Problem
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
       
     </span>
   </a>
@@ -1359,85 +1670,13 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#type-i-discontinuity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type I Discontinuity
-      
-    </span>
-  </a>
-  
 </li>
         
           <li class="md-nav__item">
-  <a href="#type-ii-discontinuity" class="md-nav__link">
+  <a href="#fix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Type II Discontinuity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#type-iii-discontinuity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type III Discontinuity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#type-iv-discontinuity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type IV Discontinuity
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#observation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Observation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#conclusion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Conclusion
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#download-example-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Download Example Data
+        Fix
       
     </span>
   </a>
@@ -1450,22 +1689,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#discontinuity-of-frame-id" class="md-nav__link">
+  <a href="#2-serial-not-read-1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Discontinuity of Frame ID
+        2. Serial not read (-1)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Discontinuity of Frame ID">
+    <nav class="md-nav" aria-label="2. Serial not read (-1)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-problem_1" class="md-nav__link">
+  <a href="#what-it-looks-like_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Problem
+        What it looks like
       
     </span>
   </a>
@@ -1473,22 +1712,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#examples_1" class="md-nav__link">
+  <a href="#cause_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#type-iii-discontinuity_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Type III Discontinuity
+        Cause
       
     </span>
   </a>
@@ -1496,10 +1723,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#special-discontinuity-overflow" class="md-nav__link">
+  <a href="#fix_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Special Discontinuity (Overflow)
+        Fix
       
     </span>
   </a>
@@ -1510,12 +1737,24 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#observations" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#3-dropped-frames" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Observations
+        3. Dropped frames
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Dropped frames">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
       
     </span>
   </a>
@@ -1523,10 +1762,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#conclusion_1" class="md-nav__link">
+  <a href="#cause_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Conclusion
+        Cause
       
     </span>
   </a>
@@ -1534,10 +1773,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#download-reference-json-file" class="md-nav__link">
+  <a href="#fix_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Download Reference JSON File
+        Fix
       
     </span>
   </a>
@@ -1546,6 +1785,339 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-frame_id-wraps-at-65535" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. frame_id wraps at 65,535
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. frame_id wraps at 65,535">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-wrong-hardware-timestamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Wrong hardware timestamp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Wrong hardware timestamp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-frame-written-out-of-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Frame written out of order
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Frame written out of order">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-stale-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Stale frame
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Stale frame">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-camera-stall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Camera stall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Camera stall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-rows-with-missing-camera-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Rows with missing camera entries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Rows with missing camera entries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-looks-like_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it looks like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cause_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cause
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fix_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recorder-computer-time-real_times" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recorder Computer Time (real_times)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-level-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File-Level Observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-survey-was-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the Survey Was Done
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1569,276 +2141,131 @@
   
 
 
-  <h1>Discontinuity in JSON</h1>
-
-<h2 id="discontinuity-of-serial"><strong>Discontinuity of Serial</strong><a class="headerlink" href="#discontinuity-of-serial" title="Permanent link">&para;</a></h2>
-<h3 id="the-problem"><strong>The Problem</strong><a class="headerlink" href="#the-problem" title="Permanent link">&para;</a></h3>
-<p>When analyzing <code>chunk_serial_data</code> from JSON metadata files, various forms of <strong>discontinuities</strong> may appear. These discontinuities can impact synchronization and downstream processing, requiring explicit handling. We categorize them as follows:</p>
-<ul>
-<li><strong>Type I Discontinuity</strong>: Serial number drops to 0 and resumes from a value greater than 1.</li>
-<li><strong>Type II Discontinuity</strong>: Serial resets from 0 to 1 and counts up (e.g., 1 → 127 → 0), then jumps back to original stream.</li>
-<li><strong>Type III Discontinuity</strong>: Consecutive serial numbers differ by more than 1 (i.e., skipped values).</li>
-<li><strong>Type IV Discontinuity</strong>: Serial number is <code>-1</code>, indicating a failed read or missing chunk.</li>
-</ul>
-<p>These patterns are artifacts of the encoding and buffering system and do not necessarily indicate data loss.</p>
+<h1 id="anomalies-in-camera-json-files">Anomalies in Camera JSON Files<a class="headerlink" href="#anomalies-in-camera-json-files" title="Permanent link">&para;</a></h1>
+<p>Each recorder segment (about 10 minutes) has one JSON file. For every frame and every camera it stores:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+<th>Healthy step between two frames</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chunk_serial_data</code></td>
+<td>The sync serial the sync box sent with the frame; the same serial is recorded in the NEV</td>
+<td>+1</td>
+</tr>
+<tr>
+<td><code>frame_id</code></td>
+<td>The camera's own frame counter</td>
+<td>+1</td>
+</tr>
+<tr>
+<td><code>frame_id_abs</code></td>
+<td>The same counter without wrapping</td>
+<td>+1</td>
+</tr>
+<tr>
+<td><code>timestamps</code></td>
+<td>The camera's hardware clock, in nanoseconds</td>
+<td>one frame period, about 33.37 ms</td>
+</tr>
+<tr>
+<td><code>real_times</code></td>
+<td>The recorder computer's clock when it handled the frame</td>
+<td>about 33 ms, with jitter</td>
+</tr>
+</tbody>
+</table>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Category</th>
+<th>How common</th>
+<th>Is the frame in the MP4?</th>
+<th>Fixed in video-sync?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#1-serial-truncated-at-its-first-zero-byte">Serial truncated at its first zero byte</a></td>
+<td>2.3% (26.8 million frames), every patient</td>
+<td>yes</td>
+<td><strong>Fixed</strong>: <code>restore_truncated_serials</code> rebuilds the full serial, both for matching (<code>get_camera_df</code>) and for the serial-range camera search (<code>get_min_max_chunk_serial</code>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#2-serial-not-read-1">Serial not read (-1)</a></td>
+<td>0.00003% (335 frames), mostly the first frames of a segment</td>
+<td>yes</td>
+<td><strong>Not yet</strong>: the serial can be filled in from its neighbours (±1); today the frame is left out</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#3-dropped-frames">Dropped frames</a></td>
+<td>0.006% (72,006 gaps), 14 patients</td>
+<td>no</td>
+<td><strong>Can't be fixed</strong>: the frames were never recorded; their serials are listed with <code>mp4_frame_idx = -1</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#4-frame_id-wraps-at-65535"><code>frame_id</code> wraps at 65,535</a></td>
+<td>0.0015% (17,809 wraps), every patient</td>
+<td>yes</td>
+<td><strong>No fix needed</strong>: matching uses the serial, and restoring cut serials (category 1) undoes the wrap when it counts frames by <code>frame_id</code>. The <code>frame_id</code> column of the serial-sync CSV is the raw, wrapping value; <code>frame_id_abs</code> does not wrap</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#5-wrong-hardware-timestamp">Wrong hardware timestamp</a></td>
+<td>0.000015% (about 130 frames set to 0, about 50 shifted runs)</td>
+<td>yes</td>
+<td><strong>Not yet</strong>: the timestamp can be interpolated from neighbouring frames; serial sync does not use it</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#6-frame-written-out-of-order">Frame written out of order</a></td>
+<td>0.0000002% (2 cases)</td>
+<td>yes</td>
+<td><strong>No fix needed</strong>: each frame is matched by its own serial</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#7-stale-frame">Stale frame</a></td>
+<td>0.0000002% (2 cases)</td>
+<td>yes, probably an old image</td>
+<td><strong>Not yet</strong>: the stale row can be dropped; today the old image gets the current frame's NEV time, and if it repeats a serial it replaces the real frame</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#8-camera-stall">Camera stall</a></td>
+<td>0.0000001% (1 case)</td>
+<td>yes, repeated images</td>
+<td><strong>Not yet</strong>: keep the first row of each serial; today each repeated serial maps to its later, replayed row, and the original frames are left out</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="#9-rows-with-missing-camera-entries">Rows with missing camera entries</a></td>
+<td>0.0000008% (9 rows in 1 segment)</td>
+<td>unknown</td>
+<td><strong>Can't be fixed</strong>: the values cannot be assigned to cameras. video-sync should skip these rows; today the segment fails with <code>IndexError</code></td>
+</tr>
+</tbody>
+</table>
+<p>Percentages are counts divided by the 1.18 billion frames surveyed (see <a href="#how-the-survey-was-done">How the Survey Was Done</a>).</p>
+<p>The recorder computer time (<code>real_times</code>) has its own limits, described <a href="#recorder-computer-time-real_times">at the end</a>, along with <a href="#file-level-observations">file-level observations</a>.</p>
 <hr />
-<h3 id="examples"><strong>Examples</strong><a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
-<h4 id="type-i-discontinuity"><strong>Type I Discontinuity</strong><a class="headerlink" href="#type-i-discontinuity" title="Permanent link">&para;</a></h4>
-<p><a href="YFC_20240719_091054.json">YFC_20240719_091054.json</a></p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;chunk_serial_data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">20323583</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323583</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323583</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323583</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323583</span>
-<span class="w">    </span><span class="p">],</span><span class="w"> </span>
-<span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span>
-<span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">20323585</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323585</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323585</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323585</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323585</span>
-<span class="w">    </span><span class="p">],</span>
-</code></pre></div>
-<h4 id="type-ii-discontinuity"><strong>Type II Discontinuity</strong><a class="headerlink" href="#type-ii-discontinuity" title="Permanent link">&para;</a></h4>
-<p><a href="YFC_20240719_091054.json">YFC_20240719_091054.json</a></p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;chunk_serial_data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">20332543</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20332543</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20332543</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20332543</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20332543</span>
-<span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span>
-<span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">1</span>
-<span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="err">...</span>
-<span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">127</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">127</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">127</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">127</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">127</span>
-<span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">0</span>
-<span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">20332673</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20332673</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20332673</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20332673</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20332673</span>
-<span class="w">    </span><span class="p">],</span>
-</code></pre></div>
-<p><a href="utsw_TRD011_day_3_20240718_095846.json">utsw_TRD011_day_3_20240718_095846.json</a></p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;chunk_serial_data&quot;</span><span class="p">:</span><span class="w"> </span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">5537789</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">1</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">6</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">11</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">16</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">21</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">25</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">33</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">38</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">42</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">47</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">51</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">59</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">63</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">67</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">72</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">76</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">81</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">86</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">93</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">98</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">103</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">108</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">113</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">118</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">122</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">127</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">5537923</span>
-<span class="w">        </span><span class="p">],</span>
-</code></pre></div>
-<p><a href="utsw_TRD011_day_3_20240718_180417.json">utsw_TRD011_day_3_20240718_180417.json</a></p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;chunk_serial_data&quot;</span><span class="p">:</span><span class="w"> </span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">6422523</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">1</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">10</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">18</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">26</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">32</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">43</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">50</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">54</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">63</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">70</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">79</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">86</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">94</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">101</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">109</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">120</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">125</span>
-<span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="p">[</span>
-<span class="w">            </span><span class="mi">6422659</span>
-<span class="w">        </span><span class="p">],</span>
-</code></pre></div>
-<h4 id="type-iii-discontinuity"><strong>Type III Discontinuity</strong><a class="headerlink" href="#type-iii-discontinuity" title="Permanent link">&para;</a></h4>
-<p><a href="YFB_20240504_052717.json">YFB_20240504_052717.json</a></p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;chunk_serial_data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">30133802</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">30133802</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">30133803</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">30133803</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">30133803</span>
-<span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">30133804</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">30133804</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">30133804</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">30133804</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">30133804</span>
-<span class="w">    </span><span class="p">],</span>
-</code></pre></div>
-<h4 id="type-iv-discontinuity"><strong>Type IV Discontinuity</strong><a class="headerlink" href="#type-iv-discontinuity" title="Permanent link">&para;</a></h4>
-<p><a href="YFC_20240719_091054.json">YFC_20240719_091054.json</a></p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;chunk_serial_data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">20323571</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323571</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">-1</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">-1</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">-1</span>
-<span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">20323572</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323572</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323572</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323572</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">20323572</span>
-<span class="w">    </span><span class="p">],</span>
-</code></pre></div>
-<blockquote>
-<p>When <code>chunk_serial_data == -1</code>, it is explicitly set by the acquisition software when serial data cannot be decoded correctly. See:</p>
-</blockquote>
+<h2 id="1-serial-truncated-at-its-first-zero-byte">1. Serial truncated at its first zero byte<a class="headerlink" href="#1-serial-truncated-at-its-first-zero-byte" title="Permanent link">&para;</a></h2>
+<h3 id="what-it-looks-like">What it looks like<a class="headerlink" href="#what-it-looks-like" title="Permanent link">&para;</a></h3>
+<p>The serial suddenly becomes a small number for one frame or for a run of frames, while <code>frame_id</code> and the hardware timestamp continue normally.</p>
+<h3 id="cause">Cause<a class="headerlink" href="#cause" title="Permanent link">&para;</a></h3>
+<p>The sync box sends each serial as 5 bytes of 7 bits, least significant byte first. The recorder reads them like this:</p>
 <div class="highlight"><pre><span></span><code><span class="n">frame_count</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gpio_settings</span><span class="p">[</span><span class="s1">&#39;line3&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;SerialOn&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gpio_settings</span><span class="p">[</span><span class="s1">'line3'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'SerialOn'</span><span class="p">:</span>
     <span class="c1"># We expect only 5 bytes to be sent</span>
     <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">ChunkSerialDataLength</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
         <span class="n">chunk_serial_data</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">ChunkSerialData</span>
@@ -1850,111 +2277,658 @@
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">split_chunk</span><span class="p">):</span>
             <span class="n">frame_count</span> <span class="o">|=</span> <span class="p">(</span><span class="n">b</span> <span class="o">&amp;</span> <span class="mh">0x7F</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="mi">7</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span>
 
-<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">&quot;chunk_serial_data&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frame_count</span><span class="p">)</span>
+<span class="n">frame_metadata</span><span class="p">[</span><span class="s2">"chunk_serial_data"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frame_count</span><span class="p">)</span>
 </code></pre></div>
+<p><code>c.ChunkSerialData</code> comes back as a string. A C string ends at its first byte that is 0, so the bytes from the lowest zero byte upward are lost and <code>frame_count</code> is built only from the bytes below it.</p>
+<p>The same rule in decimal digits, reading from the right and stopping at the first 0:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">True number</th>
+<th>Read from the right</th>
+<th style="text-align: right;">Stored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3,152</td>
+<td>2, 5, 1, 3 (no 0)</td>
+<td style="text-align: right;">3,152</td>
+</tr>
+<tr>
+<td style="text-align: right;">3,052</td>
+<td>2, 5, then 0: stop</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr>
+<td style="text-align: right;">3,005</td>
+<td>5, then 0: stop</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">3,050</td>
+<td>0: stop at once</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>With 7-bit bytes each "digit" runs from 0 to 127. Which byte is the lowest zero decides what the JSON shows:</p>
+<table>
+<thead>
+<tr>
+<th>Lowest zero byte</th>
+<th>Stored value</th>
+<th>How often</th>
+<th>Lasts</th>
+<th style="text-align: right;">Share of frames</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>byte 1 (lowest)</td>
+<td>0</td>
+<td>every 128 serials</td>
+<td>1 frame</td>
+<td style="text-align: right;">0.78%</td>
+</tr>
+<tr>
+<td>byte 2</td>
+<td>1 ... 127</td>
+<td>every 16,384 serials</td>
+<td>128 frames</td>
+<td style="text-align: right;">0.77%</td>
+</tr>
+<tr>
+<td>byte 3</td>
+<td>0 ... 16,383</td>
+<td>every 2,097,152 serials (about 19.4 h)</td>
+<td>16,384 frames (about 9 min)</td>
+<td style="text-align: right;">0.71%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
+<p>Bytes are written from the highest to the lowest, <code>[byte 4, byte 3, byte 2, byte 1]</code>. Each table shows consecutive frames of one camera.</p>
+<p><strong>Lowest byte is 0:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Frame</th>
+<th style="text-align: right;">True serial</th>
+<th>Bytes</th>
+<th style="text-align: right;">Stored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">19,398,015</td>
+<td>[9, 31, 122, 127]</td>
+<td style="text-align: right;">19,398,015</td>
+</tr>
+<tr>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">19,398,016</td>
+<td>[9, 31, 123, <strong>0</strong>]</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">19,398,017</td>
+<td>[9, 31, 123, 1]</td>
+<td style="text-align: right;">19,398,017</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Second byte is 0:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Frame</th>
+<th style="text-align: right;">True serial</th>
+<th>Bytes</th>
+<th style="text-align: right;">Stored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">719</td>
+<td style="text-align: right;">19,398,655</td>
+<td>[9, 31, 127, 127]</td>
+<td style="text-align: right;">19,398,655</td>
+</tr>
+<tr>
+<td style="text-align: right;">720</td>
+<td style="text-align: right;">19,398,656</td>
+<td>[9, 32, <strong>0</strong>, <strong>0</strong>]</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">721</td>
+<td style="text-align: right;">19,398,657</td>
+<td>[9, 32, <strong>0</strong>, 1]</td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td>...</td>
+<td style="text-align: right;">...</td>
+</tr>
+<tr>
+<td style="text-align: right;">847</td>
+<td style="text-align: right;">19,398,783</td>
+<td>[9, 32, <strong>0</strong>, 127]</td>
+<td style="text-align: right;"><strong>127</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">848</td>
+<td style="text-align: right;">19,398,784</td>
+<td>[9, 32, 1, <strong>0</strong>]</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">849</td>
+<td style="text-align: right;">19,398,785</td>
+<td>[9, 32, 1, 1]</td>
+<td style="text-align: right;">19,398,785</td>
+</tr>
+</tbody>
+</table>
+<p>A camera running slower than the sync box shows the same run with gaps, for example 1, 6, 11, 16, ... after 5,537,792 = [2, 82, 0, 0].</p>
+<p><strong>Third byte is 0:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Frame</th>
+<th style="text-align: right;">True serial</th>
+<th>Bytes</th>
+<th style="text-align: right;">Stored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">7,583</td>
+<td style="text-align: right;">20,971,519</td>
+<td>[9, 127, 127, 127]</td>
+<td style="text-align: right;">20,971,519</td>
+</tr>
+<tr>
+<td style="text-align: right;">7,584</td>
+<td style="text-align: right;">20,971,520</td>
+<td>[10, <strong>0</strong>, <strong>0</strong>, <strong>0</strong>]</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td>...</td>
+<td style="text-align: right;">...</td>
+</tr>
+<tr>
+<td style="text-align: right;">7,711</td>
+<td style="text-align: right;">20,971,647</td>
+<td>[10, <strong>0</strong>, <strong>0</strong>, 127]</td>
+<td style="text-align: right;"><strong>127</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">7,712</td>
+<td style="text-align: right;">20,971,648</td>
+<td>[10, <strong>0</strong>, 1, <strong>0</strong>]</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">7,713</td>
+<td style="text-align: right;">20,971,649</td>
+<td>[10, <strong>0</strong>, 1, 1]</td>
+<td style="text-align: right;"><strong>129</strong> (= 1 × 128 + 1)</td>
+</tr>
+<tr>
+<td style="text-align: right;">7,714</td>
+<td style="text-align: right;">20,971,650</td>
+<td>[10, <strong>0</strong>, 1, 2]</td>
+<td style="text-align: right;"><strong>130</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td>...</td>
+<td style="text-align: right;">...</td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">20,987,903</td>
+<td>[10, <strong>0</strong>, 127, 127]</td>
+<td style="text-align: right;"><strong>16,383</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">20,987,904</td>
+<td>[10, 1, <strong>0</strong>, <strong>0</strong>]</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Values from 128 to 16,383 look like ordinary serials, so before the fix they were matched against the NEV, found nothing, and a segment in this stretch lost up to 9 minutes of sync.</p>
+<h3 id="fix">Fix<a class="headerlink" href="#fix" title="Permanent link">&para;</a></h3>
+<p><code>Videojson.get_camera_df()</code> calls <code>pyvideosync.fixanomaly.restore_truncated_serials()</code>:</p>
+<ol>
+<li>A serial is complete when it has as many 7-bit bytes as the longest serial in the segment; a shorter one was cut.</li>
+<li>Each cut value is replaced by the serial that lies between its neighbouring serials and, cut at its first zero byte (<code>truncate_at_first_zero_byte()</code>), gives exactly the stored value.</li>
+<li>To pick that serial, the number of frames between the cut value and a neighbour is read from <code>frame_id</code>, which counts every frame the camera takes, dropped ones included (category 4 explains its wrap). This makes the result exact even when the camera dropped frames next to the cut value: with <code>[19,398,015, 0, 19,398,529]</code> and 512 frames missing, the 0 is 19,398,016 if <code>frame_id</code> goes 1,000, 1,001, 1,514 and 19,398,528 if it goes 1,000, 1,513, 1,514. At every restored frame in the survey, the serial and <code>frame_id</code> advanced by the same amount.</li>
+<li>If the serial from <code>frame_id</code> does not fit between the neighbours, as in a stale or out-of-order row (categories 6 and 7), the fitting serial closest to a straight line between the neighbours is used.</li>
+<li>A value this cannot explain is treated like <code>-1</code>. In the survey, every short value was explained.</li>
+</ol>
+<p>On one patient's 392 synced segments this raised the frames matched to the NEV from 98.0% to 99.5%, and no frame that was already matched changed its NEV timestamp.</p>
+<p><code>get_min_max_chunk_serial()</code>, which finds the recorder segments overlapping a NEV by serial range when a neural-window job has no UTC anchor, restores the serials the same way before taking their range.</p>
+<p>A fix at the source would be to read the 5 serial bytes as raw bytes instead of as a string in the recorder.</p>
 <hr />
-<h3 id="observation"><strong>Observation</strong><a class="headerlink" href="#observation" title="Permanent link">&para;</a></h3>
+<h2 id="2-serial-not-read-1">2. Serial not read (-1)<a class="headerlink" href="#2-serial-not-read-1" title="Permanent link">&para;</a></h2>
+<h3 id="what-it-looks-like_1">What it looks like<a class="headerlink" href="#what-it-looks-like_1" title="Permanent link">&para;</a></h3>
+<p>The serial is <code>-1</code>. <code>frame_id</code> and the hardware timestamp continue normally.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Frame</th>
+<th style="text-align: right;"><code>chunk_serial_data</code></th>
+<th style="text-align: right;"><code>frame_id</code></th>
+<th style="text-align: right;"><code>timestamps</code> (ns)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>-1</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">950,696,078,449,232</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">28,482,773</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">950,696,111,823,680</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><strong>-1</strong></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">950,696,145,198,216</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">28,482,775</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">950,696,178,590,664</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">28,482,776</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">950,696,211,956,080</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cause_1">Cause<a class="headerlink" href="#cause_1" title="Permanent link">&para;</a></h3>
+<p>The recorder writes <code>-1</code> when <code>ChunkSerialDataLength</code> is not 5 (see the code in category 1). 335 frames in the survey, in all 30 patients; about three quarters of them are in the first three frames of a segment, the rest scattered.</p>
+<h3 id="fix_1">Fix<a class="headerlink" href="#fix_1" title="Permanent link">&para;</a></h3>
+<p>The frame is fine and its neighbours are complete, so its serial is the neighbouring serial ±1 (28,482,772 and 28,482,774 above). video-sync does not do this yet; the frame is left out of the sync.</p>
+<hr />
+<h2 id="3-dropped-frames">3. Dropped frames<a class="headerlink" href="#3-dropped-frames" title="Permanent link">&para;</a></h2>
+<h3 id="what-it-looks-like_2">What it looks like<a class="headerlink" href="#what-it-looks-like_2" title="Permanent link">&para;</a></h3>
+<p>The serial, <code>frame_id</code> and hardware timestamp all jump by the same number of frames:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Missing frames</th>
+<th><code>chunk_serial_data</code></th>
+<th><code>frame_id</code></th>
+<th style="text-align: right;">Timestamp step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>30,133,802 → 30,133,804</td>
+<td>12,656 → 12,658</td>
+<td style="text-align: right;">66.77 ms (2 frames)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>33,879,636 → 33,879,643</td>
+<td>45,325 → 45,332</td>
+<td style="text-align: right;">233.66 ms (7 frames)</td>
+</tr>
+<tr>
+<td style="text-align: right;">49</td>
+<td>25,915,209 → 25,915,259</td>
+<td>20,666 → 20,716</td>
+<td style="text-align: right;">1,668.83 ms (50 frames)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cause_2">Cause<a class="headerlink" href="#cause_2" title="Permanent link">&para;</a></h3>
+<p>The camera did not deliver these frames. Because its own frame counter and clock skip together with the serial, this is not a serial error: the frames do not exist in the JSON or in the MP4.</p>
+<p>72,006 such gaps were found, in 14 of 30 patients; 98% of them are a single frame. Three patients account for 86% of the gaps.</p>
+<h3 id="fix_2">Fix<a class="headerlink" href="#fix_2" title="Permanent link">&para;</a></h3>
+<p>Nothing to restore. <code>interpolate_stream()</code> lists the skipped serials with <code>mp4_frame_idx = -1</code>, so a NEV serial without a video frame is visible as such.</p>
+<hr />
+<h2 id="4-frame_id-wraps-at-65535">4. <code>frame_id</code> wraps at 65,535<a class="headerlink" href="#4-frame_id-wraps-at-65535" title="Permanent link">&para;</a></h2>
+<h3 id="what-it-looks-like_3">What it looks like<a class="headerlink" href="#what-it-looks-like_3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th><code>frame_id</code></th>
+<th style="text-align: right;">65,534</th>
+<th style="text-align: right;">65,535</th>
+<th style="text-align: right;"><strong>1</strong></th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frame_id_abs</code></td>
+<td style="text-align: right;">13,837,244</td>
+<td style="text-align: right;">13,837,245</td>
+<td style="text-align: right;">13,837,246</td>
+<td style="text-align: right;">13,837,247</td>
+<td style="text-align: right;">13,837,248</td>
+</tr>
+</tbody>
+</table>
+<p>The serial and hardware timestamp continue normally.</p>
+<h3 id="cause_3">Cause<a class="headerlink" href="#cause_3" title="Permanent link">&para;</a></h3>
+<p><code>frame_id</code> is a 16-bit counter; after 65,535 it starts again at 1 (0 is skipped). This happens every 65,535 frames, about every 36 minutes, in every patient.</p>
+<h3 id="fix_3">Fix<a class="headerlink" href="#fix_3" title="Permanent link">&para;</a></h3>
+<p>Matching uses the serial. Restoring cut serials (category 1) counts frames by <code>frame_id</code> and undoes the wrap (<code>frame_id_step()</code>). The <code>frame_id</code> column that the serial-sync CSV reports is the raw value and wraps; use <code>frame_id_abs</code> where a continuous counter is needed.</p>
+<hr />
+<h2 id="5-wrong-hardware-timestamp">5. Wrong hardware timestamp<a class="headerlink" href="#5-wrong-hardware-timestamp" title="Permanent link">&para;</a></h2>
+<h3 id="what-it-looks-like_4">What it looks like<a class="headerlink" href="#what-it-looks-like_4" title="Permanent link">&para;</a></h3>
+<p>Either a single frame's timestamp is 0:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Frame</th>
+<th style="text-align: right;"><code>chunk_serial_data</code></th>
+<th style="text-align: right;"><code>frame_id</code></th>
+<th style="text-align: right;"><code>timestamps</code> (ns)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">9,704</td>
+<td style="text-align: right;">20,704,147</td>
+<td style="text-align: right;">35,564</td>
+<td style="text-align: right;">691,057,895,369,208</td>
+</tr>
+<tr>
+<td style="text-align: right;">9,705</td>
+<td style="text-align: right;">20,704,148</td>
+<td style="text-align: right;">35,565</td>
+<td style="text-align: right;">691,057,928,752,688</td>
+</tr>
+<tr>
+<td style="text-align: right;">9,706</td>
+<td style="text-align: right;">20,704,149</td>
+<td style="text-align: right;">35,566</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">9,707</td>
+<td style="text-align: right;">20,704,150</td>
+<td style="text-align: right;">35,567</td>
+<td style="text-align: right;">691,057,995,519,480</td>
+</tr>
+</tbody>
+</table>
+<p>or a run of frames is shifted by several seconds. In one case the timestamp steps forward by 8,044.69 ms instead of 33.37 ms and, 60 frames later, back by 7,977.91 ms, while the serial and <code>frame_id</code> advance by 1 throughout.</p>
+<h3 id="cause_4">Cause<a class="headerlink" href="#cause_4" title="Permanent link">&para;</a></h3>
+<p>An error in the camera's timestamp. About 130 zero timestamps (in 13 patients) and about 50 shifted runs (in 19 patients) were found.</p>
+<h3 id="fix_4">Fix<a class="headerlink" href="#fix_4" title="Permanent link">&para;</a></h3>
+<p>The serial and <code>frame_id</code> are correct, so the timestamp can be interpolated from the neighbouring frames. Serial-based sync does not use the hardware timestamp; anything that does (for example fitting the camera clock to the NSP clock) has to skip or repair these frames.</p>
+<hr />
+<h2 id="6-frame-written-out-of-order">6. Frame written out of order<a class="headerlink" href="#6-frame-written-out-of-order" title="Permanent link">&para;</a></h2>
+<h3 id="what-it-looks-like_5">What it looks like<a class="headerlink" href="#what-it-looks-like_5" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Row</th>
+<th style="text-align: right;"><code>chunk_serial_data</code></th>
+<th style="text-align: right;"><code>frame_id</code></th>
+<th style="text-align: right;"><code>timestamps</code> (ns)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">305,297,982</td>
+<td style="text-align: right;">37,203</td>
+<td style="text-align: right;">5,878,609,141,611,272</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">305,297,984</td>
+<td style="text-align: right;">37,205</td>
+<td style="text-align: right;">5,878,609,208,369,344</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">305,297,985</td>
+<td style="text-align: right;">37,206</td>
+<td style="text-align: right;">5,878,609,241,752,720</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><strong>305,297,983</strong></td>
+<td style="text-align: right;"><strong>37,204</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">305,297,986</td>
+<td style="text-align: right;">37,207</td>
+<td style="text-align: right;">5,878,609,275,127,240</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cause_5">Cause<a class="headerlink" href="#cause_5" title="Permanent link">&para;</a></h3>
+<p>The recorder wrote one frame two places late, with a zero timestamp. Two cases in the survey, in two patients.</p>
+<h3 id="fix_5">Fix<a class="headerlink" href="#fix_5" title="Permanent link">&para;</a></h3>
+<p>Serial-based sync matches each row by its own serial, so the late frame still gets the right NEV time. The frame probably also sits two places late in the MP4.</p>
+<hr />
+<h2 id="7-stale-frame">7. Stale frame<a class="headerlink" href="#7-stale-frame" title="Permanent link">&para;</a></h2>
+<h3 id="what-it-looks-like_6">What it looks like<a class="headerlink" href="#what-it-looks-like_6" title="Permanent link">&para;</a></h3>
+<p>One row carries the <code>frame_id</code> and hardware timestamp of a frame 8 to 10 places earlier, and a neighbouring row has a zero timestamp.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Row</th>
+<th style="text-align: right;"><code>chunk_serial_data</code></th>
+<th style="text-align: right;"><code>frame_id</code></th>
+<th style="text-align: right;"><code>frame_id_abs</code></th>
+<th style="text-align: right;"><code>timestamps</code> (ns)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">598,237,226</td>
+<td style="text-align: right;">65,049</td>
+<td style="text-align: right;">110,222,089</td>
+<td style="text-align: right;">15,656,503,893,417,224</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">598,237,227</td>
+<td style="text-align: right;">65,050</td>
+<td style="text-align: right;">110,222,090</td>
+<td style="text-align: right;">15,656,503,926,800,616</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>598,237,227</strong></td>
+<td style="text-align: right;"><strong>65,042</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>15,656,503,659,787,384</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">598,237,228</td>
+<td style="text-align: right;">65,051</td>
+<td style="text-align: right;">110,222,091</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">598,237,230</td>
+<td style="text-align: right;">65,053</td>
+<td style="text-align: right;">110,222,093</td>
+<td style="text-align: right;">15,656,504,026,932,936</td>
+</tr>
+</tbody>
+</table>
+<p>Row 3 has the <code>frame_id</code> and timestamp of the frame 8 places earlier (267 ms, exactly 8 frame periods), the serial of the row before it, and <code>frame_id_abs</code> 0. Row 4 has a zero timestamp, and the frame after it (serial 598,237,229) is missing.</p>
+<p>In the other case the serials stay intact:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Row</th>
+<th style="text-align: right;"><code>chunk_serial_data</code></th>
+<th style="text-align: right;"><code>frame_id</code></th>
+<th style="text-align: right;"><code>timestamps</code> (ns)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">602,287,836</td>
+<td style="text-align: right;">52,489</td>
+<td style="text-align: right;">15,791,706,954,097,936</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">602,287,837</td>
+<td style="text-align: right;">52,490</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">602,287,838</td>
+<td style="text-align: right;">52,491</td>
+<td style="text-align: right;">15,791,707,020,856,136</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">602,287,839</td>
+<td style="text-align: right;"><strong>52,482</strong></td>
+<td style="text-align: right;"><strong>15,791,706,720,466,880</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">602,287,840</td>
+<td style="text-align: right;">52,493</td>
+<td style="text-align: right;">15,791,707,087,596,376</td>
+</tr>
+</tbody>
+</table>
+<p>Row 4 has a <code>frame_id</code> 10 too low and a timestamp about 300 ms (9 frame periods) early.</p>
+<h3 id="cause_6">Cause<a class="headerlink" href="#cause_6" title="Permanent link">&para;</a></h3>
+<p>The recorder wrote a frame from an earlier position, most likely an old image from the camera buffer. Two cases in the survey, both in one patient.</p>
+<h3 id="fix_6">Fix<a class="headerlink" href="#fix_6" title="Permanent link">&para;</a></h3>
+<p>Drop the stale row: its <code>frame_id</code> (or a <code>frame_id_abs</code> of 0) shows it does not belong there. Today it is matched by its serial, so the old image gets the NEV time of the current frame, about 0.3 s off. When it repeats the serial of the row before (first example), the later row wins: serial 598,237,227 maps to the stale row 3 and the real frame in row 2 is left out.</p>
+<hr />
+<h2 id="8-camera-stall">8. Camera stall<a class="headerlink" href="#8-camera-stall" title="Permanent link">&para;</a></h2>
+<h3 id="what-it-looks-like_7">What it looks like<a class="headerlink" href="#what-it-looks-like_7" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Row</th>
+<th style="text-align: right;"><code>chunk_serial_data</code></th>
+<th style="text-align: right;"><code>frame_id</code></th>
+<th style="text-align: right;"><code>frame_id_abs</code></th>
+<th style="text-align: right;"><code>real_times</code> step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2,243,130</td>
+<td style="text-align: right;">12,286</td>
+<td style="text-align: right;">32,201,001</td>
+<td style="text-align: right;">33 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2,243,131</td>
+<td style="text-align: right;">12,287</td>
+<td style="text-align: right;">32,201,002</td>
+<td style="text-align: right;">33 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>2,243,123</strong></td>
+<td style="text-align: right;"><strong>12,279</strong></td>
+<td style="text-align: right;"><strong>32,216,906</strong></td>
+<td style="text-align: right;"><strong>2.0 s</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,243,124</td>
+<td style="text-align: right;">12,280</td>
+<td style="text-align: right;">32,216,907</td>
+<td style="text-align: right;">4.0 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">2,243,125 ... 2,243,133</td>
+<td style="text-align: right;">12,281 ... 12,289</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4.0 s each</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;"><strong>2,243,253</strong></td>
+<td style="text-align: right;">12,409</td>
+<td style="text-align: right;">32,217,036</td>
+<td style="text-align: right;">4.0 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"><strong>2,243,373</strong></td>
+<td style="text-align: right;">12,529</td>
+<td style="text-align: right;">32,217,156</td>
+<td style="text-align: right;">4.0 s</td>
+</tr>
+</tbody>
+</table>
+<p>The serial, <code>frame_id</code> and hardware timestamp all go back 8 frames and the last frames are written again, then the camera delivers only about one frame every 4 seconds, the serial advancing by about 120 each time. <code>frame_id_abs</code> jumps by 15,904 when the replay starts. Several cameras of the segment show it at the same time.</p>
+<h3 id="cause_7">Cause<a class="headerlink" href="#cause_7" title="Permanent link">&para;</a></h3>
+<p>The cameras stalled: they re-sent frames from their buffer and then delivered frames far below their normal rate. One case in the survey.</p>
+<h3 id="fix_7">Fix<a class="headerlink" href="#fix_7" title="Permanent link">&para;</a></h3>
+<p>The replayed rows repeat serials that already appeared. <code>interpolate_stream()</code> keeps the last row of each serial, so today every repeated serial maps to its replayed row and the original frames are left out (in this case 8 of the 9 repeated serials map to a replayed row and none to its first row). Keeping the first row of each serial instead would match the original frames. The slow part afterwards is a series of dropped frames (category 3).</p>
+<hr />
+<h2 id="9-rows-with-missing-camera-entries">9. Rows with missing camera entries<a class="headerlink" href="#9-rows-with-missing-camera-entries" title="Permanent link">&para;</a></h2>
+<h3 id="what-it-looks-like_8">What it looks like<a class="headerlink" href="#what-it-looks-like_8" title="Permanent link">&para;</a></h3>
+<p>The JSON lists 8 cameras, but in 9 of its 18,000 rows <code>chunk_serial_data</code>, <code>frame_id</code>, <code>frame_id_abs</code> and <code>timestamps</code> hold 0, 1, 2, 3 or 6 values instead of 8.</p>
+<h3 id="cause_8">Cause<a class="headerlink" href="#cause_8" title="Permanent link">&para;</a></h3>
+<p>Unknown. One segment in the survey.</p>
+<h3 id="fix_8">Fix<a class="headerlink" href="#fix_8" title="Permanent link">&para;</a></h3>
+<p>When a row has fewer values than cameras, there is no way to tell which camera each value belongs to, so these rows cannot be used. video-sync reads a camera's value by its position in every row, so a camera past the end of a short row raises <code>IndexError</code>. Some of the rows here are empty, so every camera fails and the whole segment is lost. A camera still inside a short row would get a value without any check that it is its own. video-sync should skip such rows instead.</p>
+<hr />
+<h2 id="recorder-computer-time-real_times">Recorder Computer Time (<code>real_times</code>)<a class="headerlink" href="#recorder-computer-time-real_times" title="Permanent link">&para;</a></h2>
+<p><code>real_times</code> is when the recorder computer handled the frame, not when the camera exposed it. Consecutive steps vary, for example 24, 20, 15 and 25 ms where the frame period is 33.37 ms. In about 0.07% of frame pairs the step is about 0 or two or more frame periods. It never went backwards in the survey. Use it for coarse alignment only, not for per-frame timing.</p>
+<h2 id="file-level-observations">File-Level Observations<a class="headerlink" href="#file-level-observations" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Type I</strong> discontinuities appear frequently and follow a repeated gap pattern of 128, possibly due to buffer handling or chunk boundaries.</li>
-<li><strong>Type II</strong> often occurs once per JSON, where a separate counting sequence briefly replaces the main stream.</li>
-<li><strong>Type III</strong> skips are rare but detectable.</li>
-<li><strong>Type IV</strong> values (-1) are often present at the beginning of the file or during transient serial glitches.</li>
+<li>The number of rows in a JSON matches the number of frames in its MP4. Category 3 frames are missing from both.</li>
+<li>8 of the 8,997 sampled JSONs had no frames at all.</li>
+<li>The number of cameras is 4 to 8 depending on the patient, and a camera can be missing from part of a stay.</li>
+<li>Newer recorder versions add <code>git_commit</code>, <code>git_describe</code> and <code>software_version</code> to the JSON.</li>
+<li>The frame period is between 33.374 and 33.384 ms in every patient.</li>
+<li>A JSON can carry a slightly different time in its name than its MP4s, or be missing: see <a href="../json-diff-timestamp/">JSON Timestamp Anomalies</a>.</li>
 </ul>
-<p>Despite these anomalies, the <strong>total number of chunk serial entries matches the duration of the recording</strong>, indicating no frames are lost:</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">json_path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-<span class="o">&gt;&gt;&gt;</span>     <span class="n">json_dic</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">json_dic</span><span class="p">[</span><span class="s2">&quot;chunk_serial_data&quot;</span><span class="p">])</span>
-<span class="mi">36000</span>
-</code></pre></div>
-<hr />
-<h3 id="conclusion"><strong>Conclusion</strong><a class="headerlink" href="#conclusion" title="Permanent link">&para;</a></h3>
-<p>The analysis highlights a strong pattern of Type I discontinuities, suggesting a structured reset mechanism rather than random errors. The gaps of 128 could indicate an intentional segmentation in the data stream, possibly due to a recording or transmission mechanism.</p>
-<p>In my implementation, I used the following function in <code>pyvideosync.fixanomaly</code> to correct the stream and produce continuous chunk serials and frame IDs:</p>
-<div class="highlight"><pre><span></span><code><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_records</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
-<span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reconstruct_frame_id</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
-
-<span class="c1"># Fix Type I and Type II discontinuities</span>
-<span class="n">chunk_serial_fixed</span> <span class="o">=</span> <span class="n">fix_discontinuities</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;chunk_serial_data&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-<span class="n">frame_id_fixed</span> <span class="o">=</span> <span class="n">fix_discontinuities</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;frame_ids_reconstructed&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-
-<span class="c1"># Fix Type III jumps and Type IV -1s</span>
-<span class="n">continuous_chunk_serial</span> <span class="o">=</span> <span class="n">fill_array_gaps</span><span class="p">(</span><span class="n">chunk_serial_fixed</span><span class="p">)</span>
-<span class="n">continuous_frame_ids</span> <span class="o">=</span> <span class="n">fill_array_gaps</span><span class="p">(</span><span class="n">frame_id_fixed</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="download-example-data"><strong>Download Example Data</strong><a class="headerlink" href="#download-example-data" title="Permanent link">&para;</a></h3>
-<ul>
-<li><a href="2024-07-19_09%3A10%3A54_chunk_discontinuities.json">2024-07-19_09:10:54_chunk_discontinuities.json</a></li>
-<li><a href="YFC_20240719_091054.json">YFC_20240719_091054.json</a></li>
-<li><a href="../notebooks/json_discontinuities.ipynb">Jupyter Notebook to Reproduce Results</a></li>
-</ul>
-<h2 id="discontinuity-of-frame-id"><strong>Discontinuity of Frame ID</strong><a class="headerlink" href="#discontinuity-of-frame-id" title="Permanent link">&para;</a></h2>
-<h3 id="the-problem_1"><strong>The Problem</strong><a class="headerlink" href="#the-problem_1" title="Permanent link">&para;</a></h3>
-<p>In some cases, the JSON metadata file shows frame counters that jump unexpectedly. However, the <strong>total frame count</strong> remains consistent across multiple verification methods, suggesting that frames are <strong>not actually lost</strong>, but rather the frame ID counter has anomalies.</p>
-<hr />
-<h3 id="examples_1"><strong>Examples</strong><a class="headerlink" href="#examples_1" title="Permanent link">&para;</a></h3>
-<h4 id="type-iii-discontinuity_1"><strong>Type III Discontinuity</strong><a class="headerlink" href="#type-iii-discontinuity_1" title="Permanent link">&para;</a></h4>
-<p><a href="YFB_20240504_052717.json"><code>YFB_20240504_052717.json</code></a></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;frames&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">[</span><span class="mi">19393</span><span class="p">,</span><span class="w"> </span><span class="mi">19393</span><span class="p">,</span><span class="w"> </span><span class="mi">19392</span><span class="p">,</span><span class="w"> </span><span class="mi">19393</span><span class="p">,</span><span class="w"> </span><span class="mi">19392</span><span class="p">],</span>
-<span class="w">    </span><span class="p">[</span><span class="mi">19400</span><span class="p">,</span><span class="w"> </span><span class="mi">19400</span><span class="p">,</span><span class="w"> </span><span class="mi">19399</span><span class="p">,</span><span class="w"> </span><span class="mi">19400</span><span class="p">,</span><span class="w"> </span><span class="mi">19399</span><span class="p">]</span>
-<span class="w">  </span><span class="p">]</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>In this case, the frame IDs jump from <code>19392 → 19399</code>, indicating a possible counter skip.</p>
-<h4 id="special-discontinuity-overflow"><strong>Special Discontinuity (Overflow)</strong><a class="headerlink" href="#special-discontinuity-overflow" title="Permanent link">&para;</a></h4>
-<p><a href="YFB_20240504_052717.json"><code>YFB_20240504_052717.json</code></a></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span>
-<span class="w">    </span><span class="mi">65534</span><span class="p">,</span><span class="w"> </span><span class="mi">65534</span><span class="p">,</span><span class="w"> </span><span class="mi">65535</span><span class="p">,</span><span class="w"> </span><span class="mi">65535</span><span class="p">,</span><span class="w"> </span><span class="mi">65535</span>
-<span class="p">],</span>
-<span class="p">[</span>
-<span class="w">    </span><span class="mi">65535</span><span class="p">,</span><span class="w"> </span><span class="mi">65535</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span>
-<span class="p">],</span>
-<span class="p">[</span>
-<span class="w">    </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
-<span class="p">],</span>
-<span class="p">[</span>
-<span class="w">    </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span>
-<span class="p">]</span>
-</code></pre></div>
-<p>This suggests a <strong>16-bit counter overflow</strong> where the frame ID resets after reaching <code>65535</code>.</p>
-<hr />
-<h3 id="observations"><strong>Observations</strong><a class="headerlink" href="#observations" title="Permanent link">&para;</a></h3>
-<p>Even when frame IDs show discontinuities:</p>
-<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">yfb_json</span><span class="p">[</span><span class="s2">&quot;frame_id&quot;</span><span class="p">])</span>
-<span class="mi">18000</span>
-</code></pre></div>
-<p>The count still returns <code>18000</code> frames, indicating <strong>no data loss</strong>.</p>
-<p>Verifying the video file with <code>ffmpeg</code> confirms the full frame count:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">count_frames_ffmpeg</span><span class="p">(</span><span class="n">video_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;ffprobe&quot;</span><span class="p">,</span> <span class="s2">&quot;-v&quot;</span><span class="p">,</span> <span class="s2">&quot;error&quot;</span><span class="p">,</span> <span class="s2">&quot;-select_streams&quot;</span><span class="p">,</span> <span class="s2">&quot;v:0&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;-count_packets&quot;</span><span class="p">,</span> <span class="s2">&quot;-show_entries&quot;</span><span class="p">,</span> <span class="s2">&quot;stream=nb_read_packets&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;-of&quot;</span><span class="p">,</span> <span class="s2">&quot;csv=p=0&quot;</span><span class="p">,</span> <span class="n">video_path</span>
-    <span class="p">]</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
-</code></pre></div>
-<p>Alternatively, with OpenCV:</p>
-<div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">frame_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">capture</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cv2</span><span class="o">.</span><span class="n">CAP_PROP_FRAME_COUNT</span><span class="p">))</span>
-</code></pre></div>
-<p>Both methods confirm the actual number of frames rendered in the MP4 file matches expectations.</p>
-<hr />
-<h3 id="conclusion_1"><strong>Conclusion</strong><a class="headerlink" href="#conclusion_1" title="Permanent link">&para;</a></h3>
-<p>The irregularities in <code>frame_id</code> (such as jumps or resets) are best understood as <strong>counter inconsistencies</strong>, not actual frame drops.</p>
-<ul>
-<li><strong>Total frame count is preserved</strong> in both metadata and video.</li>
-<li><strong>Frame ID jumps</strong> (e.g., <code>19392 → 19399</code>) or overflows (e.g., <code>65535 → 1</code>) are internal to the acquisition system or serialization process.</li>
-<li>This issue is a <strong>metadata anomaly</strong>, not a data loss or sync error.</li>
-</ul>
-<p>These anomalies <strong>do not affect</strong> the video content and can be corrected or ignored during post-processing.</p>
-<hr />
-<h3 id="download-reference-json-file"><strong>Download Reference JSON File</strong><a class="headerlink" href="#download-reference-json-file" title="Permanent link">&para;</a></h3>
-<ul>
-<li><a href="YFB_20240505_133351.json"><code>YFB_20240505_133351.json</code></a></li>
-</ul>
+<h2 id="how-the-survey-was-done">How the Survey Was Done<a class="headerlink" href="#how-the-survey-was-done" title="Permanent link">&para;</a></h2>
+<p>The categories and counts on this page come from a survey of 30 patients in two samples: 100 segments per patient spread evenly over the stay, then 200 more per patient drawn at random from the rest. That is 8,997 segments and 1.18 billion pairs of consecutive frames in total; the second sample was taken to check that the first had found every kind of anomaly, and it added categories 8 and 9. For every camera, each pair of consecutive frames was described by how much each field changed: the serial (after <code>restore_truncated_serials</code>), <code>frame_id</code>, and the hardware timestamp in frame periods. Every combination other than "+1, +1, +1 frame" was counted and examples were kept, which separated the categories above. In particular, a serial jump with <code>frame_id</code> and timestamp jumping the same amount is a dropped frame (category 3), whereas a serial change with <code>frame_id</code> and timestamp advancing by one is a serial problem (categories 1 and 2).</p>
+<p>In 99.992% of frame pairs, after undoing the truncation in category 1, the serial, <code>frame_id</code> and hardware timestamp all advance by exactly one frame.</p>
 
 
 
@@ -2028,10 +3002,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

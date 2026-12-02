@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.618322db.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -815,7 +815,7 @@
   <span class="md-ellipsis">
     
   
-    Discontinuity in JSON
+    Anomalies in Camera JSON
   
 
     
@@ -1543,21 +1543,21 @@
 <li><strong>TimeOrigin</strong>: The UTC time when the recording started.</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">nev</span><span class="o">.</span><span class="n">get_basic_header</span><span class="p">()</span>
-<span class="p">{</span><span class="s1">&#39;FileTypeID&#39;</span><span class="p">:</span> <span class="s1">&#39;BREVENTS&#39;</span><span class="p">,</span>
- <span class="s1">&#39;FileSpec&#39;</span><span class="p">:</span> <span class="s1">&#39;3.0&#39;</span><span class="p">,</span>
- <span class="s1">&#39;AddFlags&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
- <span class="s1">&#39;BytesInHeader&#39;</span><span class="p">:</span> <span class="mi">26512</span><span class="p">,</span>
- <span class="s1">&#39;BytesInDataPackets&#39;</span><span class="p">:</span> <span class="mi">108</span><span class="p">,</span>
- <span class="s1">&#39;TimeStampResolution&#39;</span><span class="p">:</span> <span class="mi">30000</span><span class="p">,</span>
- <span class="s1">&#39;SampleTimeResolution&#39;</span><span class="p">:</span> <span class="mi">30000</span><span class="p">,</span>
- <span class="s1">&#39;TimeOrigin&#39;</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">670000</span><span class="p">),</span>
- <span class="s1">&#39;CreatingApplication&#39;</span><span class="p">:</span> <span class="s1">&#39;File Dialog v7.6.1&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Comment&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
- <span class="s1">&#39;NumExtendedHeaders&#39;</span><span class="p">:</span> <span class="mi">818</span><span class="p">}</span>
+<span class="p">{</span><span class="s1">'FileTypeID'</span><span class="p">:</span> <span class="s1">'BREVENTS'</span><span class="p">,</span>
+ <span class="s1">'FileSpec'</span><span class="p">:</span> <span class="s1">'3.0'</span><span class="p">,</span>
+ <span class="s1">'AddFlags'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+ <span class="s1">'BytesInHeader'</span><span class="p">:</span> <span class="mi">26512</span><span class="p">,</span>
+ <span class="s1">'BytesInDataPackets'</span><span class="p">:</span> <span class="mi">108</span><span class="p">,</span>
+ <span class="s1">'TimeStampResolution'</span><span class="p">:</span> <span class="mi">30000</span><span class="p">,</span>
+ <span class="s1">'SampleTimeResolution'</span><span class="p">:</span> <span class="mi">30000</span><span class="p">,</span>
+ <span class="s1">'TimeOrigin'</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">670000</span><span class="p">),</span>
+ <span class="s1">'CreatingApplication'</span><span class="p">:</span> <span class="s1">'File Dialog v7.6.1'</span><span class="p">,</span>
+ <span class="s1">'Comment'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+ <span class="s1">'NumExtendedHeaders'</span><span class="p">:</span> <span class="mi">818</span><span class="p">}</span>
 </code></pre></div>
 <p>MATLAB users can utilize the <a href="https://github.com/BlackrockNeurotech/NPMK/tree/master">NPMK package</a> from Blackrock Neurotech to read <code>.nev</code> files. The primary function for this is <code>openNEV</code>, which loads metadata, spike data, and digital events into a structured object.</p>
 <p>To load a NEV file and access its metadata:</p>
-<div class="highlight"><pre><span></span><code><span class="n">openNEV</span><span class="p">(</span><span class="s">&#39;filename.nev&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;read&#39;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="n">openNEV</span><span class="p">(</span><span class="s">'filename.nev'</span><span class="p">,</span><span class="w"> </span><span class="s">'read'</span><span class="p">);</span>
 </code></pre></div>
 <p>This will return a <code>NEV</code> struct. The metadata fields are accessible via:</p>
 <div class="highlight"><pre><span></span><code><span class="n">NEV</span><span class="p">.</span><span class="n">MetaTags</span>
@@ -1575,36 +1575,36 @@
 </ul>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">nev</span><span class="o">.</span><span class="n">get_extended_headers</span><span class="p">()</span>
-<span class="p">[{</span><span class="s1">&#39;PacketID&#39;</span><span class="p">:</span> <span class="s1">&#39;NEUEVWAV&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;ElectrodeID&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-  <span class="s1">&#39;PhysicalConnector&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-  <span class="s1">&#39;ConnectorPin&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-  <span class="s1">&#39;DigitizationFactor&#39;</span><span class="p">:</span> <span class="mi">250</span><span class="p">,</span>
-  <span class="s1">&#39;EnergyThreshold&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-  <span class="s1">&#39;HighThreshold&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-  <span class="s1">&#39;LowThreshold&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">255</span><span class="p">,</span>
-  <span class="s1">&#39;NumSortedUnits&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-  <span class="s1">&#39;BytesPerWaveform&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
-  <span class="s1">&#39;SpikeWidthSamples&#39;</span><span class="p">:</span> <span class="mi">48</span><span class="p">,</span>
-  <span class="s1">&#39;EmptyBytes&#39;</span><span class="p">:</span> <span class="sa">b</span><span class="s1">&#39;</span><span class="se">\x00\x00\x00\x00\x00\x00\x00\x00</span><span class="s1">&#39;</span><span class="p">},</span>
- <span class="p">{</span><span class="s1">&#39;PacketID&#39;</span><span class="p">:</span> <span class="s1">&#39;NEUEVLBL&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;ElectrodeID&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-  <span class="s1">&#39;Label&#39;</span><span class="p">:</span> <span class="s1">&#39;LdPF-mPF01-001&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;EmptyBytes&#39;</span><span class="p">:</span> <span class="sa">b</span><span class="s1">&#39;</span><span class="se">\x00\x00\x00\x00\x00\x00</span><span class="s1">&#39;</span><span class="p">},</span>
- <span class="p">{</span><span class="s1">&#39;PacketID&#39;</span><span class="p">:</span> <span class="s1">&#39;NEUEVFLT&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;ElectrodeID&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-  <span class="s1">&#39;HighFreqCorner&#39;</span><span class="p">:</span> <span class="s1">&#39;250.0 Hz&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;HighFreqOrder&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
-  <span class="s1">&#39;HighFreqType&#39;</span><span class="p">:</span> <span class="s1">&#39;butterworth&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;LowFreqCorner&#39;</span><span class="p">:</span> <span class="s1">&#39;7500.0 Hz&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;LowFreqOrder&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
-  <span class="s1">&#39;LowFreqType&#39;</span><span class="p">:</span> <span class="s1">&#39;butterworth&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;EmptyBytes&#39;</span><span class="p">:</span> <span class="sa">b</span><span class="s1">&#39;</span><span class="se">\x00\x00</span><span class="s1">&#39;</span><span class="p">},</span>
+<span class="p">[{</span><span class="s1">'PacketID'</span><span class="p">:</span> <span class="s1">'NEUEVWAV'</span><span class="p">,</span>
+  <span class="s1">'ElectrodeID'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="s1">'PhysicalConnector'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="s1">'ConnectorPin'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="s1">'DigitizationFactor'</span><span class="p">:</span> <span class="mi">250</span><span class="p">,</span>
+  <span class="s1">'EnergyThreshold'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+  <span class="s1">'HighThreshold'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+  <span class="s1">'LowThreshold'</span><span class="p">:</span> <span class="o">-</span><span class="mi">255</span><span class="p">,</span>
+  <span class="s1">'NumSortedUnits'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+  <span class="s1">'BytesPerWaveform'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+  <span class="s1">'SpikeWidthSamples'</span><span class="p">:</span> <span class="mi">48</span><span class="p">,</span>
+  <span class="s1">'EmptyBytes'</span><span class="p">:</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\x00\x00\x00\x00\x00\x00\x00\x00</span><span class="s1">'</span><span class="p">},</span>
+ <span class="p">{</span><span class="s1">'PacketID'</span><span class="p">:</span> <span class="s1">'NEUEVLBL'</span><span class="p">,</span>
+  <span class="s1">'ElectrodeID'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="s1">'Label'</span><span class="p">:</span> <span class="s1">'LdPF-mPF01-001'</span><span class="p">,</span>
+  <span class="s1">'EmptyBytes'</span><span class="p">:</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\x00\x00\x00\x00\x00\x00</span><span class="s1">'</span><span class="p">},</span>
+ <span class="p">{</span><span class="s1">'PacketID'</span><span class="p">:</span> <span class="s1">'NEUEVFLT'</span><span class="p">,</span>
+  <span class="s1">'ElectrodeID'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="s1">'HighFreqCorner'</span><span class="p">:</span> <span class="s1">'250.0 Hz'</span><span class="p">,</span>
+  <span class="s1">'HighFreqOrder'</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+  <span class="s1">'HighFreqType'</span><span class="p">:</span> <span class="s1">'butterworth'</span><span class="p">,</span>
+  <span class="s1">'LowFreqCorner'</span><span class="p">:</span> <span class="s1">'7500.0 Hz'</span><span class="p">,</span>
+  <span class="s1">'LowFreqOrder'</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+  <span class="s1">'LowFreqType'</span><span class="p">:</span> <span class="s1">'butterworth'</span><span class="p">,</span>
+  <span class="s1">'EmptyBytes'</span><span class="p">:</span> <span class="sa">b</span><span class="s1">'</span><span class="se">\x00\x00</span><span class="s1">'</span><span class="p">},</span>
   <span class="o">...</span>
 <span class="p">]</span>
 </code></pre></div>
 <p>In MATLAB, this information is available through the <code>NEV.ElectrodesInfo</code> structure when using the <a href="https://github.com/BlackrockNeurotech/NPMK">NPMK</a> package:</p>
-<div class="highlight"><pre><span></span><code><span class="n">NEV</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">openNEV</span><span class="p">(</span><span class="s">&#39;filename.nev&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;read&#39;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="n">NEV</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">openNEV</span><span class="p">(</span><span class="s">'filename.nev'</span><span class="p">,</span><span class="w"> </span><span class="s">'read'</span><span class="p">);</span>
 <span class="n">NEV</span><span class="p">.</span><span class="n">ElectrodesInfo</span>
 </code></pre></div>
 <p>This structure contains similar metadata, such as channel labels, thresholds, and filter settings.</p>
@@ -1732,7 +1732,7 @@
 <li><strong>UnparsedData</strong>: The raw 16-bit digital input or 7-bit serial payload (depending on the flag).</li>
 </ul>
 <p>In MATLAB, the same data can be accessed using the <a href="https://github.com/BlackrockNeurotech/NPMK">NPMK package</a>. After loading the NEV file with <code>openNEV</code>, digital events are available in:</p>
-<div class="highlight"><pre><span></span><code><span class="n">NEV</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">openNEV</span><span class="p">(</span><span class="s">&#39;filename.nev&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;read&#39;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="n">NEV</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">openNEV</span><span class="p">(</span><span class="s">'filename.nev'</span><span class="p">,</span><span class="w"> </span><span class="s">'read'</span><span class="p">);</span>
 <span class="n">NEV</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">SerialDigitalIO</span>
 </code></pre></div>
 <p><img alt="Serial Digital IO" src="serial-digital-io.png" /></p>
@@ -1814,7 +1814,7 @@ Simultaneously, the counter value is incremented and transmitted over three seri
 <div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="nf">send_trigger_sync_to_pcb</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">trigger_pin</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
 
-<span class="w">  </span><span class="n">byte</span><span class="w"> </span><span class="n">bytesToSend</span><span class="p">[</span><span class="mi">5</span><span class="p">];</span><span class="w"> </span><span class="c1">// Create an array to store the 5 bytes</span>
+<span class="w">  </span><span class="kt">byte</span><span class="w"> </span><span class="n">bytesToSend</span><span class="p">[</span><span class="mi">5</span><span class="p">];</span><span class="w"> </span><span class="c1">// Create an array to store the 5 bytes</span>
 <span class="w">  </span><span class="c1">// Split the 32-bit integer into 5 bytes, each carrying 7 bits</span>
 <span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Shift right by 7 bits times the index and mask out the lower 7 bits</span>
@@ -1861,7 +1861,7 @@ Simultaneously, the counter value is incremented and transmitted over three seri
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_serial_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
     <span class="n">serial_msg</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">frame_count</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gpio_settings</span><span class="p">[</span><span class="s1">&#39;line3&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;SerialOn&#39;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">gpio_settings</span><span class="p">[</span><span class="s1">'line3'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'SerialOn'</span><span class="p">:</span>
         <span class="c1"># We expect only 5 bytes to be sent</span>
         <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">ChunkSerialDataLength</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
             <span class="n">chunk_serial_data</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">ChunkSerialData</span>
@@ -1882,7 +1882,7 @@ Simultaneously, the counter value is incremented and transmitted over three seri
 <li>Apply fix-anomaly scripts to fill in the gaps of the serial stream (Refer to edge cases documentation).</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_cleaned_digital_events_df</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    only keep the rows which satisfy</span>
 <span class="sd">    1. InsertionReason == 129</span>
 <span class="sd">    2. the length of such group is 5</span>
@@ -1895,38 +1895,38 @@ Simultaneously, the counter value is incremented and transmitted over three seri
 <span class="sd">    4   129                 1345825     35</span>
 <span class="sd">    5   129                 1345828     0</span>
 <span class="sd">    6   129                 1345831     0</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">digital_events_df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_digital_events_df</span><span class="p">()</span>
     <span class="c1"># True indicates a change from 1 -&gt; 129 or 129 -&gt; 1</span>
-    <span class="n">digital_events_df</span><span class="p">[</span><span class="s2">&quot;group&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">digital_events_df</span><span class="p">[</span><span class="s2">&quot;InsertionReason&quot;</span><span class="p">]</span>
-        <span class="o">!=</span> <span class="n">digital_events_df</span><span class="p">[</span><span class="s2">&quot;InsertionReason&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">digital_events_df</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">digital_events_df</span><span class="p">[</span><span class="s2">"InsertionReason"</span><span class="p">]</span>
+        <span class="o">!=</span> <span class="n">digital_events_df</span><span class="p">[</span><span class="s2">"InsertionReason"</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
     <span class="p">)</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
     <span class="c1"># Count the size of each group and assign True where the group size</span>
     <span class="c1"># is 5 and the reason is 129</span>
-    <span class="n">digital_events_df</span><span class="p">[</span><span class="s2">&quot;keeprows&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">digital_events_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;group&quot;</span><span class="p">)[</span>
-        <span class="s2">&quot;InsertionReason&quot;</span>
+    <span class="n">digital_events_df</span><span class="p">[</span><span class="s2">"keeprows"</span><span class="p">]</span> <span class="o">=</span> <span class="n">digital_events_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"group"</span><span class="p">)[</span>
+        <span class="s2">"InsertionReason"</span>
     <span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="mi">129</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">5</span><span class="p">))</span>
-    <span class="n">digital_events_df</span> <span class="o">=</span> <span class="n">digital_events_df</span><span class="p">[</span><span class="n">digital_events_df</span><span class="p">[</span><span class="s2">&quot;keeprows&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="kc">True</span><span class="p">]</span>
-    <span class="n">digital_events_df</span> <span class="o">=</span> <span class="n">digital_events_df</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;group&quot;</span><span class="p">,</span> <span class="s2">&quot;keeprows&quot;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">digital_events_df</span> <span class="o">=</span> <span class="n">digital_events_df</span><span class="p">[</span><span class="n">digital_events_df</span><span class="p">[</span><span class="s2">"keeprows"</span><span class="p">]</span> <span class="o">==</span> <span class="kc">True</span><span class="p">]</span>
+    <span class="n">digital_events_df</span> <span class="o">=</span> <span class="n">digital_events_df</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">"group"</span><span class="p">,</span> <span class="s2">"keeprows"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">digital_events_df</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">bits_to_decimal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    nums: [19, 101, 37, 0, 0]</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">    619155</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Convert each number to a 7-bit binary string with leading zeros</span>
-    <span class="n">binary_strings</span> <span class="o">=</span> <span class="p">[</span><span class="nb">format</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="s2">&quot;07b&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">nums</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">binary_strings</span> <span class="o">=</span> <span class="p">[</span><span class="nb">format</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="s2">"07b"</span><span class="p">)</span> <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">nums</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="c1"># Concatenate all binary strings into one long binary string</span>
-    <span class="n">full_binary_string</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">binary_strings</span><span class="p">)</span>
+    <span class="n">full_binary_string</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">binary_strings</span><span class="p">)</span>
     <span class="c1"># Convert the concatenated binary string to a decimal number</span>
     <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">full_binary_string</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">get_chunk_serial_df</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timestamp_byte</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;first&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Reconstruct chunk serial numbers from grouped digital events.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_chunk_serial_df</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timestamp_byte</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"first"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Reconstruct chunk serial numbers from grouped digital events.</span>
 
 <span class="sd">    Processes the cleaned digital events DataFrame by grouping every five consecutive rows,</span>
 <span class="sd">    reconstructing each chunk serial number from the grouped 7-bit encoded values, and</span>
@@ -1934,8 +1934,8 @@ Simultaneously, the counter value is incremented and transmitted over three seri
 <span class="sd">    can be explicitly selected as either the first or last byte in the group.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        timestamp_byte (str, optional): Which byte&#39;s timestamp to use (&#39;first&#39; or &#39;last&#39;).</span>
-<span class="sd">            Defaults to &#39;first&#39;. Use &#39;last&#39; if you want the timestamp representing</span>
+<span class="sd">        timestamp_byte (str, optional): Which byte's timestamp to use ('first' or 'last').</span>
+<span class="sd">            Defaults to 'first'. Use 'last' if you want the timestamp representing</span>
 <span class="sd">            the full completion of the serial transmission (recommended for accurate synchronization).</span>
 
 <span class="sd">    Returns:</span>
@@ -1948,16 +1948,16 @@ Simultaneously, the counter value is incremented and transmitted over three seri
 <span class="sd">        AssertionError: If unparsed data is unavailable or timestamp_byte parameter is invalid.</span>
 
 <span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; nev.get_chunk_serial_df(timestamp_byte=&#39;last&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; nev.get_chunk_serial_df(timestamp_byte='last')</span>
 <span class="sd">                TimeStamps  chunk_serial              UTCTimeStamp</span>
 <span class="sd">        0         1345819       583208  2024-04-16 21:48:17.195433</span>
 <span class="sd">        1         1346821       583209  2024-04-16 21:48:17.228833</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_unparsed_data</span><span class="p">(),</span> <span class="s2">&quot;No unparsed data available.&quot;</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_unparsed_data</span><span class="p">(),</span> <span class="s2">"No unparsed data available."</span>
     <span class="k">assert</span> <span class="n">timestamp_byte</span> <span class="ow">in</span> <span class="p">[</span>
-        <span class="s2">&quot;first&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;last&quot;</span><span class="p">,</span>
-    <span class="p">],</span> <span class="s2">&quot;timestamp_byte must be either &#39;first&#39; or &#39;last&#39;&quot;</span>
+        <span class="s2">"first"</span><span class="p">,</span>
+        <span class="s2">"last"</span><span class="p">,</span>
+    <span class="p">],</span> <span class="s2">"timestamp_byte must be either 'first' or 'last'"</span>
 
     <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_cleaned_digital_events_df</span><span class="p">()</span>
     <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
@@ -1965,14 +1965,14 @@ Simultaneously, the counter value is incremented and transmitted over three seri
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="mi">5</span><span class="p">):</span>
         <span class="n">group</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">5</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
-            <span class="n">nums</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">&quot;UnparsedData&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+            <span class="n">nums</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">"UnparsedData"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
             <span class="n">decimal_number</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bits_to_decimal</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>
 
-            <span class="c1"># explicitly choose which byte&#39;s timestamp to use</span>
-            <span class="k">if</span> <span class="n">timestamp_byte</span> <span class="o">==</span> <span class="s2">&quot;first&quot;</span><span class="p">:</span>
-                <span class="n">timestamp</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">&quot;TimeStamps&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="k">else</span><span class="p">:</span>  <span class="c1"># timestamp_byte == &#39;last&#39;</span>
-                <span class="n">timestamp</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">&quot;TimeStamps&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="c1"># explicitly choose which byte's timestamp to use</span>
+            <span class="k">if</span> <span class="n">timestamp_byte</span> <span class="o">==</span> <span class="s2">"first"</span><span class="p">:</span>
+                <span class="n">timestamp</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">"TimeStamps"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>  <span class="c1"># timestamp_byte == 'last'</span>
+                <span class="n">timestamp</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="s2">"TimeStamps"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
             <span class="n">unix_time</span> <span class="o">=</span> <span class="n">ts2unix</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">timeOrigin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">timestampResolution</span><span class="p">,</span> <span class="n">timestamp</span>
@@ -1983,7 +1983,7 @@ Simultaneously, the counter value is incremented and transmitted over three seri
     <span class="n">results</span> <span class="o">=</span> <span class="n">fill_missing_serials_with_gap</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_records</span><span class="p">(</span>
-        <span class="n">results</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;TimeStamps&quot;</span><span class="p">,</span> <span class="s2">&quot;chunk_serial&quot;</span><span class="p">,</span> <span class="s2">&quot;UTCTimeStamp&quot;</span><span class="p">]</span>
+        <span class="n">results</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"TimeStamps"</span><span class="p">,</span> <span class="s2">"chunk_serial"</span><span class="p">,</span> <span class="s2">"UTCTimeStamp"</span><span class="p">]</span>
     <span class="p">)</span>
 </code></pre></div>
 <h3 id="timing-between-trigger-and-serial">Timing Between Trigger and Serial<a class="headerlink" href="#timing-between-trigger-and-serial" title="Permanent link">&para;</a></h3>
@@ -2074,10 +2074,10 @@ Simultaneously, the counter value is incremented and transmitted over three seri
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.tabs", "navigation.top", "search.highlight", "search.suggest", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
