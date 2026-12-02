@@ -2,11 +2,7 @@ import json
 import pandas as pd
 import numpy as np
 from datetime import datetime
-from pyvideosync.fixanomaly import (
-    fix_typei,
-    fix_typeiv,
-    fix_discontinuities,
-)
+from pyvideosync.fixanomaly import restore_truncated_serials
 from typing import List
 
 
@@ -83,14 +79,18 @@ class Videojson:
     def get_camera_df(self, cam_serial: int):
         """Returns a DataFrame containing corrected data for a specified camera.
 
-        Extracts the camera-specific data from internal JSON records, reconstructs the
-        frame IDs, replaces zeros, and fixes discontinuities in the `chunk_serial_data`
-        column using the `fix_discontinuities` function.
+        The recorder stores each chunk serial cut at its lowest zero 7-bit byte (0 every
+        128 frames, 1..127 for 128 frames every 16,384, and two bytes only for 16,384
+        frames every 2,097,152). These values are restored with
+        `restore_truncated_serials`, which counts frames by `frame_id` to place each one
+        exactly; values that cannot be restored, and serials that
+        were never read (-1), are left out. Missing serials between the first and last
+        serial are then added with `mp4_frame_idx` -1 (see `interpolate_stream`).
 
-        The resulting DataFrame contains at least the following columns:
+        The resulting DataFrame contains the following columns:
 
-            - `chunk_serial_data`: Corrected incremental chunk serial numbers.
-            - `frame_id`: Reconstructed frame IDs.
+            - `chunk_serial_data`: Every chunk serial from the first to the last one.
+            - `mp4_frame_idx`: The MP4 frame holding that serial, or -1 if none does.
 
         Args:
             cam_serial (int): Serial number identifying the camera whose data is requested.
@@ -104,7 +104,7 @@ class Videojson:
 
         Examples:
             >>> videojson.get_camera_df(123456)
-            # Returns DataFrame with chunk_serial_data and frame_id columns for camera 123456
+            # Returns DataFrame with chunk_serial_data and mp4_frame_idx columns for camera 123456
 
         """
         if cam_serial not in self.get_camera_serials():
@@ -119,14 +119,10 @@ class Videojson:
         # because they are just counter from cam buffer
         mp4_frame_idx = np.arange(len(frame_ids))
 
-        # fix type i and type iv in chunk serial
-        # now there should only be type ii and type iii left
-        chunk_serial_fixed = fix_typei(chunk_serial)
-        chunk_serial_fixed = fix_typeiv(chunk_serial_fixed)
+        # Undo the recorder's truncation of serials at their first zero byte. What is
+        # left are frames the camera really dropped (jumps) and unread serials (-1).
+        chunk_serial_fixed = restore_truncated_serials(chunk_serial, frame_ids)
 
-        # now the remaining discontinuities
-        # in chunk serial should only be
-        # type ii or type iii (jumps)
         df = pd.DataFrame(
             {
                 "chunk_serial_data": chunk_serial_fixed,
@@ -137,8 +133,8 @@ class Videojson:
         if max(chunk_serial_fixed) < 128:
             return df
 
-        # otherwise, let's first remove all
-        # remaining cases of type ii and turn them into type iii
+        # Drop unread serials and list every serial in the range, with -1 for frames
+        # the camera dropped.
         df = self.interpolate_stream(df)
         return df
 
@@ -267,7 +263,10 @@ class Videojson:
 
         Important:
             when we get the min and max, we can't use functions to interporlate data,
-            which can potentially lead to matching with wrong jsons
+            which can potentially lead to matching with wrong jsons. Truncated serials
+            are restored first (`restore_truncated_serials`): that only rebuilds the
+            bytes the recorder cut off and never adds serials, and without it a stretch
+            where the third serial byte is 0 would report a far too low minimum.
 
         Returns:
             tuple: (min_serial, max_serial), or (None, None) if no valid data is found.
@@ -282,7 +281,14 @@ class Videojson:
             chunk_serial = self.get_chunk_serial_list(camera_serial)
             if not chunk_serial:
                 continue
-            chunk_serial_filtered = [i for i in chunk_serial if i >= 128]
+            frame_ids = (
+                self.get_frame_ids_list(camera_serial) if "frame_id" in self.dic else None
+            )
+            chunk_serial_filtered = [
+                i for i in restore_truncated_serials(chunk_serial, frame_ids) if i >= 128
+            ]
+            if not chunk_serial_filtered:
+                continue
             min_chunk_serial = min(chunk_serial_filtered)
             max_chunk_serial = max(chunk_serial_filtered)
             if min_chunk_serial != 0 and max_chunk_serial != 0:
