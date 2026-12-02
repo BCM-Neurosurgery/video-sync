@@ -18,15 +18,11 @@ Each recorder segment (about 10 minutes) has one JSON file. For every frame and 
 | 2 | [Serial not read (-1)](#2-serial-not-read-1) | 0.00003% (335 frames), mostly the first frames of a segment | yes | **Not yet**: the serial can be filled in from its neighbours (±1); today the frame is left out |
 | 3 | [Dropped frames](#3-dropped-frames) | 0.006% (72,006 gaps), 14 patients | no | **Can't be fixed**: the frames were never recorded; their serials are listed with `mp4_frame_idx = -1` |
 | 4 | [`frame_id` wraps at 65,535](#4-frame_id-wraps-at-65535) | 0.0015% (17,809 wraps), every patient | yes | **No fix needed**: matching uses the serial, and restoring cut serials (category 1) undoes the wrap when it counts frames by `frame_id`. The `frame_id` column of the serial-sync CSV is the raw, wrapping value; `frame_id_abs` does not wrap |
-| 5 | [Wrong hardware timestamp](#5-wrong-hardware-timestamp) | 0.000015% (about 130 frames set to 0, about 50 shifted runs) | yes | **Not yet**: the timestamp can be interpolated from neighbouring frames; serial sync does not use it |
+| 5 | [Wrong hardware timestamp](#5-wrong-hardware-timestamp) | 0.000015% (about 130 frames set to 0, about 50 shifted runs) | yes | **No fix needed**: video-sync does not read the hardware timestamps. The camera clock fit in PR #16 will: it drops zero timestamps, but a shifted run stops the fit for that camera ("hardware timestamps go backwards") |
 | 6 | [Frame written out of order](#6-frame-written-out-of-order) | 0.0000002% (2 cases) | yes | **No fix needed**: each frame is matched by its own serial |
 | 7 | [Stale frame](#7-stale-frame) | 0.0000002% (2 cases) | yes, probably an old image | **Not yet**: the stale row can be dropped; today the old image gets the current frame's NEV time, and if it repeats a serial it replaces the real frame |
 | 8 | [Camera stall](#8-camera-stall) | 0.0000001% (1 case) | yes, repeated images | **Not yet**: keep the first row of each serial; today each repeated serial maps to its later, replayed row, and the original frames are left out |
 | 9 | [Rows with missing camera entries](#9-rows-with-missing-camera-entries) | 0.0000008% (9 rows in 1 segment) | unknown | **Can't be fixed**: the values cannot be assigned to cameras. video-sync should skip these rows; today the segment fails with `IndexError` |
-
-Percentages are counts divided by the 1.18 billion frames surveyed (see [How the Survey Was Done](#how-the-survey-was-done)).
-
-The recorder computer time (`real_times`) has its own limits, described [at the end](#recorder-computer-time-real_times), along with [file-level observations](#file-level-observations).
 
 ---
 
