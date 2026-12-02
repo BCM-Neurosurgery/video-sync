@@ -482,6 +482,8 @@ def fill_missing_serials_with_gap(data):
     (5412183891, 21428924, datetime.datetime(2024, 7, 26, 20, 30, 25, 587733))
     (5412184559, 21428925, datetime.datetime(2024, 7, 26, 20, 30, 25, 609967))
     """
+    if not data:
+        return []
     filled_data = []
 
     for i in range(len(data) - 1):
