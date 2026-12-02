@@ -12,17 +12,19 @@ Each recorder segment (about 10 minutes) has one JSON file. For every frame and 
 
 ## Summary
 
-| # | Category | How common | Is the frame in the MP4? | Can it be fixed? | video-sync |
-| --- | --- | --- | --- | --- | --- |
-| 1 | [Serial truncated at its first zero byte](#1-serial-truncated-at-its-first-zero-byte) | 2.3% of frames, every patient | yes | yes | restored by `restore_truncated_serials` |
-| 2 | [Serial not read (-1)](#2-serial-not-read-1) | 335 frames, mostly the first frames of a segment | yes | yes, from the neighbouring serials | frame left out |
-| 3 | [Dropped frames](#3-dropped-frames) | about 72,000 gaps in 14 patients | no | nothing to fix | serials without a frame get `mp4_frame_idx = -1` |
-| 4 | [`frame_id` wraps at 65,535](#4-frame_id-wraps-at-65535) | every 65,535 frames, every patient | yes | use `frame_id_abs` | `frame_id` not used for sync |
-| 5 | [Wrong hardware timestamp](#5-wrong-hardware-timestamp) | about 130 frames set to 0, about 50 shifted runs | yes | yes, by interpolation | not used by serial sync |
-| 6 | [Frame written out of order](#6-frame-written-out-of-order) | 2 cases | yes | not needed for serial sync | each frame keeps its own serial |
-| 7 | [Stale frame](#7-stale-frame) | 2 cases | yes, probably an old image | the row can be dropped | matched by its serial |
-| 8 | [Camera stall](#8-camera-stall) | 1 case | yes, repeated images | the repeated rows can be dropped | one serial can map to two frames |
-| 9 | [Rows with missing camera entries](#9-rows-with-missing-camera-entries) | 1 segment | unknown | no | `IndexError`, or another camera's value |
+| # | Category | How common | Is the frame in the MP4? | Fixed in video-sync? |
+| --- | --- | --- | --- | --- |
+| 1 | [Serial truncated at its first zero byte](#1-serial-truncated-at-its-first-zero-byte) | 2.3% (26.8 million frames), every patient | yes | **Fixed** for matching: `get_camera_df` restores each serial with `restore_truncated_serials`. The serial-range camera search (`get_min_max_chunk_serial`) still reads raw serials, which only widens that search |
+| 2 | [Serial not read (-1)](#2-serial-not-read-1) | 0.00003% (335 frames), mostly the first frames of a segment | yes | **Not yet**: the serial can be filled in from its neighbours (±1); today the frame is left out |
+| 3 | [Dropped frames](#3-dropped-frames) | 0.006% (72,006 gaps), 14 patients | no | **Can't be fixed**: the frames were never recorded; their serials are listed with `mp4_frame_idx = -1` |
+| 4 | [`frame_id` wraps at 65,535](#4-frame_id-wraps-at-65535) | 0.0015% (17,809 wraps), every patient | yes | **No fix needed** for matching, which does not use `frame_id`. The `frame_id` column of the serial-sync CSV is the raw, wrapping value; `frame_id_abs` does not wrap |
+| 5 | [Wrong hardware timestamp](#5-wrong-hardware-timestamp) | 0.000015% (about 130 frames set to 0, about 50 shifted runs) | yes | **Not yet**: the timestamp can be interpolated from neighbouring frames; serial sync does not use it |
+| 6 | [Frame written out of order](#6-frame-written-out-of-order) | 0.0000002% (2 cases) | yes | **No fix needed**: each frame is matched by its own serial |
+| 7 | [Stale frame](#7-stale-frame) | 0.0000002% (2 cases) | yes, probably an old image | **Not yet**: the stale row can be dropped; today the old image gets the current frame's NEV time, and if it repeats a serial it replaces the real frame |
+| 8 | [Camera stall](#8-camera-stall) | 0.0000001% (1 case) | yes, repeated images | **Not yet**: keep the first row of each serial; today each repeated serial maps to its later, replayed row, and the original frames are left out |
+| 9 | [Rows with missing camera entries](#9-rows-with-missing-camera-entries) | 0.0000008% (9 rows in 1 segment) | unknown | **Can't be fixed**: the values cannot be assigned to cameras. video-sync should skip these rows; today the segment fails with `IndexError` |
+
+Percentages are counts divided by the 1.18 billion frames surveyed (see [How the Survey Was Done](#how-the-survey-was-done)).
 
 The recorder computer time (`real_times`) has its own limits, described [at the end](#recorder-computer-time-real_times), along with [file-level observations](#file-level-observations).
 
@@ -127,6 +129,8 @@ Values from 128 to 16,383 look like ordinary serials, so before the fix they wer
 
 On one patient's 392 synced segments this raised the frames matched to the NEV from 98.0% to 99.5%, and no frame that was already matched changed its NEV timestamp.
 
+One place still reads the raw serials: `get_min_max_chunk_serial()`, which finds the recorder segments overlapping a NEV by serial range when a neural-window job has no UTC anchor. It drops values below 128 but keeps the two-byte values, so a segment in a third-byte stretch reports too low a first serial and is searched needlessly. Its restored serials then match nothing, so the output is not affected.
+
 A fix at the source would be to read the 5 serial bytes as raw bytes instead of as a string in the recorder.
 
 ---
@@ -195,7 +199,7 @@ The serial and hardware timestamp continue normally.
 
 ### Fix
 
-Use `frame_id_abs`, which does not wrap. Sync does not use `frame_id`.
+Matching does not use `frame_id`. The `frame_id` column that the serial-sync CSV reports is the raw value and wraps; use `frame_id_abs` where a continuous counter is needed.
 
 ---
 
@@ -280,7 +284,7 @@ The recorder wrote a frame from an earlier position, most likely an old image fr
 
 ### Fix
 
-Drop the stale row: its `frame_id` (or a `frame_id_abs` of 0) shows it does not belong there. Serial-based sync matches it by its serial, so without this the old image gets the NEV time of the current frame, about 0.3 s off.
+Drop the stale row: its `frame_id` (or a `frame_id_abs` of 0) shows it does not belong there. Today it is matched by its serial, so the old image gets the NEV time of the current frame, about 0.3 s off. When it repeats the serial of the row before (first example), the later row wins: serial 598,237,227 maps to the stale row 3 and the real frame in row 2 is left out.
 
 ---
 
@@ -306,7 +310,7 @@ The cameras stalled: they re-sent frames from their buffer and then delivered fr
 
 ### Fix
 
-The replayed rows repeat serials that already appeared, so one serial maps to two rows and two images. Keep the first occurrence of each serial and drop the replayed rows. The slow part afterwards is a series of dropped frames (category 3).
+The replayed rows repeat serials that already appeared. `interpolate_stream()` keeps the last row of each serial, so today every repeated serial maps to its replayed row and the original frames are left out (in this case 8 of the 9 repeated serials map to a replayed row and none to its first row). Keeping the first row of each serial instead would match the original frames. The slow part afterwards is a series of dropped frames (category 3).
 
 ---
 
@@ -322,7 +326,7 @@ Unknown. One segment in the survey.
 
 ### Fix
 
-When a row has fewer values than cameras, there is no way to tell which camera each value belongs to, so these rows cannot be used. video-sync reads a camera's value by its position in every row: cameras past the end of a short row raise `IndexError` and fail the segment, and the others may silently get another camera's value. It should skip such rows instead.
+When a row has fewer values than cameras, there is no way to tell which camera each value belongs to, so these rows cannot be used. video-sync reads a camera's value by its position in every row, so a camera past the end of a short row raises `IndexError`. Some of the rows here are empty, so every camera fails and the whole segment is lost. A camera still inside a short row would get a value without any check that it is its own. video-sync should skip such rows instead.
 
 ---
 
