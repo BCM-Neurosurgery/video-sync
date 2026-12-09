@@ -223,14 +223,19 @@ class Videojson:
     def get_observed_frames(self, cam_serial) -> pd.DataFrame:
         """Return one row per usable frame of one camera (FRAME_COLUMNS), using only recorded values.
 
-        Unlike get_camera_df, nothing is repaired or filled in, so the rows can
-        be matched to NEV serials for clock fitting. Columns: frame_index
+        Unlike get_camera_df, no frames are filled in, so the rows can be
+        matched to NEV serials for clock fitting. Columns: frame_index
         (position in the JSON arrays and the MP4), frame_id (the camera's own
         counter), camera_ns (hardware timestamp), serial (sync serial) and
         host_time (recorder host clock, UTC). Frames with a zero hardware
         timestamp are empty rows and are dropped. Frames that share a hardware
         timestamp cannot be told apart and are dropped. A hardware timestamp
         that goes backwards raises ValueError.
+
+        The one repair is to serial: the recorder cuts each serial at its
+        lowest zero byte, so about 1 frame in 128 has a short value that no
+        NEV serial matches. Those are restored with restore_truncated_serials,
+        counting frames by frame_id; a value that cannot be restored becomes -1.
         """
         if [str(serial) for serial in self.get_camera_serials()].count(str(cam_serial)) > 1:
             raise ValueError(f"Camera {cam_serial} is listed twice in the JSON")
@@ -247,6 +252,8 @@ class Videojson:
         frames = frames.loc[~frames.camera_ns.duplicated(keep=False)]
         if frames.empty or frames.host_time.isna().any():
             raise ValueError(f"Camera {cam_serial} has no usable frames")
+        frames = frames.assign(serial=np.asarray(
+            restore_truncated_serials(frames.serial.tolist(), frames.frame_id.tolist()), dtype="int64"))
         return frames.loc[:, list(FRAME_COLUMNS)]
 
     def get_chunk_serial_list(self, cam_serial):
