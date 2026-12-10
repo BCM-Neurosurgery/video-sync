@@ -95,8 +95,6 @@ timestamp = im_ref.GetTimeStamp()   # ns on that clock
 | Frame period (median, per site) | 33.85–33.98 ms |
 | Clock values | 4.1 × 10¹⁵ to 9.7 × 10¹⁵ ns (47 to 112 days) |
 
-Not checked: whether the stamp marks the start or the end of the 15 ms exposure.
-
 ## `frame_id` and `frame_id_abs`
 
 ```python
