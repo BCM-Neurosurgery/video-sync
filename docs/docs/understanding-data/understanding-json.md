@@ -115,8 +115,6 @@ Two examples, each from one camera:
 
 `frame_id` restarts at 1 with each recording and wraps after 65,535, about every 37 minutes ([category 4](../understanding-anomalies/discontinuity-in-json.md#4-frame_id-wraps-at-65535)). `frame_id_abs` counts only frames the camera captures, so it moved by 2 over 462 s of idle time. Both skip a frame the camera dropped ([category 3](../understanding-anomalies/discontinuity-in-json.md#3-dropped-frames)).
 
-To match frames across cameras, use the row. To match video to the audio or the NSP, use `chunk_serial_data`.
-
 ## `chunk_serial_data`
 
 The sync box ([multimodal-sync-firmware](https://github.com/BCM-Neurosurgery/multimodal-sync-firmware), `arduino_EMU_camera_trigger_sync.ino`, condensed) runs this every 33,333 µs on its own timer:
