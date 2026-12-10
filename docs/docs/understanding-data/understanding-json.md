@@ -192,5 +192,3 @@ with open(tmp_file, "w") as handle:                                       # line
     json.dump(json_data, handle)
 os.replace(tmp_file, json_file)                                           # line 88: no half-written .json
 ```
-
-In the datalake folders checked, only the `.json` was uploaded; the `.metadata.jsonl` stayed on the recording computer.
