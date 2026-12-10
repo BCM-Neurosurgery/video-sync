@@ -46,22 +46,65 @@ Each per-frame field is a list with one row per frame. Each row has one value pe
 
 ## Fields
 
-| Field | One value per | What it holds |
-|---|---|---|
-| `real_times` | frame | UTC time on the recording computer when it handled the frame, `"YYYY-MM-DD HH:MM:SS.mmm"`. The steps are uneven (8 ms between the two frames above, which the cameras took 34 ms apart), so use it for coarse alignment only. |
-| `timestamps` | frame and camera | The camera's clock when it took the frame, in nanoseconds. Each camera has its own clock. |
-| `frame_id` | frame and camera | Frame number from the camera's image stream, counted from the start of the recording. It continues across segments and wraps from 65,535 back to 1 (about every 36 minutes). |
-| `frame_id_abs` | frame and camera | The camera's own frame counter from the image chunk data. It counts from when the camera powered on, so every camera has a different value, and it does not wrap. |
-| `chunk_serial_data` | frame and camera | The sync box's frame counter, decoded from the 5-byte serial message. `-1` if the camera got no serial message for that frame. |
-| `serial_msg` | frame and camera | The raw serial message as a string, or `[]` if there was none. |
-| `serials` | camera | Camera serial numbers. Sets the camera order of every per-camera list. |
-| `exposure_times` | camera | Exposure time in microseconds. |
-| `frame_rates_requested` | camera | Frame rate set on the camera. |
-| `frame_rates_binning` | camera | Frame rate after binning. |
-| `camera_info` | camera serial | Per-camera notes from the camera config, such as `lens_info`. |
-| `meta_info` | file | `system` and `location` of the recording setup. |
-| `camera_config_hash` | file | Hash of the camera config. |
-| `software_version`, `git_commit`, `git_describe` | file | Version of the recorder that wrote the file. |
+Code references are to MultiCameraTracking at commit `d341df2`. Measurements come from clinic and NBU files recorded in late 2026.
+
+### Per frame, shared by all cameras
+
+**`real_times`**: the recording computer's system clock in UTC, read with `datetime.utcnow()` once per pass of the capture loop, just before the recorder asks the cameras for that pass's images (`capture_runner.py` line 60). The format is `"YYYY-MM-DD HH:MM:SS.mmm"`, cut (not rounded) to the millisecond. This is not when the cameras exposed the frame. If the pass's images are already waiting in the computer's receive buffer, they were taken before this time; if not, the recorder waits for them, so they are taken after it. Consecutive values were 31 to 37 ms apart (1st to 99th percentile, median 34 ms), except at the start of a recording: the first two values in the example are 8 ms apart. The file does not record how the computer's clock was set (for example by NTP).
+
+### Per frame, one value per camera
+
+**`timestamps`**: the time the camera stamped on the image, from the camera's own clock, in nanoseconds (`im_ref.GetTimeStamp()`).
+
+- Before a recording, the recorder turns on IEEE 1588 (PTP) on every camera (`c.GevIEEE1588 = True` in `flir_recording_api.py`). The cameras then keep their clocks in step with one camera that acts as master. Within one row, the cameras' values were a median 5 to 8 µs apart and at most 18 µs apart.
+- The clock is not reset when a recording starts and does not show a calendar date. Its values were 4.1 × 10^15 to 9.7 × 10^15 ns, which is 47 to 112 days.
+- Which moment of the 15 ms exposure the stamp marks (start or end) has not been checked.
+- Measured with this clock, frames were 33.85 to 33.98 ms apart, depending on the site.
+
+**`frame_id`**: the number the camera gives each image it sends to the computer (`im_ref.GetFrameID()`, the GigE Vision block ID).
+
+- It is 1 for the first image after the recorder starts acquisition, and goes up by 1 for each image. It continues across segment files.
+- It is a 16-bit counter: after 65,535 it goes back to 1, about every 37 minutes at the current frame period ([category 4](../understanding-anomalies/discontinuity-in-json.md#4-frame_id-wraps-at-65535)).
+- When a camera drops a frame, its `frame_id` skips that number ([category 3](../understanding-anomalies/discontinuity-in-json.md#3-dropped-frames)).
+- All cameras start at 1 together and capture each frame together, so their `frame_id` values are equal unless one camera drops a frame.
+
+**`frame_id_abs`**: the camera's own frame counter, sent with each image as chunk data (`chunk_data.GetFrameID()`; the camera config turns it on with `chunk_data: ['FrameID', 'SerialData']`).
+
+- It goes up by 1 for each frame the camera captures, and does not count while the camera is not capturing. It is not reset when a recording starts. In one NBU stay, a camera's value went from 13,432,502 at the end of one recording to 13,432,504 at the start of the next, although 462 s had passed on its clock.
+- Each camera has its own value, millions apart from the others'. It does not wrap.
+- What resets it, for example a power cycle, has not been checked.
+
+**`chunk_serial_data`**: the sync box's frame counter, as received by the camera.
+
+- The sync box ([multimodal-sync-firmware](https://github.com/BCM-Neurosurgery/multimodal-sync-firmware), `arduino_EMU_camera_trigger_sync.ino`) repeats one step every 33,333 µs by its own timer. Each step raises its trigger output, sends the counter as 5 bytes on its serial ports, waits until the bytes are out, lowers the trigger, and adds 1 to the counter.
+- The same counter goes out on the box's other serial ports: to the audio at 9600 baud, and in the EMU to the NSP.
+- In the clinic camera config (`line0: 'ArduinoTrigger'`), each frame starts on that trigger's rising edge at the camera's Line 0. The camera receives the bytes on Line 3 at 115200 baud, 8N1 (`camera_control.py` lines 242–248) and sends them with the image as chunk data.
+- The recorder rebuilds the counter from the 5 bytes, 7 bits each, first byte lowest (code below). In the data, the counter goes up by 1 per frame.
+- `-1` means the camera's `ChunkSerialDataLength` was not 5 for that frame, or the camera's serial input was off (`line3` not `'SerialOn'`). Some values are too small because the bytes were cut off (see "Things to watch for").
+
+**`serial_msg`**: the camera's `ChunkSerialData` exactly as PySpin returns it, a string, or `[]` when the length was not 5. The string ends at the first zero byte.
+
+### Per camera, once per file
+
+The recorder reads these from each camera once, when capture starts (`capture_runner.py` lines 36–42). It copies them into every frame record, and the `.json` takes them from the segment's last record.
+
+**`serials`**: each camera's `DeviceSerialNumber`. The order of this list is the column order of every per-frame field.
+
+**`exposure_times`**: the camera's `ExposureTime` in microseconds. The config asks for 15000; the camera sets 15002.0, its nearest supported value.
+
+**`frame_rates_requested`**: the camera's `AcquisitionFrameRate` setting (29.995... where the config says 30). It is the camera's setting, not a measured rate; see `timestamps` for the measured frame period.
+
+**`frame_rates_binning`**: `BinningHorizontal × 30`, computed by the recorder. It is not measured, and it is 30 whenever binning is 1.
+
+### Once per file
+
+**`camera_info`**: the `camera-info` section of the camera config, keyed by camera serial (for example `lens_info`).
+
+**`meta_info`**: the `meta-info` section of the camera config: `system` and `location`.
+
+**`camera_config_hash`**: the first 10 hex digits of the SHA-256 of the camera config, serialized as JSON with sorted keys (`get_config_hash` in `flir_recording_api.py`). Two files with the same hash were recorded with the same config.
+
+**`software_version`, `git_commit`, `git_describe`**: the recorder version that wrote the file. A `git_describe` ending in `-dirty` means the recording computer's copy had uncommitted changes.
 
 ## Reading a file
 
@@ -95,7 +138,7 @@ On one NBU lounge segment with 8 cameras this prints 0 short rows, no `-1`, and 
 
 ## Frame IDs and the serial
 
-To match frames across cameras, use the row: all values in one row come from the same pass of the capture loop. To match video to audio or to the NSP, use `chunk_serial_data`. The sync box sends that same counter to the audio and the NSP. `frame_id` and `frame_id_abs` stay inside the video.
+To match frames across cameras, use the row: all values in one row come from the same pass of the capture loop. To match video to the audio, or in the EMU to the NSP, use `chunk_serial_data`, the counter they all record. `frame_id` and `frame_id_abs` exist only in the video.
 
 The recorder fills all three in `multi_camera/acquisition/flir/capture_runner.py` ([lines 124–140](https://github.com/BCM-Neurosurgery/MultiCameraTracking/blob/d341df2/multi_camera/acquisition/flir/capture_runner.py#L124-L140)):
 
@@ -143,15 +186,6 @@ if im_ref.IsIncomplete():
 ```
 
 That row then has fewer values than there are cameras, and the `.json` does not say which camera is missing. This is rare ([category 9](../understanding-anomalies/discontinuity-in-json.md#9-rows-with-missing-camera-entries)), but check row lengths before reading columns by camera.
-
-**Per-camera fields come from the last frame.** `serials`, `exposure_times` and the two frame-rate fields are copied from the segment's last frame when the `.json` is built ([`metadata_workers.py` lines 77–80](https://github.com/BCM-Neurosurgery/MultiCameraTracking/blob/d341df2/multi_camera/acquisition/flir/workers/metadata_workers.py#L77-L80)):
-
-```python
-json_data["serials"] = last_row["camera_serials"]
-json_data["exposure_times"] = last_row["exposure_times"]
-json_data["frame_rates_requested"] = last_row["frame_rates_requested"]
-json_data["frame_rates_binning"] = last_row["frame_rates_binning"]
-```
 
 ## How the recorder writes it
 
