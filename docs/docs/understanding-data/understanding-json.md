@@ -113,7 +113,7 @@ Two examples, each from one camera:
 | NBU, last frame of a recording | | 13,432,502 |
 | NBU, first frame of the next recording, 462 s later | 1 | 13,432,504 |
 
-`frame_id` restarts at 1 with each recording and wraps after 65,535, about every 37 minutes ([category 4](../understanding-anomalies/discontinuity-in-json.md#4-frame_id-wraps-at-65535)). `frame_id_abs` counts only frames the camera captures, so it moved by 2 over 462 s of idle time. Both skip a frame the camera dropped ([category 3](../understanding-anomalies/discontinuity-in-json.md#3-dropped-frames)). Not checked: what resets `frame_id_abs`, for example a power cycle.
+`frame_id` restarts at 1 with each recording and wraps after 65,535, about every 37 minutes ([category 4](../understanding-anomalies/discontinuity-in-json.md#4-frame_id-wraps-at-65535)). `frame_id_abs` counts only frames the camera captures, so it moved by 2 over 462 s of idle time. Both skip a frame the camera dropped ([category 3](../understanding-anomalies/discontinuity-in-json.md#3-dropped-frames)).
 
 To match frames across cameras, use the row. To match video to the audio or the NSP, use `chunk_serial_data`.
 
