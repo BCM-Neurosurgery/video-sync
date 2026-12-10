@@ -159,8 +159,38 @@ The first frame of the example, worked through:
 
 ## How the recorder writes it
 
-1. `capture_runner.py` builds one record per capture-loop pass.
-2. `write_metadata_queue` (`workers/metadata_workers.py`) appends each record as a line of `<prefix>_<YYYYMMDD_HHMMSS>.metadata.jsonl`.
-3. At the end of a segment, `finalize_legacy_json` turns the `.metadata.jsonl` into the `.json` (written to `.json.tmp`, then renamed).
+Each capture-loop pass puts one record on a queue (`capture_runner.py` line 179):
+
+```python
+put_metadata_or_fail(recorder.json_queue, frame_metadata, ...)
+```
+
+A writer thread appends each record as one line of `<prefix>_<YYYYMMDD_HHMMSS>.metadata.jsonl`. When the segment's file name changes, it queues the finished segment for conversion (`workers/metadata_workers.py`, `write_metadata_queue`, condensed):
+
+```python
+frame = json_queue.get(timeout=1.0)                                       # line 155
+if current_filename != base_filename:                                     # new segment
+    repo.enqueue_job(base_filename=current_filename, ...)                 # line 169: finish the old one
+    out = open(current_filename + ".metadata.jsonl", "a", buffering=1)    # line 176
+out.write(json.dumps(record))                                             # line 180
+out.write("\n")
+```
+
+A second thread turns each finished `.metadata.jsonl` into the `.json` (`finalize_legacy_json`, condensed):
+
+```python
+journal_file = base_filename + ".metadata.jsonl"                          # line 27
+json_file = base_filename + ".json"
+tmp_file = json_file + ".tmp"
+for line in handle:                                                       # line 53: one line per frame
+    row = json.loads(line)
+    json_data["real_times"].append(row["real_times"])
+    ...
+json_data["serials"] = last_row["camera_serials"]                         # line 77: per-camera fields
+...                                                                       #   come from the last frame
+with open(tmp_file, "w") as handle:                                       # line 82
+    json.dump(json_data, handle)
+os.replace(tmp_file, json_file)                                           # line 88: no half-written .json
+```
 
 In the datalake folders checked, only the `.json` was uploaded; the `.metadata.jsonl` stayed on the recording computer.
