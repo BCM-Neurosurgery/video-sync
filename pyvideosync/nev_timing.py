@@ -7,10 +7,9 @@ packet 65529, reason 0. Digital/serial events are not recording-start events.
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from struct import unpack_from
 
-import numpy as np
-
+from pyvideosync.nev import iter_nev_packets
+from pyvideosync.nev_header import read_nev_header
 from pyvideosync.utils import ts2unix
 
 
@@ -46,61 +45,21 @@ class _NevTiming:
     recording_starts: tuple[int, ...]
 
 
+RECORDING_EVENT_PACKET_ID = 65529
+RECORDING_START_REASON = 0
+
+
 def _read_nev_timing(path: Path) -> _NevTiming:
-    """Scan fixed-size packets in bounded buffers, without decoding waveforms."""
-    with path.open("rb") as stream:
-        header = stream.read(336)
-        if len(header) != 336 or header[:8] != b"BREVENTS":
-            raise ValueError(f"invalid or truncated NEV header: {path}")
-        if header[8:10] != bytes((3, 0)):
-            raise ValueError(f"recording-start anchoring requires NEV 3.0: {path}")
-        header_size, packet_size, resolution = unpack_from("<III", header, 12)
-        extended_count = unpack_from("<I", header, 332)[0]
-        if (
-            header_size < 336 + 32 * extended_count
-            or resolution == 0
-            or not 12 <= packet_size <= 256
-            or packet_size % 4
-        ):
-            raise ValueError(f"invalid NEV timing/packet metadata: {path}")
-        year, month, _, day, hour, minute, second, millisecond = unpack_from(
-            "<8H", header, 28
-        )
-        origin = datetime(year, month, day, hour, minute, second, millisecond * 1000)
-        stream.seek(0, 2)
-        payload_size = stream.tell() - header_size
-        if payload_size <= 0 or payload_size % packet_size:
-            raise ValueError(f"empty or truncated NEV packet data: {path}")
-        stream.seek(header_size)
-        dtype = np.dtype(
-            {
-                "names": ["tick", "id", "reason"],
-                "formats": ["<u8", "<u2", "<u2"],
-                "offsets": [0, 8, 10],
-                "itemsize": packet_size,
-            }
-        )
-        starts = []
-        first_timestamp = None
-        previous_timestamp = None
-        while payload_size:
-            size = min(payload_size, packet_size * 16384)
-            data = stream.read(size)
-            if len(data) != size:
-                raise ValueError(f"truncated NEV packet data: {path}")
-            packets = np.frombuffer(data, dtype=dtype)
-            ticks = packets["tick"]
-            if (
-                previous_timestamp is not None and int(ticks[0]) < previous_timestamp
-            ) or np.any(ticks[1:] < ticks[:-1]):
-                raise ValueError(f"NEV timestamp reset or out-of-order packets: {path}")
-            if first_timestamp is None:
-                first_timestamp = int(ticks[0])
-            previous_timestamp = int(ticks[-1])
-            is_start = (packets["id"] == 65529) & (packets["reason"] == 0)
-            starts.extend(int(tick) for tick in ticks[is_start])
-            payload_size -= size
-    return _NevTiming(origin, resolution, first_timestamp, tuple(starts))
+    """Read the header and find recording-start packets, without decoding waveforms."""
+    header = read_nev_header(path)
+    header.require_file_spec_3("recording-start anchoring", path)
+    starts, first_timestamp = [], None
+    for packets in iter_nev_packets(path, header, {"reason": ("<u2", 10)}):
+        if first_timestamp is None:
+            first_timestamp = int(packets["tick"][0])
+        is_start = (packets["packet_id"] == RECORDING_EVENT_PACKET_ID) & (packets["reason"] == RECORDING_START_REASON)
+        starts.extend(int(tick) for tick in packets["tick"][is_start])
+    return _NevTiming(header.time_origin, header.tick_hz, first_timestamp, tuple(starts))
 
 
 def read_nev_recording_anchor(reference_path, target_path) -> NevRecordingAnchor:

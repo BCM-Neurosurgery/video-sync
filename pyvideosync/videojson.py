@@ -5,6 +5,23 @@ from datetime import datetime
 from pyvideosync.fixanomaly import restore_truncated_serials
 from typing import List
 
+from pyvideosync.clock_fit.models import FRAME_COLUMNS
+from pyvideosync.utils import as_int64
+
+# Observed-frame column -> recorder JSON field.
+OBSERVED_FRAME_FIELDS = {"frame_id": "frame_id", "camera_ns": "timestamps", "serial": "chunk_serial_data"}
+
+
+def load_videojson(json_path) -> "Videojson":
+    """Read a recorder JSON; raise ValueError if it is empty or not valid JSON.
+
+    Videojson itself only prints a warning in that case.
+    """
+    videojson = Videojson(json_path)
+    if not videojson.is_valid():
+        raise ValueError(f"Recorder JSON is empty or invalid: {json_path}")
+    return videojson
+
 
 class Videojson:
     """
@@ -47,8 +64,8 @@ class Videojson:
         )
 
     def calculate_duration(self, real_times) -> str:
-        start_time = datetime.strptime(real_times[0], "%Y-%m-%d %H:%M:%S.%f")
-        end_time = datetime.strptime(real_times[-1], "%Y-%m-%d %H:%M:%S.%f")
+        start_time = datetime.fromisoformat(real_times[0])
+        end_time = datetime.fromisoformat(real_times[-1])
         return str(end_time - start_time)
 
     def get_duration_readable(self):
@@ -192,36 +209,62 @@ class Videojson:
             }
         )
 
+    def get_camera_column(self, field: str, cam_serial) -> list:
+        """Return one camera's values of a per-frame field (e.g. "timestamps"), one per frame.
+
+        The camera serial may be given as an int or a str.
+        """
+        serials = [str(serial) for serial in self.get_camera_serials()]
+        if str(cam_serial) not in serials:
+            raise ValueError(f"Camera serial {cam_serial} not found in JSON")
+        cam_idx = serials.index(str(cam_serial))
+        return [frame_values[cam_idx] for frame_values in self.dic[field]]
+
+    def get_observed_frames(self, cam_serial) -> pd.DataFrame:
+        """Return one row per usable frame of one camera (FRAME_COLUMNS), using only recorded values.
+
+        Unlike get_camera_df, no frames are filled in, so the rows can be
+        matched to NEV serials for clock fitting. Columns: frame_index
+        (position in the JSON arrays and the MP4), frame_id (the camera's own
+        counter), camera_ns (hardware timestamp), serial (sync serial) and
+        host_time (recorder host clock, UTC). Frames with a zero hardware
+        timestamp are empty rows and are dropped. Frames that share a hardware
+        timestamp cannot be told apart and are dropped. A hardware timestamp
+        that goes backwards raises ValueError.
+
+        The one repair is to serial: the recorder cuts each serial at its
+        lowest zero byte, so about 1 frame in 128 has a short value that no
+        NEV serial matches. Those are restored with restore_truncated_serials,
+        counting frames by frame_id; a value that cannot be restored becomes -1.
+        """
+        if [str(serial) for serial in self.get_camera_serials()].count(str(cam_serial)) > 1:
+            raise ValueError(f"Camera {cam_serial} is listed twice in the JSON")
+        columns = {name: as_int64(self.get_camera_column(field, cam_serial), field)
+                   for name, field in OBSERVED_FRAME_FIELDS.items()}
+        frames = pd.DataFrame({
+            "frame_index": np.arange(len(columns["camera_ns"]), dtype="int64"),
+            **columns,
+            "host_time": pd.to_datetime(self.dic["real_times"], utc=True, format="mixed"),
+        })
+        frames = frames.loc[frames.camera_ns > 0]
+        if np.any(np.diff(frames.camera_ns.to_numpy()) < 0):
+            raise ValueError(f"Camera {cam_serial} hardware timestamps go backwards")
+        frames = frames.loc[~frames.camera_ns.duplicated(keep=False)]
+        if frames.empty or frames.host_time.isna().any():
+            raise ValueError(f"Camera {cam_serial} has no usable frames")
+        frames = frames.assign(serial=np.asarray(
+            restore_truncated_serials(frames.serial.tolist(), frames.frame_id.tolist()), dtype="int64"))
+        return frames.loc[:, list(FRAME_COLUMNS)]
+
     def get_chunk_serial_list(self, cam_serial):
         """Return the list of chunk serial"""
-        assert (
-            cam_serial in self.get_camera_serials()
-        ), "Camera serial not found in JSON"
-        cam_idx = self.get_camera_serials().index(cam_serial)
-        res = []
-        for chunk_serial in self.dic["chunk_serial_data"]:
-            res.append(chunk_serial[cam_idx])
-        return res
+        return self.get_camera_column("chunk_serial_data", cam_serial)
 
     def get_timestamps_list(self, cam_serial):
-        assert (
-            cam_serial in self.get_camera_serials()
-        ), "Camera serial not found in JSON"
-        cam_idx = self.get_camera_serials().index(cam_serial)
-        res = []
-        for timestampsblock in self.dic["timestamps"]:
-            res.append(timestampsblock[cam_idx])
-        return res
+        return self.get_camera_column("timestamps", cam_serial)
 
     def get_frame_ids_list(self, cam_serial):
-        assert (
-            cam_serial in self.get_camera_serials()
-        ), "Camera serial not found in JSON"
-        cam_idx = self.get_camera_serials().index(cam_serial)
-        res = []
-        for frame_ids in self.dic["frame_id"]:
-            res.append(frame_ids[cam_idx])
-        return res
+        return self.get_camera_column("frame_id", cam_serial)
 
     def fix_frame_id_overflow(self, frame_ids: List[int]) -> np.ndarray:
         """
